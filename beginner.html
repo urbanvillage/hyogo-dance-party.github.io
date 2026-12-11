@@ -201,6 +201,11 @@ a{color:var(--teal)}
 .req-btn{display:block;background:var(--gold);color:var(--ink);padding:9px 12px;border-radius:6px;text-decoration:none;font-size:12px;font-weight:500}
 .req-btn.sub{background:var(--bg2);border:1px solid var(--border);color:var(--ink2);font-weight:400}
 .req-btn:hover{opacity:.85}
+.studio-link{display:flex;align-items:center;justify-content:space-between;gap:12px;background:var(--teal);color:#fff;text-decoration:none;border-radius:var(--radius);padding:16px 22px;margin-top:6px;transition:opacity .15s}
+.studio-link:hover{opacity:.88}
+.studio-link b{display:block;font-size:15px}
+.studio-link small{display:block;font-size:12px;color:rgba(255,255,255,.8)}
+.studio-link-arrow{font-size:20px}
 .ad-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:start;margin:0 0 40px}
 @media(max-width:700px){.ad-grid{grid-template-columns:1fr}}
 </style>
@@ -227,6 +232,7 @@ a{color:var(--teal)}
       <a href="calendar.html" class="nav-hide">カレンダー</a>
       <a href="index.html" class="nav-hide">パーティー一覧</a>
       <a href="venues.html" class="nav-hide">会場別一覧</a>
+      <a href="studios.html" class="nav-hide">教室・サークル</a>
       <a href="beginner.html" class="nav-hide current">はじめての方へ</a>
       <a href="about.html" class="nav-hide">このサイトについて</a>
       <a href="submit.html" class="btn-post">＋ パーティーを掲載する</a>
@@ -317,6 +323,10 @@ a{color:var(--teal)}
       </div>
     </div>
     <p>費用や開催日は教室・サークルによって異なります。気になるところには、まず電話やホームページで問い合わせてみましょう。</p>
+    <a href="studios.html" class="studio-link">
+      <span><b>兵庫県の教室・サークルを探す</b><small>エリア別に、体験レッスンのある教室やサークルを紹介しています</small></span>
+      <span class="studio-link-arrow">→</span>
+    </a>
   </section>
 
   <!-- 03 -->
@@ -508,6 +518,7 @@ a{color:var(--teal)}
     <div class="cta-btns">
       <a href="index.html#party-list" class="btn-primary">パーティー一覧を見る</a>
       <a href="venues.html" class="btn-sub">会場別に探す</a>
+      <a href="studios.html" class="btn-sub">教室・サークルを探す</a>
       <a href="https://lin.ee/7wyq1qw" class="line-btn" target="_blank" rel="noopener">LINEで新着情報を受け取る</a>
     </div>
     <p style="margin:20px 0 0;font-size:12px;color:rgba(255,255,255,.55)">主催者の方へ：<a href="submit.html" style="color:var(--gold)">情報登録掲載ページ</a>より、パーティー情報とあわせて連絡先のご登録をお願いします。</p>
@@ -520,6 +531,7 @@ a{color:var(--teal)}
   <div class="footer-inner">
     <div class="footer-logo">兵庫 Dance Party</div>
     <div class="footer-links">
+      <a href="studios.html">教室・サークル</a>
       <a href="beginner.html">はじめての方へ</a>
       <a href="about.html">このサイトについて</a>
       <a href="submit.html">掲載申請</a>

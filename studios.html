@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-FHNTE52RVX"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-FHNTE52RVX');
+</script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>兵庫県の社交ダンス教室・サークル紹介 | エリア別に探す | 兵庫ダンスパーティー情報</title>
+<meta name="description" content="神戸・阪神・三田北摂・播磨・淡路など兵庫県内の社交ダンス教室、サークル、ダンスホール・練習場をエリア別に紹介。体験レッスンの有無や連絡先もまとめています。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@400;500;700&family=Noto+Sans+JP:wght@300;400;500;700&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#FAF8F3;--bg2:#F2EFE7;--ink:#1C1A14;--ink2:#5C5847;--ink3:#9C9580;
+  --gold:#B8933A;--gold-l:#F0E4C0;--teal:#1D7A6B;--teal-l:#DCF0EC;
+  --red:#C0392B;--red-l:#FEF0F0;--border:#DDD9CE;--card-bg:#FFFFFF;--radius:10px;
+  --ff-serif:'Cormorant Garamond','Noto Serif JP',serif;--ff-sans:'Noto Sans JP',sans-serif;
+}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font-family:var(--ff-sans);line-height:1.75;font-size:15px}
+a{color:var(--teal)}
+
+/* ヘッダー */
+.site-header{background:var(--ink);color:#fff;padding:0 clamp(16px,5vw,48px);position:sticky;top:0;z-index:100}
+.header-inner{max-width:1100px;margin:0 auto;display:flex;align-items:center;gap:16px;height:56px}
+.site-logo{font-family:var(--ff-serif);font-size:clamp(14px,2.5vw,20px);font-weight:600;letter-spacing:.04em;color:#fff;text-decoration:none;white-space:nowrap}
+.site-logo em{color:var(--gold)}
+.header-nav{display:flex;gap:2px;margin-left:auto;align-items:center}
+.header-nav a{color:rgba(255,255,255,.75);text-decoration:none;font-size:13px;padding:6px 12px;border-radius:6px;white-space:nowrap;transition:background .15s,color .15s}
+.header-nav a:hover,.header-nav a.current{background:rgba(255,255,255,.1);color:#fff}
+.btn-post{background:var(--gold);color:var(--ink)!important;font-weight:500;padding:7px 16px!important;border-radius:99px!important}
+
+/* ヒーロー */
+.hero{background:var(--ink);color:#fff;padding:clamp(36px,7vw,64px) clamp(16px,5vw,48px) clamp(28px,5vw,48px);position:relative;overflow:hidden}
+.hero::before{content:'';position:absolute;inset:0;pointer-events:none;
+  background:radial-gradient(ellipse 60% 80% at 80% 50%,rgba(184,147,58,.18) 0%,transparent 70%),radial-gradient(ellipse 40% 60% at 20% 80%,rgba(29,122,107,.15) 0%,transparent 60%)}
+.hero-inner{max-width:1100px;margin:0 auto;position:relative}
+.breadcrumb{font-size:11px;color:rgba(255,255,255,.45);margin-bottom:12px}
+.breadcrumb a{color:rgba(255,255,255,.6);text-decoration:none}
+.hero-eyebrow{font-size:11px;letter-spacing:.18em;color:var(--gold);text-transform:uppercase;font-weight:500;margin-bottom:10px}
+.hero-title{font-family:var(--ff-serif);font-size:clamp(26px,4.4vw,44px);line-height:1.3;font-weight:600;margin-bottom:14px}
+.hero-title em{font-style:italic;color:var(--gold)}
+.hero-desc{font-size:clamp(13px,1.5vw,15px);color:rgba(255,255,255,.72);max-width:640px}
+
+.wrap{max-width:1100px;margin:0 auto;padding:clamp(20px,4vw,40px) clamp(16px,5vw,48px)}
+
+/* 注意 */
+.notice{background:var(--card-bg);border:1px solid var(--border);border-left:4px solid var(--gold);border-radius:var(--radius);padding:16px 20px;margin-bottom:24px;font-size:13px;color:var(--ink2)}
+.notice strong{color:var(--ink)}
+.notice ul{padding-left:18px;margin-top:4px}
+
+/* フィルター */
+.filters{background:var(--card-bg);border:1px solid var(--border);border-radius:var(--radius);padding:16px 20px;margin-bottom:20px;position:sticky;top:64px;z-index:50;box-shadow:0 4px 16px rgba(0,0,0,.04)}
+.f-row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.f-row+.f-row{margin-top:10px}
+.f-label{font-size:12px;color:var(--ink3);min-width:52px}
+.f-btn{border:1px solid var(--border);background:var(--card-bg);color:var(--ink2);font-size:12px;padding:5px 14px;border-radius:99px;cursor:pointer;font-family:var(--ff-sans);transition:all .15s}
+.f-btn:hover,.f-btn.active{background:var(--ink);color:#fff;border-color:var(--ink)}
+.f-btn .n{font-size:10px;opacity:.65;margin-left:4px}
+.f-search{flex:1;min-width:200px;border:1px solid var(--border);border-radius:99px;padding:7px 16px;font-size:13px;font-family:var(--ff-sans);background:var(--bg)}
+.f-search:focus{outline:none;border-color:var(--gold)}
+.f-check{font-size:12px;color:var(--ink2);display:flex;align-items:center;gap:6px;cursor:pointer}
+.f-count{margin-left:auto;font-size:12px;color:var(--ink3)}
+@media(max-width:700px){.filters{position:static}.f-label{min-width:auto;width:100%}}
+
+/* エリア見出し */
+.area-block{margin-bottom:36px;scroll-margin-top:200px}
+.area-head{display:flex;align-items:baseline;gap:12px;padding-bottom:10px;margin-bottom:14px;border-bottom:1px solid var(--border)}
+.area-head h2{font-family:'Noto Serif JP',serif;font-size:20px;font-weight:700}
+.area-head .en{font-family:var(--ff-serif);font-style:italic;color:var(--gold);font-size:14px}
+.area-head .cities{font-size:12px;color:var(--ink3);margin-left:auto}
+
+/* カード */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:14px}
+.card{background:var(--card-bg);border:1px solid var(--border);border-radius:var(--radius);padding:16px 18px;display:flex;flex-direction:column;gap:8px;position:relative;transition:box-shadow .18s,border-color .18s}
+.card:hover{box-shadow:0 4px 18px rgba(0,0,0,.07);border-color:var(--gold)}
+.card::before{content:'';position:absolute;left:0;top:12px;bottom:12px;width:3px;border-radius:99px;background:var(--border)}
+.card.t-studio::before{background:var(--gold)}
+.card.t-circle::before{background:var(--teal)}
+.card.t-hall::before{background:#8A6BB8}
+.tags{display:flex;gap:5px;flex-wrap:wrap}
+.tag{font-size:10px;font-weight:500;padding:1px 8px;border-radius:99px;letter-spacing:.03em}
+.tag-studio{background:var(--gold-l);color:#7A5C1E}
+.tag-circle{background:var(--teal-l);color:var(--teal)}
+.tag-hall{background:#EEE8F7;color:#5B4386}
+.tag-city{background:var(--bg2);color:var(--ink2)}
+.tag-trial{background:#FEF9EC;color:#92620A;border:1px solid #EDD99A}
+.tag-member{background:var(--red-l);color:var(--red);border:1px solid #F5C6C6}
+.tag-unv{background:#F4F4F4;color:#888;border:1px dashed #ccc}
+.c-name{font-size:16px;font-weight:700;line-height:1.4}
+.c-desc{font-size:13px;color:var(--ink2)}
+.c-meta{list-style:none;font-size:12px;color:var(--ink2);display:flex;flex-direction:column;gap:3px}
+.c-meta li{display:flex;gap:6px;align-items:flex-start}
+.c-meta .ic{width:16px;flex-shrink:0;text-align:center;opacity:.7}
+.c-meta a{color:var(--ink2)}
+.c-actions{margin-top:auto;display:flex;gap:8px;flex-wrap:wrap;padding-top:6px}
+.c-btn{font-size:12px;text-decoration:none;padding:6px 14px;border-radius:6px;font-weight:500}
+.c-btn-web{background:var(--ink);color:#fff}
+.c-btn-tel{background:var(--bg2);color:var(--ink);border:1px solid var(--border)}
+.c-btn-party{background:var(--gold-l);color:#7A5C1E}
+.empty{text-align:center;padding:40px;color:var(--ink3);background:var(--card-bg);border:1px dashed var(--border);border-radius:var(--radius)}
+
+/* 掲載依頼 */
+.req{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:20px}
+@media(max-width:700px){.req{grid-template-columns:1fr}}
+.req-card{background:var(--ink);color:#fff;border-radius:var(--radius);padding:22px 24px;position:relative;overflow:hidden}
+.req-card::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 60% 80% at 90% 40%,rgba(184,147,58,.2) 0%,transparent 70%);pointer-events:none}
+.req-card h3{font-family:var(--ff-serif);font-size:19px;margin-bottom:6px;position:relative}
+.req-card p{font-size:13px;color:rgba(255,255,255,.7);margin-bottom:14px;position:relative}
+.req-card a{position:relative;display:inline-block;background:var(--gold);color:var(--ink);text-decoration:none;font-size:13px;font-weight:500;padding:9px 20px;border-radius:99px}
+.req-card.light{background:var(--card-bg);color:var(--ink);border:1px solid var(--border)}
+.req-card.light::before{display:none}
+.req-card.light p{color:var(--ink2)}
+
+/* フッター */
+.site-footer{background:var(--ink);color:rgba(255,255,255,.6);padding:32px clamp(16px,5vw,48px);margin-top:48px;font-size:12px}
+.footer-inner{max-width:1100px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px}
+.footer-logo{font-family:var(--ff-serif);font-size:16px;color:#fff;font-weight:600}
+.footer-links{display:flex;gap:16px;flex-wrap:wrap}
+.footer-links a{color:rgba(255,255,255,.5);text-decoration:none}
+.footer-links a:hover{color:#fff}
+@media(max-width:600px){
+  .header-nav .nav-hide{display:none}
+  .btn-post{font-size:12px!important;padding:6px 12px!important}
+  .grid{grid-template-columns:1fr}
+  .footer-inner{flex-direction:column;align-items:flex-start}
+}
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="header-inner">
+    <a href="index.html" class="site-logo">兵庫<em>Dance</em>Party</a>
+    <nav class="header-nav">
+      <a href="calendar.html" class="nav-hide">カレンダー</a>
+      <a href="index.html" class="nav-hide">パーティー一覧</a>
+      <a href="venues.html" class="nav-hide">会場別一覧</a>
+      <a href="studios.html" class="nav-hide current">教室・サークル</a>
+      <a href="beginner.html" class="nav-hide">はじめての方へ</a>
+      <a href="submit.html" class="btn-post">＋ パーティーを掲載する</a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="hero-inner">
+    <p class="breadcrumb"><a href="index.html">トップ</a> ／ 教室・サークル紹介</p>
+    <p class="hero-eyebrow">Studios &amp; Circles in Hyogo</p>
+    <h1 class="hero-title">兵庫県の<em>社交ダンス</em><br>教室・サークル紹介</h1>
+    <p class="hero-desc">神戸・阪神・三田北摂・播磨・淡路など、兵庫県内の社交ダンス教室、サークル、ダンスホール・練習場をエリア別にまとめました。「近くで習いたい」「仲間と練習したい」方の教室探しにご活用ください。</p>
+  </div>
+</section>
+
+<div class="wrap">
+
+  <div class="notice">
+    <strong>ご利用にあたって</strong>
+    <ul>
+      <li>掲載内容は、各教室・サークルの公式サイトや紹介サイトなど、<strong>ウェブ上の公開情報をもとに作成</strong>しています（2026年12月時点）。レッスン内容・料金・所在地などは変わっている場合があります。</li>
+      <li><span class="tag tag-unv">情報未確認</span> の付いた掲載先は、最新の活動状況を確認できていません。必ずリンク先や電話で事前にご確認ください。</li>
+      <li>サークルの中には<strong>会員のみ参加できるもの</strong>や、見学・入会に事前の問い合わせが必要なものがあります。また、<strong>連絡先が登録されていないサークル</strong>もあります。</li>
+    </ul>
+  </div>
+
+  <!-- フィルター -->
+  <div class="filters" role="search">
+    <div class="f-row" id="area-filters">
+      <span class="f-label">エリア</span>
+      <button class="f-btn active" data-area="all">すべて</button>
+      <button class="f-btn" data-area="kobe">神戸市内</button>
+      <button class="f-btn" data-area="hanshin">阪神</button>
+      <button class="f-btn" data-area="sanda">三田・北摂</button>
+      <button class="f-btn" data-area="harima">播磨</button>
+      <button class="f-btn" data-area="other">丹波・淡路</button>
+    </div>
+    <div class="f-row" id="type-filters">
+      <span class="f-label">種類</span>
+      <button class="f-btn active" data-type="all">すべて</button>
+      <button class="f-btn" data-type="studio">ダンス教室</button>
+      <button class="f-btn" data-type="circle">サークル・団体</button>
+      <button class="f-btn" data-type="hall">ダンスホール・練習場</button>
+    </div>
+    <div class="f-row">
+      <input type="search" class="f-search" id="q" placeholder="教室名・市区町村・駅名で検索（例：塚口、須磨）" aria-label="キーワード検索">
+      <label class="f-check"><input type="checkbox" id="trial-only"> 体験・見学ありのみ</label>
+      <span class="f-count" id="count"></span>
+    </div>
+  </div>
+
+  <div id="list"></div>
+
+  <!-- 掲載依頼 -->
+  <div class="req">
+    <div class="req-card">
+      <h3>教室・サークルの掲載を受け付けています</h3>
+      <p>このページへの掲載・掲載内容の修正・削除のご依頼は無料です。レッスン日や体験の有無、連絡先などをお知らせください。</p>
+      <a href="request.html">掲載・修正を依頼する →</a>
+    </div>
+    <div class="req-card light">
+      <h3>サークルの主催者の皆さまへ</h3>
+      <p>連絡先が登録されていないため、参加希望の方がお問い合わせできないサークルがあります。お手数ですが、情報登録掲載ページより連絡先のご登録をお願いします。</p>
+      <a href="submit.html">情報登録掲載ページへ →</a>
+    </div>
+  </div>
+
+</div>
+
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-logo">兵庫 Dance Party</div>
+    <div class="footer-links">
+      <a href="studios.html">教室・サークル</a>
+      <a href="beginner.html">はじめての方へ</a>
+      <a href="about.html">このサイトについて</a>
+      <a href="submit.html">掲載申請</a>
+      <a href="request.html">HP作成・リンク依頼</a>
+      <a href="about.html#contact">お問い合わせ</a>
+    </div>
+    <div>© 2026 兵庫ダンスパーティー情報</div>
+  </div>
+</footer>
+
+<script>
+/* ──────────────────────────────────────────────
+   掲載データ
+   area : kobe / hanshin / sanda / harima / other
+   type : studio（教室） / circle（サークル・団体） / hall（ホール・練習場）
+   trial: true = 体験・見学の案内あり
+   member: true = 会員限定・要問い合わせ
+   unverified: true = 最新の活動状況が未確認
+   追加・修正はこの配列を編集してください
+────────────────────────────────────────────── */
+const DATA = [
+  /* ── 神戸市内 ── */
+  {area:'kobe',type:'studio',name:'ダンス教室ソシエテエレガン',city:'神戸市中央区',
+   addr:'三宮センタープラザ西館5階',access:'三宮駅周辺',tel:'078-391-2565',
+   url:'https://societeelegante.wixsite.com/mysite',trial:true,
+   desc:'初心者から経験者まで。スタンダード・ラテン各種目に対応。見学・相談歓迎。'},
+  {area:'kobe',type:'studio',name:'ダンシングスタジオT2',city:'神戸市兵庫区',
+   addr:'駅南通1-2-3 2F',access:'JR兵庫駅 徒歩2分',tel:'078-651-1121',
+   url:'http://www.dancingstudio-t2.jp/',trial:true,
+   desc:'体験レッスン可。三宮クレアホールでのパーティーも主催。'},
+  {area:'kobe',type:'studio',name:'大開ダンススタジオ',city:'神戸市兵庫区',
+   addr:'大開通8丁目1-21 イーデンハイツオクトピア2F',access:'',tel:'078-578-3737',
+   url:'http://social-dance.jp/site/105000366/',trial:true,
+   desc:'見学可。フリータイムの練習場としても利用できます。'},
+  {area:'kobe',type:'studio',name:'ダンススタジオプラット',city:'神戸市須磨区',
+   addr:'飛松町3丁目2-5 ナカタビル2F',access:'',tel:'078-747-0286',
+   url:'http://www.dance-kasaya.com/index.html',trial:true,
+   desc:'日本ボールルームダンス連盟（JBDF）認定教室。見学・体験レッスン可。'},
+  {area:'kobe',type:'studio',name:'フジワラダンススタジオ',city:'神戸市東灘区',
+   addr:'本山中町4-19-23 サンライトビル3F',access:'JR摂津本山駅',tel:'078-441-1059',
+   url:'http://www.lets-dance.jp/products/detail.php?product_id=675',
+   desc:'社交ダンス教室紹介サイト掲載情報。'},
+  {area:'kobe',type:'studio',name:'加野ダンススタジオ',city:'神戸市灘区',
+   addr:'王子町1-2-8 虹ヶ丘ビル3F',access:'JR灘駅 徒歩5分',tel:'078-802-0715',
+   url:'http://www.lets-dance.jp/products/detail.php?product_id=659',
+   desc:'社交ダンス教室紹介サイト掲載情報。'},
+  {area:'kobe',type:'studio',name:'幸村ダンススクール',city:'神戸市灘区',
+   addr:'深田町4-1-45 PORTA六甲道4F',access:'JR六甲道・阪神新在家・阪急六甲',tel:'078-843-1055',
+   url:'https://yukimuradance.jimdofree.com/',trial:true,
+   desc:'プライベートレッスン・グループレッスンあり。期間限定の無料体験レッスンの案内あり。月〜金 12:00〜22:00、土・祝 12:00〜18:00、日曜定休。'},
+  {area:'kobe',type:'studio',name:'ダンススタジオいつき',city:'神戸市',
+   addr:'',access:'',tel:'',url:'http://www.dance-studio-itsuki.net/',trial:true,
+   desc:'無料体験レッスン（グループレッスン）・無料見学の案内あり。所在地はリンク先でご確認ください。'},
+  {area:'kobe',type:'studio',name:'クニヒロダンススタジオ',city:'神戸市',
+   url:'http://www.kunihirodance.com/index.html',unverified:true},
+  {area:'kobe',type:'studio',name:'濱田哲平ダンススタジオ',city:'神戸市',
+   url:'http://www.teppei-h-ds.com/',unverified:true},
+  {area:'kobe',type:'studio',name:'ダンススタジオアド',city:'神戸市',
+   url:'https://www.addandandance.com/',unverified:true},
+  {area:'kobe',type:'studio',name:'ダンススタジオ・ザ・ウェーブ',city:'神戸市',
+   url:'http://thewave.co.jp/index.html',unverified:true},
+  {area:'kobe',type:'studio',name:'ダンススタジオSwing',city:'神戸市',
+   url:'http://www.dance-swing.net/index.html',unverified:true},
+  {area:'kobe',type:'hall',name:'ダンスホール スリーセブン',city:'神戸市長田区',
+   addr:'北町1-54 高速長田ステーションビル4F',access:'高速長田駅 直結',tel:'078-578-0777',
+   url:'https://threeseven0777.com/',trial:true,
+   desc:'初心者向けレッスン、定期パーティー（一人参加可）、練習会・サークル活動の場。10:30〜20:30・年中無休。',party:true},
+  {area:'kobe',type:'hall',name:'三宮クレアホール',city:'神戸市中央区',
+   addr:'',access:'三宮駅周辺',tel:'078-265-6566',
+   url:'http://papaya.sandakan.org/kurea.html',
+   desc:'各サークル・教室の定期パーティーが開かれる会場。月次予定はリンク先でご確認ください。',party:true},
+  {area:'kobe',type:'hall',name:'社交ダンス練習場アート',city:'神戸市東灘区',
+   url:'http://www.artdance.jp/',unverified:true},
+  {area:'kobe',type:'hall',name:'ダンススタジオ・カーニバル',city:'神戸市中央区',
+   url:'http://www.dance-carnival.com/',unverified:true},
+  {area:'kobe',type:'circle',name:'神戸YMCA社交ダンスクラブ',city:'神戸市',
+   addr:'練習会場：新開地アートひろば・湊川ホール ほか',access:'主に土曜日に練習',
+   url:'https://so7348.wixsite.com/kobeymcadance',
+   desc:'クラブ員募集中。練習日程・会費はリンク先でご確認ください。'},
+  {area:'kobe',type:'circle',name:'サークル六甲',city:'神戸市中央区',
+   addr:'活動会場：神戸中央区文化センター',member:true,party:true,
+   desc:'年忘れパーティーなどを主催。連絡先未登録のため、入会・参加条件はパーティー情報から主催者へお問い合わせください。'},
+  {area:'kobe',type:'circle',name:'迎賓館グループ',city:'神戸市中央区',
+   addr:'活動会場：神戸中央区文化センター',member:true,party:true,
+   desc:'クリスマス・年忘れパーティーなどを主催。連絡先未登録。'},
+  {area:'kobe',type:'circle',name:'青い鳥',city:'神戸市中央区',
+   addr:'活動会場：神戸中央区文化センター',member:true,party:true,
+   desc:'抽選会付きパーティーなどを主催。連絡先未登録。'},
+  {area:'kobe',type:'circle',name:'花＆はな',city:'神戸市',
+   addr:'活動会場：三宮クレアホール・スリーセブン',member:true,party:true,
+   desc:'定期パーティーを主催。連絡先未登録。'},
+
+  /* ── 阪神 ── */
+  {area:'hanshin',type:'studio',name:'ツユグチソシアルダンススクール',city:'尼崎市',
+   addr:'南塚口町1-1-18 サンバースト3F',access:'阪急塚口駅 南口 徒歩2分',tel:'06-6426-3711',
+   url:'http://tsuyuguchi-dance.com/',trial:true,
+   desc:'初心者歓迎。見学は何度でも可、グループレッスン体験1回無料、個人レッスン無料体験（10〜15分）あり。'},
+  {area:'hanshin',type:'studio',name:'ダンススタジオオカノ',city:'尼崎市',
+   addr:'東園田町8-110-12 東園田21ビル1F',access:'阪急園田駅 徒歩5分',tel:'06-6492-2811',
+   url:'http://www.lets-dance.jp/products/detail.php?product_id=648',
+   desc:'社交ダンス教室紹介サイト掲載情報。'},
+  {area:'hanshin',type:'studio',name:'シラトリダンススクール',city:'伊丹市',
+   addr:'西台3-9-20 アシビル4F',access:'阪急伊丹駅すぐ',tel:'072-779-9779',
+   url:'http://www.shiratoridance.jp/',trial:true,
+   desc:'初心者コースあり。無料体験レッスンの案内あり。'},
+  {area:'hanshin',type:'studio',name:'林ダンススタジオ',city:'西宮市',
+   addr:'池田町9-7 フレンテ西館315号',access:'JR西宮駅',tel:'0798-36-5108',
+   url:'http://www.lets-dance.jp/products/detail.php?product_id=2620',
+   desc:'社交ダンス教室紹介サイト掲載情報。'},
+  {area:'hanshin',type:'studio',name:'ハピネスダンスアカデミー',city:'西宮市',
+   addr:'',access:'JR甲子園口駅 徒歩3分',tel:'',
+   url:'http://happinessdance.com/',
+   desc:'社交ダンススタジオ。詳細はリンク先でご確認ください。'},
+  {area:'hanshin',type:'studio',name:'杭瀬ダンススクール',city:'尼崎市',
+   url:'http://hccweb6.bai.ne.jp/~hgi41301/index.html',unverified:true},
+  {area:'hanshin',type:'studio',name:'芦屋・夙川カルチュアアカデミー',city:'芦屋市・西宮市',
+   url:'http://www.as-ca.com/',unverified:true},
+  {area:'hanshin',type:'studio',name:'プレヤーデスダンス教室',city:'西宮市',
+   url:'http://uotanidance23.wix.com/pleiades-dance',unverified:true},
+  {area:'hanshin',type:'studio',name:'スタジオDo',city:'西宮市',
+   url:'https://www.studio-do.info/',unverified:true},
+  {area:'hanshin',type:'circle',name:'パパイヤ',city:'西宮市',
+   url:'http://papayadance.club/index.html',unverified:true},
+  {area:'hanshin',type:'circle',name:'スマイルサークル・フレンズサークル',city:'尼崎市',
+   addr:'活動会場：サンシビック尼崎',member:true,party:true,
+   desc:'サンシビック尼崎での定期パーティーを主催。連絡先未登録。'},
+
+  /* ── 三田・北摂 ── */
+  {area:'sanda',type:'studio',name:'ダンスガーデンG・O',city:'川西市',
+   addr:'栄町11-3 パルティK2 209号',access:'阪急川西能勢口駅 徒歩1分',tel:'072-756-6133',
+   url:'https://dancegarden-go.com/',trial:true,
+   desc:'未経験者向けの無料お試し体験レッスンの案内あり。月〜土 11:00〜20:00（土は18:00まで）、日・祝休。'},
+  {area:'sanda',type:'studio',name:'カルチャースタジオ キワリ',city:'三田市',
+   member:true,party:true,
+   desc:'合同パーティーなどを主催。教室の詳細はパーティー情報から主催者へお問い合わせください。'},
+  {area:'sanda',type:'circle',name:'三田社交ダンス同好会',city:'三田市',
+   addr:'活動会場：三田市広野市民センター',member:true,party:true,
+   url:'http://www.eonet.ne.jp/~dance-party/',
+   desc:'広野市民センターでの定期パーティー・年忘れパーティーなどを主催。'},
+  {area:'sanda',type:'circle',name:'愛メロディー',city:'三田市',
+   addr:'活動会場：三田市広野市民センター',member:true,party:true,
+   desc:'クリスマスパーティーなどを主催。'},
+  {area:'sanda',type:'circle',name:'ダンシングJOY',city:'三田市',
+   url:'https://peraichi.com/landing_pages/view/gy9vi',unverified:true},
+  {area:'sanda',type:'circle',name:'猪名川社交ダンス倶楽部',city:'猪名川町',
+   addr:'活動会場：猪名川町内の公民館',
+   url:'https://tatsumi-n.private.coocan.jp/Inagawa_HP/Top.html',
+   desc:'会員募集中。活動日などはリンク先でご確認ください。'},
+  {area:'sanda',type:'circle',name:'日生社交ダンス愛好会',city:'猪名川町',
+   addr:'活動会場：日生公民館',member:true,party:true,
+   desc:'日生公民館でのダンスパーティーを主催。'},
+
+  /* ── 播磨 ── */
+  {area:'harima',type:'studio',name:'Dance zone VIVACE（ダンスゾーン ヴィヴァーチェ）',city:'明石市',
+   addr:'大久保町駅前1丁目11-8 水田ビル3F',access:'JR大久保駅 徒歩2分',tel:'080-4392-0798',
+   url:'https://www.dancezonevivace.com/',trial:true,
+   desc:'社交ダンス（ボールルーム）教室。40分のマンツーマン無料体験レッスンあり（LINEまたは電話で予約）。10:00〜21:00、木・日曜定休。'},
+  {area:'harima',type:'studio',name:'ダンス クレア（Dance Crea）',city:'明石市',
+   addr:'',access:'JR魚住駅 北へ徒歩2分',tel:'078-947-0139',
+   url:'https://dancecrea.jimdofree.com/',trial:true,
+   desc:'日本ボールルームダンス連盟認定の社交ダンス教室。初めての方は無料体験レッスンあり（要予約）。グループレッスンは月・土・日に開講。'},
+  {area:'harima',type:'studio',name:'明石ホワイトローズダンススクール',city:'明石市',
+   url:'http://spze8hq9.wix.com/whiterose',unverified:true},
+  {area:'harima',type:'studio',name:'マサタニダンススタジオ',city:'加古川市',
+   url:'http://www.masatani-dancestudio.com/',unverified:true},
+  {area:'harima',type:'studio',name:'三好ダンス教室',city:'姫路市',
+   url:'http://www.miyoshi-dance.com/',unverified:true},
+  {area:'harima',type:'studio',name:'フーズダンスアカデミー',city:'姫路市',
+   url:'http://www.fus-dance.jp/',unverified:true},
+  {area:'harima',type:'circle',name:'いなみ野学園 社交ダンス部',city:'加古川市',
+   url:'https://sites.google.com/view/inamino-clubtop-pb/%E4%BD%93%E3%82%92%E5%8B%95%E3%81%8B%E3%81%9D%E3%81%86/%E7%A4%BE%E4%BA%A4%E3%83%80%E3%83%B3%E3%82%B9%E9%83%A8/dansu',member:true,
+   desc:'高齢者大学（いなみ野学園）のクラブ活動。新入部員歓迎会や三大学交流などの活動を行っています。参加条件はリンク先・学園へお問い合わせください。'},
+
+  /* ── 丹波・淡路 ── */
+  {area:'other',type:'studio',name:'MCスタジオ',city:'丹波篠山市',
+   url:'https://ameblo.jp/mc-studio-dance-life/',unverified:true},
+  {area:'other',type:'studio',name:'川上ダンススクール・ろくめいかん',city:'南あわじ市',
+   url:'http://www.page.sannet.ne.jp/h-kawakami/',unverified:true}
+];
+
+const AREAS = {
+  kobe:   {name:'神戸市内',  en:'Kobe',    cities:'中央区・兵庫区・長田区・須磨区・灘区・東灘区・北区 ほか'},
+  hanshin:{name:'阪神',      en:'Hanshin', cities:'尼崎・西宮・芦屋・伊丹・宝塚'},
+  sanda:  {name:'三田・北摂',en:'Sanda',   cities:'三田・川西・猪名川'},
+  harima: {name:'播磨',      en:'Harima',  cities:'明石・加古川・姫路・三木 ほか'},
+  other:  {name:'丹波・淡路',en:'Others',  cities:'丹波篠山・丹波・但馬・淡路'}
+};
+const TYPES = {studio:'ダンス教室',circle:'サークル・団体',hall:'ダンスホール・練習場'};
+
+let state = {area:'all',type:'all',q:'',trial:false};
+
+function esc(s){return String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+
+function card(d){
+  const tags = [
+    `<span class="tag tag-${d.type}">${TYPES[d.type]}</span>`,
+    `<span class="tag tag-city">${esc(d.city)}</span>`,
+    d.trial ? '<span class="tag tag-trial">体験・見学あり</span>' : '',
+    d.member ? '<span class="tag tag-member">会員制・要問い合わせ</span>' : '',
+    d.unverified ? '<span class="tag tag-unv">情報未確認</span>' : ''
+  ].join('');
+  const meta = [];
+  if(d.addr)   meta.push(`<li><span class="ic">📍</span>${esc(d.addr)}</li>`);
+  if(d.access) meta.push(`<li><span class="ic">🚉</span>${esc(d.access)}</li>`);
+  if(d.tel)    meta.push(`<li><span class="ic">📞</span><a href="tel:${d.tel.replace(/-/g,'')}">${esc(d.tel)}</a></li>`);
+  const desc = d.unverified && !d.desc
+    ? '最新の活動状況・所在地を確認できていません。リンク先でご確認ください。'
+    : esc(d.desc);
+  const acts = [];
+  if(d.url) acts.push(`<a class="c-btn c-btn-web" href="${esc(d.url)}" target="_blank" rel="noopener">ホームページ →</a>`);
+  if(d.tel) acts.push(`<a class="c-btn c-btn-tel" href="tel:${d.tel.replace(/-/g,'')}">電話する</a>`);
+  if(d.party) acts.push(`<a class="c-btn c-btn-party" href="index.html#party-list">パーティー情報</a>`);
+  return `<article class="card t-${d.type}">
+    <div class="tags">${tags}</div>
+    <h3 class="c-name">${esc(d.name)}</h3>
+    ${desc ? `<p class="c-desc">${desc}</p>` : ''}
+    ${meta.length ? `<ul class="c-meta">${meta.join('')}</ul>` : ''}
+    ${acts.length ? `<div class="c-actions">${acts.join('')}</div>` : ''}
+  </article>`;
+}
+
+function match(d){
+  if(state.area!=='all' && d.area!==state.area) return false;
+  if(state.type!=='all' && d.type!==state.type) return false;
+  if(state.trial && !d.trial) return false;
+  if(state.q){
+    const hay = [d.name,d.city,d.addr,d.access,d.desc].join(' ').toLowerCase();
+    if(!hay.includes(state.q.toLowerCase())) return false;
+  }
+  return true;
+}
+
+function render(){
+  const list = document.getElementById('list');
+  const hits = DATA.filter(match);
+  // 確認済みを先に、未確認を後に
+  const order = d => (d.unverified?1:0);
+  let html = '';
+  Object.keys(AREAS).forEach(a=>{
+    const items = hits.filter(d=>d.area===a).sort((x,y)=>order(x)-order(y));
+    if(!items.length) return;
+    const A = AREAS[a];
+    html += `<section class="area-block" id="area-${a}">
+      <div class="area-head"><h2>${A.name}</h2><span class="en">${A.en}</span><span class="cities">${A.cities}</span></div>
+      <div class="grid">${items.map(card).join('')}</div></section>`;
+  });
+  list.innerHTML = html || '<div class="empty">条件に合う教室・サークルが見つかりませんでした。条件を変えてお試しください。</div>';
+  document.getElementById('count').textContent = hits.length + '件';
+}
+
+function counts(){
+  document.querySelectorAll('#area-filters .f-btn').forEach(b=>{
+    const a=b.dataset.area; const n = a==='all'?DATA.length:DATA.filter(d=>d.area===a).length;
+    b.insertAdjacentHTML('beforeend',`<span class="n">${n}</span>`);
+  });
+}
+
+document.getElementById('area-filters').addEventListener('click',e=>{
+  const b=e.target.closest('.f-btn'); if(!b) return;
+  document.querySelectorAll('#area-filters .f-btn').forEach(x=>x.classList.remove('active'));
+  b.classList.add('active'); state.area=b.dataset.area; render();
+});
+document.getElementById('type-filters').addEventListener('click',e=>{
+  const b=e.target.closest('.f-btn'); if(!b) return;
+  document.querySelectorAll('#type-filters .f-btn').forEach(x=>x.classList.remove('active'));
+  b.classList.add('active'); state.type=b.dataset.type; render();
+});
+document.getElementById('q').addEventListener('input',e=>{state.q=e.target.value.trim(); render();});
+document.getElementById('trial-only').addEventListener('change',e=>{state.trial=e.target.checked; render();});
+
+// URLの #kobe などで初期エリアを指定可能（例：studios.html#hanshin）
+const h = location.hash.replace('#','');
+if(AREAS[h]){
+  state.area=h;
+  document.querySelectorAll('#area-filters .f-btn').forEach(x=>x.classList.toggle('active',x.dataset.area===h));
+}
+counts();
+render();
+</script>
+</body>
+</html>
