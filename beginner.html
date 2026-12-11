@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-FHNTE52RVX"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-FHNTE52RVX');
+</script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>はじめての社交ダンス・パーティーデビューガイド | 兵庫ダンスパーティー情報</title>
+<meta name="description" content="社交ダンスに興味がある方・初心者向けに、始め方、ダンスパーティーの流れ、マナー、服装、参加前の確認ポイント（会員限定・要問い合わせのパーティー）までやさしく解説。兵庫県内のパーティー探しにも。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@400;500;700&family=Noto+Sans+JP:wght@300;400;500;700&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#FAF8F3;--bg2:#F2EFE7;--ink:#1C1A14;--ink2:#5C5847;--ink3:#9C9580;
+  --gold:#B8933A;--gold-l:#F0E4C0;--teal:#1D7A6B;--teal-l:#DCF0EC;
+  --red:#C0392B;--red-l:#FEF0F0;--border:#DDD9CE;--card-bg:#FFFFFF;--radius:10px;
+  --ff-serif:'Cormorant Garamond','Noto Serif JP',serif;--ff-sans:'Noto Sans JP',sans-serif;
+}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font-family:var(--ff-sans);line-height:1.85;font-size:15px}
+a{color:var(--teal)}
+
+/* ヘッダー */
+.site-header{background:var(--ink);color:#fff;padding:0 clamp(16px,5vw,48px);position:sticky;top:0;z-index:100}
+.header-inner{max-width:1100px;margin:0 auto;display:flex;align-items:center;gap:16px;height:56px}
+.site-logo{font-family:var(--ff-serif);font-size:clamp(14px,2.5vw,20px);font-weight:600;letter-spacing:.04em;color:#fff;text-decoration:none;white-space:nowrap}
+.site-logo em{color:var(--gold)}
+.header-nav{display:flex;gap:2px;margin-left:auto;align-items:center}
+.header-nav a{color:rgba(255,255,255,.75);text-decoration:none;font-size:13px;padding:6px 12px;border-radius:6px;white-space:nowrap;transition:background .15s,color .15s}
+.header-nav a:hover,.header-nav a.current{background:rgba(255,255,255,.1);color:#fff}
+.btn-post{background:var(--gold);color:var(--ink)!important;font-weight:500;padding:7px 16px!important;border-radius:99px!important}
+
+/* ヒーロー */
+.hero{background:var(--ink);color:#fff;padding:clamp(40px,8vw,72px) clamp(16px,5vw,48px) clamp(32px,6vw,56px);position:relative;overflow:hidden}
+.hero::before{content:'';position:absolute;inset:0;pointer-events:none;
+  background:radial-gradient(ellipse 60% 80% at 80% 50%,rgba(184,147,58,.18) 0%,transparent 70%),radial-gradient(ellipse 40% 60% at 20% 80%,rgba(29,122,107,.15) 0%,transparent 60%)}
+.hero-inner{max-width:900px;margin:0 auto;position:relative}
+.breadcrumb{font-size:11px;color:rgba(255,255,255,.45);margin-bottom:14px}
+.breadcrumb a{color:rgba(255,255,255,.6);text-decoration:none}
+.hero-eyebrow{font-size:11px;letter-spacing:.18em;color:var(--gold);text-transform:uppercase;font-weight:500;margin-bottom:12px}
+.hero-title{font-family:var(--ff-serif);font-size:clamp(26px,4.6vw,46px);line-height:1.3;font-weight:600;margin-bottom:16px}
+.hero-title em{font-style:italic;color:var(--gold)}
+.hero-desc{font-size:clamp(13px,1.5vw,15px);color:rgba(255,255,255,.72);max-width:600px}
+
+/* レイアウト */
+.wrap{max-width:900px;margin:0 auto;padding:clamp(24px,5vw,48px) clamp(16px,5vw,32px)}
+
+/* 目次 */
+.toc{background:var(--card-bg);border:1px solid var(--border);border-radius:var(--radius);padding:20px 24px;margin-bottom:40px}
+.toc-title{font-size:11px;letter-spacing:.14em;color:var(--ink3);font-weight:500;margin-bottom:10px}
+.toc ol{list-style:none;counter-reset:toc;display:grid;grid-template-columns:1fr 1fr;gap:4px 24px}
+.toc li{counter-increment:toc}
+.toc a{color:var(--ink);text-decoration:none;font-size:14px;display:flex;gap:8px;padding:4px 0}
+.toc a::before{content:counter(toc,decimal-leading-zero);font-family:var(--ff-serif);color:var(--gold);font-weight:600}
+.toc a:hover{color:var(--gold)}
+@media(max-width:600px){.toc ol{grid-template-columns:1fr}}
+
+/* セクション */
+.sec{margin-bottom:56px;scroll-margin-top:72px}
+.sec-label{font-family:var(--ff-serif);font-size:13px;color:var(--gold);letter-spacing:.12em;font-style:italic}
+.sec h2{font-family:'Noto Serif JP',serif;font-size:clamp(20px,3vw,26px);font-weight:700;line-height:1.45;margin:4px 0 18px;padding-bottom:12px;border-bottom:1px solid var(--border)}
+.sec h3{font-size:16px;font-weight:700;margin:22px 0 8px}
+.sec p{color:var(--ink2);margin-bottom:12px}
+.sec p strong{color:var(--ink)}
+
+/* カード類 */
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:16px 0}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:16px 0}
+@media(max-width:700px){.grid2,.grid3{grid-template-columns:1fr}}
+.card{background:var(--card-bg);border:1px solid var(--border);border-radius:var(--radius);padding:18px 20px}
+.card-head{font-weight:700;font-size:15px;margin-bottom:6px;display:flex;align-items:center;gap:8px}
+.card-sub{font-size:12px;color:var(--ink3);margin-bottom:8px}
+.card ul{list-style:none;font-size:13px;color:var(--ink2)}
+.card li{padding:3px 0 3px 16px;position:relative}
+.card li::before{content:'';position:absolute;left:2px;top:12px;width:6px;height:6px;border-radius:50%;background:var(--gold)}
+.card .fit{margin-top:10px;font-size:12px;background:var(--bg2);border-radius:6px;padding:6px 10px;color:var(--ink2)}
+.dance-tag{display:inline-block;font-size:12px;padding:3px 10px;border-radius:99px;margin:3px 4px 3px 0}
+.tag-std{background:var(--gold-l);color:#7A5C1E}
+.tag-lat{background:var(--teal-l);color:var(--teal)}
+
+/* タイムライン */
+.timeline{list-style:none;position:relative;margin:16px 0;padding-left:28px}
+.timeline::before{content:'';position:absolute;left:8px;top:6px;bottom:6px;width:2px;background:var(--border)}
+.timeline li{position:relative;padding:0 0 18px}
+.timeline li::before{content:'';position:absolute;left:-25px;top:7px;width:12px;height:12px;border-radius:50%;background:var(--card-bg);border:2px solid var(--gold)}
+.tl-step{font-weight:700;font-size:15px}
+.tl-desc{font-size:13px;color:var(--ink2)}
+
+/* 注意ボックス */
+.notice{border-radius:var(--radius);padding:20px 22px;margin:18px 0;border:1px solid}
+.notice-warn{background:var(--red-l);border-color:#F5C6C6}
+.notice-info{background:var(--teal-l);border-color:#B5DDD4}
+.notice-title{font-weight:700;font-size:15px;margin-bottom:8px;display:flex;align-items:center;gap:8px}
+.notice-warn .notice-title{color:var(--red)}
+.notice-info .notice-title{color:var(--teal)}
+.notice-contact{background:var(--card-bg);border-color:var(--gold)}
+.notice-contact .notice-title{color:#7A5C1E}
+.organizer-req{margin-top:14px;background:var(--gold-l);border-radius:8px;padding:14px 16px}
+.organizer-req-title{font-weight:700;color:var(--ink)!important;margin-bottom:4px}
+.organizer-req p{margin-bottom:8px}
+.btn-organizer{display:inline-block;background:var(--ink);color:#fff;text-decoration:none;font-size:13px;font-weight:500;padding:8px 18px;border-radius:99px}
+.btn-organizer:hover{opacity:.85}
+.notice p,.notice li{font-size:14px;color:var(--ink2)}
+.notice ul{padding-left:20px;margin-top:6px}
+.notice li{margin-bottom:4px}
+
+/* チェックリスト */
+.checklist{list-style:none;background:var(--card-bg);border:1px solid var(--border);border-radius:var(--radius);padding:8px 20px}
+.checklist li{display:flex;gap:12px;padding:12px 0;border-bottom:1px solid var(--bg2);font-size:14px;color:var(--ink2)}
+.checklist li:last-child{border-bottom:none}
+.checklist .ck{flex-shrink:0;width:22px;height:22px;border-radius:5px;border:2px solid var(--gold);display:flex;align-items:center;justify-content:center;color:var(--gold);font-weight:700;font-size:13px;margin-top:2px}
+.checklist b{color:var(--ink);display:block;font-size:15px}
+
+/* マナー */
+.manner{display:grid;grid-template-columns:auto 1fr;gap:14px;align-items:start;padding:14px 0;border-bottom:1px dashed var(--border)}
+.manner:last-child{border-bottom:none}
+.manner-ic{width:40px;height:40px;border-radius:50%;background:var(--gold-l);display:flex;align-items:center;justify-content:center;font-size:18px}
+.manner h4{font-size:15px;margin-bottom:2px}
+.manner p{font-size:13px;margin:0}
+
+/* 用語集 */
+.glossary{display:grid;grid-template-columns:150px 1fr;background:var(--card-bg);border:1px solid var(--border);border-radius:var(--radius);overflow:hidden}
+.glossary dt,.glossary dd{padding:11px 16px;border-bottom:1px solid var(--bg2);font-size:14px}
+.glossary dt{font-weight:700;background:#FDFCF8}
+.glossary dd{color:var(--ink2)}
+@media(max-width:600px){.glossary{grid-template-columns:1fr}.glossary dt{border-bottom:none;padding-bottom:2px}}
+
+/* FAQ */
+.faq details{background:var(--card-bg);border:1px solid var(--border);border-radius:var(--radius);margin-bottom:10px}
+.faq summary{cursor:pointer;padding:14px 18px;font-weight:500;font-size:15px;list-style:none;display:flex;gap:10px;align-items:flex-start}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::before{content:'Q';font-family:var(--ff-serif);font-weight:600;color:var(--gold);font-size:18px;line-height:1.4}
+.faq summary::after{content:'+';margin-left:auto;color:var(--ink3);font-size:18px}
+.faq details[open] summary::after{content:'−'}
+.faq .ans{padding:0 18px 16px 42px;font-size:14px;color:var(--ink2)}
+
+/* PR */
+.pr-box{background:var(--card-bg);border:1px solid var(--border);border-radius:var(--radius);padding:14px 18px;margin-top:14px;display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.pr-label{font-size:9px;font-weight:600;letter-spacing:.08em;background:var(--gold-l);color:var(--gold);padding:2px 6px;border-radius:3px}
+.pr-box a{font-size:13px;color:#c45500;text-decoration:none;background:#fff8f0;border:1px solid #f0d0a0;padding:5px 12px;border-radius:4px}
+
+/* CTA */
+.cta{background:var(--ink);color:#fff;border-radius:var(--radius);padding:32px 28px;text-align:center;position:relative;overflow:hidden}
+.cta::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 60% 80% at 80% 50%,rgba(184,147,58,.2) 0%,transparent 70%);pointer-events:none}
+.cta h2{font-family:var(--ff-serif);font-size:clamp(20px,3vw,26px);margin-bottom:8px;position:relative}
+.cta p{color:rgba(255,255,255,.7);font-size:14px;margin-bottom:20px;position:relative}
+.cta-btns{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;position:relative}
+.btn-primary{background:var(--gold);color:var(--ink);text-decoration:none;font-weight:500;font-size:14px;padding:11px 24px;border-radius:99px}
+.btn-sub{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.25);color:#fff;text-decoration:none;font-size:14px;padding:10px 22px;border-radius:99px}
+.line-btn{display:inline-flex;align-items:center;gap:8px;background:#06C755;color:#fff;font-weight:700;font-size:14px;padding:10px 22px;border-radius:99px;text-decoration:none}
+
+/* フッター */
+.site-footer{background:var(--ink);color:rgba(255,255,255,.6);padding:32px clamp(16px,5vw,48px);margin-top:48px;font-size:12px}
+.footer-inner{max-width:1100px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px}
+.footer-logo{font-family:var(--ff-serif);font-size:16px;color:#fff;font-weight:600}
+.footer-links{display:flex;gap:16px;flex-wrap:wrap}
+.footer-links a{color:rgba(255,255,255,.5);text-decoration:none}
+.footer-links a:hover{color:#fff}
+
+@media(max-width:600px){
+  .header-nav .nav-hide{display:none}
+  .btn-post{font-size:12px!important;padding:6px 12px!important}
+  .footer-inner{flex-direction:column;align-items:flex-start}
+}
+</style>
+
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"FAQPage",
+  "mainEntity":[
+    {"@type":"Question","name":"一人でダンスパーティーに行っても大丈夫ですか？","acceptedAnswer":{"@type":"Answer","text":"大丈夫です。一人で参加される方は多く、会場で相手を誘ったり誘われたりして踊るのが一般的です。"}},
+    {"@type":"Question","name":"会員でなくても参加できますか？","acceptedAnswer":{"@type":"Answer","text":"パーティーによります。サークルや団体の会員のみ参加できるもの、事前予約や前売券が必要なものがあります。参加前に必ず主催者へお問い合わせください。"}},
+    {"@type":"Question","name":"まだ上手に踊れなくても参加できますか？","acceptedAnswer":{"@type":"Answer","text":"参加できます。ミキシング（ふれあい：全員で順番に相手を替えて踊る時間）がある会や、初心者歓迎の定期パーティーから始めるのがおすすめです。"}}
+  ]
+}
+</script>
+</head>
+<body>
+
+<!-- ── ヘッダー ── -->
+<header class="site-header">
+  <div class="header-inner">
+    <a href="index.html" class="site-logo">兵庫<em>Dance</em>Party</a>
+    <nav class="header-nav">
+      <a href="calendar.html" class="nav-hide">カレンダー</a>
+      <a href="index.html" class="nav-hide">パーティー一覧</a>
+      <a href="venues.html" class="nav-hide">会場別一覧</a>
+      <a href="beginner.html" class="nav-hide current">はじめての方へ</a>
+      <a href="about.html" class="nav-hide">このサイトについて</a>
+      <a href="submit.html" class="btn-post">＋ パーティーを掲載する</a>
+    </nav>
+  </div>
+</header>
+
+<!-- ── ヒーロー ── -->
+<section class="hero">
+  <div class="hero-inner">
+    <p class="breadcrumb"><a href="index.html">トップ</a> ／ はじめての方へ</p>
+    <p class="hero-eyebrow">Beginner's Guide</p>
+    <h1 class="hero-title">はじめての<em>社交ダンス</em><br>パーティーデビューガイド</h1>
+    <p class="hero-desc">「興味はあるけど、何から始めればいいの？」「パーティーって初心者が行っても大丈夫？」——そんな方のために、始め方から当日の流れ、マナー、参加前に確認しておきたいことまでをまとめました。</p>
+  </div>
+</section>
+
+<div class="wrap">
+
+  <!-- 目次 -->
+  <nav class="toc" aria-label="目次">
+    <p class="toc-title">CONTENTS</p>
+    <ol>
+      <li><a href="#about">社交ダンスってどんなもの？</a></li>
+      <li><a href="#start">始め方は3通り</a></li>
+      <li><a href="#check">参加前に必ず確認すること</a></li>
+      <li><a href="#flow">ダンスパーティー当日の流れ</a></li>
+      <li><a href="#manner">知っておきたいマナー</a></li>
+      <li><a href="#wear">服装・シューズ</a></li>
+      <li><a href="#words">パーティー情報の用語集</a></li>
+      <li><a href="#faq">よくある質問</a></li>
+    </ol>
+  </nav>
+
+  <!-- 01 -->
+  <section class="sec" id="about">
+    <p class="sec-label">01 — About</p>
+    <h2>社交ダンスってどんなもの？</h2>
+    <p>社交ダンスは、男女がペアになって音楽に合わせて踊るダンスです。大きく<strong>「スタンダード」</strong>と<strong>「ラテン」</strong>の2つのグループに分かれます。</p>
+    <div class="grid2">
+      <div class="card">
+        <div class="card-head">🎻 スタンダード</div>
+        <div class="card-sub">組んだまま、フロアを流れるように踊る</div>
+        <span class="dance-tag tag-std">ワルツ</span><span class="dance-tag tag-std">タンゴ</span><span class="dance-tag tag-std">スローフォックストロット</span><span class="dance-tag tag-std">クイックステップ</span><span class="dance-tag tag-std">ウィンナワルツ</span>
+      </div>
+      <div class="card">
+        <div class="card-head">💃 ラテン</div>
+        <div class="card-sub">リズミカルで、その場で踊る動きが多い</div>
+        <span class="dance-tag tag-lat">ルンバ</span><span class="dance-tag tag-lat">チャチャチャ</span><span class="dance-tag tag-lat">サンバ</span><span class="dance-tag tag-lat">パソドブレ</span><span class="dance-tag tag-lat">ジャイブ</span>
+      </div>
+    </div>
+    <p>パーティーではこれらに加えて、<strong>ジルバ・ブルース・スクエアルンバ</strong>など、初心者でも踊りやすい種目もよく流れます。まずはこの「踊りやすい種目」から覚えるとパーティーデビューが近づきます。</p>
+    <p>年齢を問わず楽しめ、音楽に合わせて体を動かすので<strong>運動不足の解消</strong>にもなります。人と組んで踊るので、<strong>新しい仲間づくり</strong>につながるのも魅力です。</p>
+  </section>
+
+  <!-- 02 -->
+  <section class="sec" id="start">
+    <p class="sec-label">02 — How to Start</p>
+    <h2>始め方は3通り</h2>
+    <p>いきなりパーティーに行くよりも、まずは基本のステップを習ってからの方が安心して楽しめます。自分に合った始め方を選びましょう。</p>
+    <div class="grid3">
+      <div class="card">
+        <div class="card-head">🏫 ダンス教室</div>
+        <ul>
+          <li>プロの先生に習える</li>
+          <li>個人レッスン・グループレッスンが選べる</li>
+          <li>無料体験がある教室も多い</li>
+        </ul>
+        <div class="fit">しっかり基礎から身につけたい方に</div>
+      </div>
+      <div class="card">
+        <div class="card-head">👥 サークル</div>
+        <ul>
+          <li>公民館などで定期的に活動</li>
+          <li>費用を抑えて続けやすい</li>
+          <li>仲間と一緒に練習できる</li>
+        </ul>
+        <div class="fit">気軽に・長く続けたい方に</div>
+      </div>
+      <div class="card">
+        <div class="card-head">🏛️ 公民館・自治体の講座</div>
+        <ul>
+          <li>期間限定の初心者講座が多い</li>
+          <li>市の広報やセンターで募集</li>
+          <li>同じ初心者同士で安心</li>
+        </ul>
+        <div class="fit">まずは試してみたい方に</div>
+      </div>
+    </div>
+    <p>費用や開催日は教室・サークルによって異なります。気になるところには、まず電話やホームページで問い合わせてみましょう。</p>
+  </section>
+
+  <!-- 03 -->
+  <section class="sec" id="check">
+    <p class="sec-label">03 — Before You Go</p>
+    <h2>参加前に必ず確認すること</h2>
+    <p>当サイトでは兵庫県内のさまざまなパーティーを紹介していますが、<strong>どのパーティーにも誰でも当日参加できるわけではありません。</strong>せっかく会場に行ったのに入れなかった…とならないよう、次の点を確認してから出かけましょう。</p>
+
+    <div class="notice notice-warn">
+      <p class="notice-title">⚠️ 会員のみ参加できるパーティーがあります</p>
+      <p>サークル・団体・教室が主催するパーティーの中には、<strong>その会の会員（生徒）だけが参加できるもの</strong>や、<strong>会員と一般で料金や条件が異なるもの</strong>があります。</p>
+      <ul>
+        <li>「会員無料」「会員交流」などと書かれている会は、一般の方が参加できない場合があります</li>
+        <li>一般参加ができる場合でも、事前申込や紹介が必要なことがあります</li>
+        <li>掲載情報だけでは参加条件が分からないこともあります</li>
+      </ul>
+      <p style="margin-top:10px"><strong>参加できるかどうかは、必ず事前に主催者へお問い合わせください。</strong>各パーティーカードに記載の電話番号、またはリンク先の主催者ページからご確認いただけます。</p>
+    </div>
+
+    <div class="notice notice-contact">
+      <p class="notice-title">📞 主催者へのお問い合わせについて</p>
+      <p>当サイトでは、<strong>主催者の連絡先が登録されていないパーティーがあること</strong>をご了承ください。連絡先の記載がない場合は、リンク先の主催者ページや会場へのお問い合わせなどでご確認ください。</p>
+      <div class="organizer-req">
+        <p class="organizer-req-title">パーティー主催者の皆さまへ</p>
+        <p>お手数ですが、<strong>情報登録掲載ページより、連絡先をご登録いただきますようお願いいたします。</strong>参加を検討している方が安心してお問い合わせいただけるようになります。</p>
+        <a href="submit.html" class="btn-organizer">＋ 情報登録掲載ページへ</a>
+      </div>
+    </div>
+
+    <h3>出かける前のチェックリスト</h3>
+    <ul class="checklist">
+      <li><span class="ck">✓</span><div><b>一般（非会員）でも参加できるか</b>会員限定・紹介制でないかを主催者に確認しましょう。</div></li>
+      <li><span class="ck">✓</span><div><b>予約・前売券が必要か</b>「前売のみ」「要予約」「全席指定」の会は、当日券がありません。</div></li>
+      <li><span class="ck">✓</span><div><b>料金と支払い方法</b>男女で料金が違う会や、軽食・ドリンク付きで高めの会もあります。</div></li>
+      <li><span class="ck">✓</span><div><b>開催日時に変更がないか</b>掲載後に日時や会場が変わることもあります。直前にもう一度確認を。</div></li>
+      <li><span class="ck">✓</span><div><b>初心者でも楽しめる会か</b>「初心者歓迎」「ミキシング（ふれあい）あり」かどうかを聞いておくと安心です。</div></li>
+    </ul>
+
+    <div class="notice notice-info">
+      <p class="notice-title">💡 問い合わせのときの聞き方の例</p>
+      <p>「〇月〇日のパーティーについてお聞きしたいのですが、会員ではない一般の者でも参加できますか？ 社交ダンスはまだ初心者なのですが、大丈夫でしょうか？」</p>
+      <p style="margin-bottom:0">初心者であることを伝えると、雰囲気や持ち物なども教えてもらえることが多いです。</p>
+    </div>
+  </section>
+
+  <!-- 04 -->
+  <section class="sec" id="flow">
+    <p class="sec-label">04 — The Day</p>
+    <h2>ダンスパーティー当日の流れ</h2>
+    <p>会によって違いはありますが、一般的な流れは次のとおりです。</p>
+    <ol class="timeline">
+      <li><div class="tl-step">受付・会費の支払い</div><div class="tl-desc">前売券がある場合は提示します。会場によっては名札を渡されることもあります。</div></li>
+      <li><div class="tl-step">着替え・靴の履き替え</div><div class="tl-desc">更衣室で着替え、ダンスシューズに履き替えます。早めに到着すると落ち着いて準備できます。</div></li>
+      <li><div class="tl-step">フリーダンス</div><div class="tl-desc">音楽が流れ、自由に相手を誘って踊ります。種目は曲ごとに変わり、アナウンスや掲示で知らされます。</div></li>
+      <li><div class="tl-step">ミキシング（ふれあい）</div><div class="tl-desc">「ふれあい」とも呼ばれ、全員で輪になり、一定の間隔で順番に相手を替えて踊る時間です。初心者でも多くの人と踊れるチャンス。</div></li>
+      <li><div class="tl-step">デモンストレーション（デモ）</div><div class="tl-desc">プロや上級者による模範演技。大きなパーティーではゲストのデモが見どころです。</div></li>
+      <li><div class="tl-step">抽選会・休憩など</div><div class="tl-desc">クリスマスや年忘れの会では、抽選会や軽食が用意されていることもあります。</div></li>
+    </ol>
+  </section>
+
+  <!-- 05 -->
+  <section class="sec" id="manner">
+    <p class="sec-label">05 — Manners</p>
+    <h2>知っておきたいマナー</h2>
+    <div class="card" style="padding:6px 20px">
+      <div class="manner"><div class="manner-ic">🙋</div><div><h4>誘うときは笑顔でひと声</h4><p>「一曲お願いできますか？」と声をかけ、踊り終わったら「ありがとうございました」とお礼を。</p></div></div>
+      <div class="manner"><div class="manner-ic">🙇</div><div><h4>断るときも、断られたときもスマートに</h4><p>休憩中などで断る場合は「少し休憩しますね、また後で」と丁寧に。断られても気にせず、次の方を誘いましょう。</p></div></div>
+      <div class="manner"><div class="manner-ic">🔄</div><div><h4>フロアは反時計回り</h4><p>スタンダード種目では、フロアを反時計回りに進む流れ（ライン・オブ・ダンス）があります。逆走せず、周りの動きに合わせましょう。</p></div></div>
+      <div class="manner"><div class="manner-ic">🌸</div><div><h4>身だしなみ・においに気配りを</h4><p>人と密着して踊るので、汗対策や口臭ケアを。香水は控えめにするのがマナーです。替えのシャツやハンカチがあると安心。</p></div></div>
+      <div class="manner"><div class="manner-ic">🤝</div><div><h4>教えすぎない・ダメ出ししない</h4><p>パーティーはレッスンの場ではありません。相手に指導するのは控え、お互いに楽しく踊ることを優先しましょう。</p></div></div>
+    </div>
+  </section>
+
+  <!-- 06 -->
+  <section class="sec" id="wear">
+    <p class="sec-label">06 — What to Wear</p>
+    <h2>服装・シューズ</h2>
+    <div class="grid2">
+      <div class="card">
+        <div class="card-head">👔 服装</div>
+        <ul>
+          <li>定期パーティーは「きれいめの普段着」で十分</li>
+          <li>女性は動きやすいスカート・ワンピースが人気</li>
+          <li>男性は襟付きシャツ＋スラックスが基本</li>
+          <li>クリスマスやホテルの大型パーティーは少し華やかに</li>
+        </ul>
+      </div>
+      <div class="card">
+        <div class="card-head">👞 シューズ</div>
+        <ul>
+          <li>底がスエードなどの<strong>ダンスシューズ</strong>がおすすめ</li>
+          <li>ゴム底の運動靴は滑らず、ひざを痛めることも</li>
+          <li>最初の1足は、ヒールが低めで安定したものを</li>
+          <li>会場によっては外履きでの入場が禁止です</li>
+        </ul>
+      </div>
+    </div>
+    <p>何を着ていけばいいか迷ったら、問い合わせの際に主催者へ聞いてみるのがいちばん確実です。</p>
+    <div class="pr-box">
+      <span class="pr-label">PR</span>
+      <span style="font-size:13px;color:var(--ink2)">はじめての1足・1着に：</span>
+      <a href="https://amzn.to/4wJq1qG" target="_blank" rel="noopener sponsored">ラテンダンスシューズ（ローヒール）→</a>
+      <a href="https://amzn.to/4h7REEN" target="_blank" rel="noopener sponsored">社交ダンスドレス →</a>
+    </div>
+  </section>
+
+  <!-- 07 -->
+  <section class="sec" id="words">
+    <p class="sec-label">07 — Glossary</p>
+    <h2>パーティー情報の用語集</h2>
+    <p>パーティー一覧に出てくる言葉の意味です。</p>
+    <dl class="glossary">
+      <dt>定期パーティー</dt><dd>毎週・毎月など決まった曜日に開かれるパーティー。会費が手ごろで、初心者のデビューにおすすめ。</dd>
+      <dt>会員限定・会員無料</dt><dd>主催団体の会員を対象にした会。一般の方は参加できない、または条件が異なる場合があります。必ず事前に問い合わせを。</dd>
+      <dt>前売のみ</dt><dd>事前に前売券を購入した人だけが参加できる会。当日券はありません。</dd>
+      <dt>要予約・全席指定</dt><dd>事前の申込が必要な会。人気の会は早めに満席になることも。</dd>
+      <dt>早割</dt><dd>締切日までに申し込むと料金が安くなる仕組み。大型パーティーに多い。</dd>
+      <dt>ミキシング<br>（ふれあい）</dt><dd>参加者全員で順番に相手を替えながら踊る時間。「ふれあい」「ふれあいタイム」と呼ぶ会もあります。</dd>
+      <dt>デモ</dt><dd>デモンストレーション。プロや上級者の模範演技。</dd>
+      <dt>ゲスト</dt><dd>招待されたプロダンサーなど。ゲスト付きの会はデモが見られる反面、会費が高めです。</dd>
+    </dl>
+  </section>
+
+  <!-- 08 -->
+  <section class="sec faq" id="faq">
+    <p class="sec-label">08 — FAQ</p>
+    <h2>よくある質問</h2>
+    <details><summary>一人でダンスパーティーに行っても大丈夫ですか？</summary><div class="ans">大丈夫です。一人で参加される方はたくさんいます。会場で相手を誘ったり誘われたりして踊るのが一般的なので、パートナーがいなくても楽しめます。</div></details>
+    <details><summary>会員でなくても参加できますか？</summary><div class="ans">パーティーによって異なります。会員のみ参加できる会、一般は事前申込が必要な会、誰でも当日参加できる会があります。<strong>参加前に必ず主催者へお問い合わせください。</strong>なお、当サイトでは主催者の連絡先が登録されていないパーティーもあります。その場合はリンク先の主催者ページなどでご確認ください。</div></details>
+    <details><summary>パーティーの主催者です。連絡先を掲載したいのですが？</summary><div class="ans">お手数ですが、<a href="submit.html">情報登録掲載ページ</a>より連絡先をご登録ください。参加希望の方からのお問い合わせがスムーズになります。</div></details>
+    <details><summary>まだ上手に踊れなくても参加できますか？</summary><div class="ans">できます。最初はジルバやブルースなど踊りやすい種目だけでも十分楽しめます。ミキシング（ふれあい）がある会や、手ごろな会費の定期パーティーから始めるのがおすすめです。</div></details>
+    <details><summary>何歳くらいの方が参加していますか？</summary><div class="ans">会によってさまざまですが、シニア世代の方が多く、若い方や学生向けのパーティーもあります。年齢を気にせず楽しめるのが社交ダンスの良さです。</div></details>
+    <details><summary>パーティーの会費はどのくらいですか？</summary><div class="ans">当サイト掲載のパーティーでは、公民館などの定期パーティーは500〜1,000円前後、教室主催の記念・季節のパーティーは数千円、ホテルの大型パーティーは1万円以上が目安です。詳しくは<a href="index.html#party-list">パーティー一覧</a>でご確認ください。</div></details>
+  </section>
+
+  <!-- CTA -->
+  <section class="cta">
+    <h2>さあ、パーティーを探してみましょう</h2>
+    <p>気になるパーティーが見つかったら、まずは主催者に問い合わせてみてください。</p>
+    <div class="cta-btns">
+      <a href="index.html#party-list" class="btn-primary">パーティー一覧を見る</a>
+      <a href="venues.html" class="btn-sub">会場別に探す</a>
+      <a href="https://lin.ee/7wyq1qw" class="line-btn" target="_blank" rel="noopener">LINEで新着情報を受け取る</a>
+    </div>
+    <p style="margin:20px 0 0;font-size:12px;color:rgba(255,255,255,.55)">主催者の方へ：<a href="submit.html" style="color:var(--gold)">情報登録掲載ページ</a>より、パーティー情報とあわせて連絡先のご登録をお願いします。</p>
+  </section>
+
+</div>
+
+<!-- ── フッター ── -->
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-logo">兵庫 Dance Party</div>
+    <div class="footer-links">
+      <a href="beginner.html">はじめての方へ</a>
+      <a href="about.html">このサイトについて</a>
+      <a href="submit.html">掲載申請</a>
+      <a href="request.html">HP作成・リンク依頼</a>
+      <a href="about.html#contact">お問い合わせ</a>
+    </div>
+    <div>© 2026 兵庫ダンスパーティー情報</div>
+  </div>
+</footer>
+
+</body>
+</html>
