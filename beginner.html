@@ -169,6 +169,40 @@ a{color:var(--teal)}
   .btn-post{font-size:12px!important;padding:6px 12px!important}
   .footer-inner{flex-direction:column;align-items:flex-start}
 }
+/* ── 広告カード（ソシエテエレガン） ── */
+.ad-card{background:var(--card-bg);border:1px solid var(--border);border-radius:var(--radius);overflow:hidden;margin-bottom:16px}
+.ad-card-head{background:var(--ink);padding:14px 18px;display:flex;align-items:center;justify-content:space-between;gap:8px}
+.ad-logo{font-family:var(--ff-serif);font-size:17px;font-style:italic;font-weight:400;color:#C9A84C;line-height:1.2}
+.ad-logo small{display:block;font-size:9px;font-style:normal;font-family:var(--ff-sans);font-weight:300;letter-spacing:.18em;color:rgba(255,255,255,.38);margin-top:2px}
+.ad-pr-badge{font-size:9px;letter-spacing:.12em;color:rgba(255,255,255,.3);border:0.5px solid rgba(255,255,255,.18);padding:2px 7px;border-radius:2px;flex-shrink:0}
+.ad-card-body{display:grid;grid-template-columns:1fr auto;gap:14px;padding:16px 18px;align-items:center}
+.ad-catch{font-size:14px;font-weight:500;color:var(--ink);margin-bottom:5px}
+.ad-desc{font-size:12px;color:var(--ink2);line-height:1.8}
+.ad-right{display:flex;flex-direction:column;align-items:flex-end;gap:8px;flex-shrink:0}
+.ad-chips{display:flex;gap:5px;flex-wrap:wrap;justify-content:flex-end}
+.ad-chip{font-size:10px;padding:2px 9px;border-radius:99px;background:var(--gold-l);color:#7A5C1E;white-space:nowrap}
+.ad-btn{display:inline-flex;align-items:center;gap:4px;background:var(--ink);color:#fff;font-size:11px;padding:7px 14px;border-radius:4px;text-decoration:none;white-space:nowrap;transition:opacity .15s}
+.ad-btn:hover{opacity:.78}
+.ad-btn svg{width:11px;height:11px}
+.ad-card-foot{border-top:1px solid var(--border);padding:9px 18px;display:flex;align-items:center;justify-content:space-between;gap:10px}
+.ad-loc{display:flex;align-items:center;gap:4px;font-size:11px;color:var(--ink3);text-decoration:none}
+.ad-loc svg{width:12px;height:12px;color:var(--gold)}
+.ad-loc:hover{color:var(--gold)}
+.ad-tel{font-size:11px;color:var(--ink3);text-decoration:none}
+.ad-tel:hover{color:var(--ink)}
+@media(max-width:600px){.ad-card-body{grid-template-columns:1fr}.ad-right{flex-direction:row;align-items:center;flex-wrap:wrap}}
+
+.req-card{background:var(--card-bg);border:1px solid var(--border);border-radius:var(--radius);overflow:hidden;margin-bottom:16px}
+.req-head{background:var(--ink);padding:14px 18px}
+.req-eyebrow{font-size:10px;letter-spacing:.18em;color:var(--gold);margin-bottom:6px;text-transform:uppercase}
+.req-title{font-family:var(--ff-serif);font-size:17px;font-style:italic;color:#fff;line-height:1.3}
+.req-body{padding:14px 18px;display:flex;flex-direction:column;gap:8px}
+.req-body p{font-size:12px;color:var(--ink2);line-height:1.7;margin:0}
+.req-btn{display:block;background:var(--gold);color:var(--ink);padding:9px 12px;border-radius:6px;text-decoration:none;font-size:12px;font-weight:500}
+.req-btn.sub{background:var(--bg2);border:1px solid var(--border);color:var(--ink2);font-weight:400}
+.req-btn:hover{opacity:.85}
+.ad-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:start;margin:0 0 40px}
+@media(max-width:700px){.ad-grid{grid-template-columns:1fr}}
 </style>
 
 <script type="application/ld+json">
@@ -417,6 +451,55 @@ a{color:var(--teal)}
     <details><summary>何歳くらいの方が参加していますか？</summary><div class="ans">会によってさまざまですが、シニア世代の方が多く、若い方や学生向けのパーティーもあります。年齢を気にせず楽しめるのが社交ダンスの良さです。</div></details>
     <details><summary>パーティーの会費はどのくらいですか？</summary><div class="ans">当サイト掲載のパーティーでは、公民館などの定期パーティーは500〜1,000円前後、教室主催の記念・季節のパーティーは数千円、ホテルの大型パーティーは1万円以上が目安です。詳しくは<a href="index.html#party-list">パーティー一覧</a>でご確認ください。</div></details>
   </section>
+
+  <!-- 教室PR・HP作成依頼 -->
+  <div class="ad-grid">
+    <!-- 広告カード: ソシエテエレガン -->
+    <div class="ad-card">
+      <div class="ad-card-head">
+        <div class="ad-logo">
+          société élégante
+          <small>Dance Studio · Sannomiya</small>
+        </div>
+        <div class="ad-pr-badge">PR</div>
+      </div>
+      <div class="ad-card-body">
+        <div>
+          <div class="ad-catch">神戸三宮の社交ダンス教室</div>
+          <div class="ad-desc">初心者から経験者まで、音楽に合わせて楽しく踊れる環境を提供。<br>ワルツ・タンゴ・ルンバ・チャチャチャなど多彩な種目に対応。</div>
+        </div>
+        <div class="ad-right">
+          <div class="ad-chips">
+            <span class="ad-chip">無料体験</span>
+            <span class="ad-chip">チケット制</span>
+          </div>
+          <a href="https://societeelegante.wixsite.com/mysite" target="_blank" rel="noopener" class="ad-btn">
+            教室サイトへ
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+          </a>
+        </div>
+      </div>
+      <div class="ad-card-foot">
+        <a href="https://maps.app.goo.gl/5LNnWi9U1c1sXz6G7" target="_blank" rel="noopener" class="ad-loc">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          三宮センタープラザ西館 5階
+        </a>
+        <a href="tel:0783912565" class="ad-tel">TEL: 078-391-2565</a>
+      </div>
+    </div>
+
+    <div class="req-card">
+      <div class="req-head">
+        <div class="req-eyebrow">Website Request</div>
+        <div class="req-title">ホームページ作成<br>・リンク掲載依頼</div>
+      </div>
+      <div class="req-body">
+        <p>ダンス教室・スタジオ・ショップ向けに、ホームページ作成とリンク掲載を受け付けています。</p>
+        <a href="request.html" class="req-btn">▶ HP作成を依頼する</a>
+        <a href="request.html" class="req-btn sub">🔗 リンク掲載を依頼する</a>
+      </div>
+    </div>
+  </div>
 
   <!-- CTA -->
   <section class="cta">
