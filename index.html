@@ -79,7 +79,6 @@ body{
   white-space:nowrap;
 }
 .header-nav a:hover{background:rgba(255,255,255,.1);color:#fff}
-@media(max-width:1300px){.header-nav .nav-wide{display:none}}
 .btn-post{
   background:var(--gold);color:var(--ink)!important;
   font-weight:500;font-size:13px!important;
@@ -727,9 +726,7 @@ body{
       <a href="calendar.html" class="nav-hide">カレンダー</a>
       <a href="index.html" class="nav-hide">パーティー一覧</a>
       <a href="venues.html" class="nav-hide">会場別一覧</a>
-      <a href="studios.html" class="nav-hide">教室・サークル</a>
-      <a href="beginner.html" class="nav-hide">はじめての方へ</a>
-      <a href="request.html" class="nav-hide nav-wide">HP作成・リンク依頼</a>
+      <a href="request.html" class="nav-hide">HP作成・リンク依頼</a>
       <a href="about.html" class="nav-hide">このサイトについて</a>
       <a href="submit.html" class="btn-post">＋ パーティーを掲載する</a>
     </nav>
@@ -742,7 +739,7 @@ body{
     <p class="hero-eyebrow">Hyogo Social Dance Party Information</p>
     <p style="font-size:11px;color:rgba(255,255,255,.45);margin-bottom:6px;letter-spacing:.06em">
       <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="vertical-align:-1px;margin-right:3px"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
-      最終更新：2026年12月11日
+      最終更新：2026年12月14日
     </p>
     <h1 class="hero-title">兵庫県内の<em>社交ダンス</em><br>パーティー情報</h1>
     <p class="hero-desc">神戸・阪神・三田・播磨・丹波など兵庫県内で開催される社交ダンスパーティーの情報を集めています。主催者の方はぜひ掲載をご申請ください。</p>
@@ -784,7 +781,7 @@ body{
         <span class="date">毎週複数</span>
       </a>
       <a href="venues.html" class="pickup-item" style="border-color:var(--gold);background:var(--gold-l)">
-        📋 会場別・全179件
+        📋 会場別・全166件
         <span class="date">一覧へ</span>
       </a>
     </div>
@@ -806,198 +803,12 @@ body{
       <button class="filter-btn" onclick="filterRegion(this,'sanda')">三田・北摂</button>
       <button class="filter-btn" onclick="filterRegion(this,'harima')">播磨</button>
       <button class="filter-btn" onclick="filterRegion(this,'other')">その他</button>
-      <span class="filter-count" id="filter-count">0件</span>
+      <span class="filter-count" id="filter-count">24件</span>
     </div>
 
     <!-- パーティーカード一覧 -->
     <div class="card-list" id="party-list">
-      <!-- カード新: かりん X'masパーティー 12/2 -->
-      <a class="party-card" href="http://tatsumi-n.private.coocan.jp/PartySch1.htm" target="_blank" rel="noopener" data-region="kobe">
-        <div class="card-border-left"></div>
-        <div class="card-date-block">
-          <div class="card-month">12月</div>
-          <div class="card-day">2</div>
-          <div class="card-weekday">水</div>
-        </div>
-        <div class="card-body">
-          <div class="card-tags">
-            <span class="tag tag-region">神戸市内</span>
-            <span class="tag tag-new">NEW</span>
-          </div>
-          <div class="card-name">かりん X'masパーティー</div>
-          <div class="card-meta">
-            <span>
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
-              12:30〜16:10
-            </span>
-            <span>
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
-              三宮クレアホール（神戸市中央区）
-            </span>
-            <span>
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg>
-              かりん
-            </span>
-            <span>
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.79 19.79 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
-              TEL：078-265-6566
-            </span>
-          </div>
-        </div>
-        <div class="card-fee">
-          <div class="fee-num">4,000</div>
-          <div class="fee-unit">円〜（女性5,000円）</div>
-        </div>
-      </a>
-
-      <!-- カード新: 垂水OT X'masパーティー 12/5 -->
-      <a class="party-card" href="http://tatsumi-n.private.coocan.jp/PartySch1.htm" target="_blank" rel="noopener" data-region="kobe">
-        <div class="card-border-left"></div>
-        <div class="card-date-block">
-          <div class="card-month">12月</div>
-          <div class="card-day">5</div>
-          <div class="card-weekday">土</div>
-        </div>
-        <div class="card-body">
-          <div class="card-tags">
-            <span class="tag tag-region">神戸市内</span>
-            <span class="tag tag-new">NEW</span>
-          </div>
-          <div class="card-name">垂水OT X'masパーティー</div>
-          <div class="card-meta">
-            <span>
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
-              13:00〜16:00（前売）
-            </span>
-            <span>
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
-              垂水体育館（神戸市垂水区）
-            </span>
-            <span>
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg>
-              垂水OT
-            </span>
-          </div>
-        </div>
-        <div class="card-fee">
-          <div class="fee-num">3,000</div>
-          <div class="fee-unit">円</div>
-        </div>
-      </a>
-
-      <!-- カード新: ダンシング・プリンセス X'masパーティー（女性限定） 12/7 -->
-      <a class="party-card" href="http://tatsumi-n.private.coocan.jp/PartySch1.htm" target="_blank" rel="noopener" data-region="kobe">
-        <div class="card-border-left"></div>
-        <div class="card-date-block">
-          <div class="card-month">12月</div>
-          <div class="card-day">7</div>
-          <div class="card-weekday">月</div>
-        </div>
-        <div class="card-body">
-          <div class="card-tags">
-            <span class="tag tag-region">神戸市内</span>
-            <span class="tag tag-new">NEW</span>
-          </div>
-          <div class="card-name">ダンシング・プリンセス X'masパーティー（女性限定）</div>
-          <div class="card-meta">
-            <span>
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
-              12:00〜16:10（要予約）
-            </span>
-            <span>
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
-              三宮クレアホール（神戸市中央区）
-            </span>
-            <span>
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg>
-              ダンシング・プリンセス
-            </span>
-            <span>
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.79 19.79 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
-              TEL：078-265-6566
-            </span>
-          </div>
-        </div>
-        <div class="card-fee">
-          <div class="fee-num">8,000</div>
-          <div class="fee-unit">円</div>
-        </div>
-      </a>
-
-      <!-- カード新: ダンシング・スタジオT2 X'masパーティー 12/13 -->
-      <a class="party-card" href="http://tatsumi-n.private.coocan.jp/PartySch1.htm" target="_blank" rel="noopener" data-region="kobe">
-        <div class="card-border-left"></div>
-        <div class="card-date-block">
-          <div class="card-month">12月</div>
-          <div class="card-day">13</div>
-          <div class="card-weekday">日</div>
-        </div>
-        <div class="card-body">
-          <div class="card-tags">
-            <span class="tag tag-region">神戸市内</span>
-            <span class="tag tag-new">NEW</span>
-          </div>
-          <div class="card-name">ダンシング・スタジオT2 X'masパーティー</div>
-          <div class="card-meta">
-            <span>
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
-              13:00〜16:30
-            </span>
-            <span>
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
-              三宮クレアホール（神戸市中央区）
-            </span>
-            <span>
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg>
-              ダンシング・スタジオT2
-            </span>
-            <span>
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.79 19.79 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
-              TEL：078-265-6566
-            </span>
-          </div>
-        </div>
-        <div class="card-fee">
-          <div class="fee-num">6,000</div>
-          <div class="fee-unit">円</div>
-        </div>
-      </a>
-
       <!-- カード新: スリーセブン学生パーティー 12/17 -->
-      <a class="party-card" href="venues.html" data-region="harima">
-        <div class="card-border-left"></div>
-        <div class="card-date-block">
-          <div class="card-month">12月</div>
-          <div class="card-day">13</div>
-          <div class="card-weekday">日</div>
-        </div>
-        <div class="card-body">
-          <div class="card-tags"><span class="tag tag-region">播磨（明石市）</span><span class="tag tag-new">NEW</span></div>
-          <div class="card-name">あいみ・ひまわり ダンスパーティー</div>
-          <div class="card-meta">
-            <span>
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
-              13:00〜15:30
-            </span>
-            <span>
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
-              大久保市民センター 3F（明石市大久保町大窪612-1）
-            </span>
-            <span>
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg>
-              あいみ・ひまわり（予約不要・当日参加OK）
-            </span>
-            <span>
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.79 19.79 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
-              前川 090-4300-2077
-            </span>
-          </div>
-        </div>
-        <div class="card-fee">
-          <div class="fee-num">600</div>
-          <div class="fee-unit">円</div>
-        </div>
-      </a>
       <a class="party-card" href="https://threeseven0777.com/schedule/" target="_blank" rel="noopener" data-region="kobe">
         <div class="card-border-left"></div>
         <div class="card-date-block">
@@ -1561,6 +1372,45 @@ body{
         </div>
       </a>
 
+      <!-- カード新: スリーセブン 花＆はなパーティー 1/10 -->
+      <a class="party-card" href="https://threeseven0777.com/schedule/" target="_blank" rel="noopener" data-region="kobe">
+        <div class="card-border-left"></div>
+        <div class="card-date-block">
+          <div class="card-month">1月</div>
+          <div class="card-day">10</div>
+          <div class="card-weekday">日</div>
+        </div>
+        <div class="card-body">
+          <div class="card-tags">
+            <span class="tag tag-region">神戸市内</span>
+            <span class="tag tag-new">NEW</span>
+          </div>
+          <div class="card-name">スリーセブン 花＆はなパーティー</div>
+          <div class="card-meta">
+            <span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+              12:00〜16:00
+            </span>
+            <span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+              ダンスホール スリーセブン（神戸市長田区）
+            </span>
+            <span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg>
+              スリーセブン
+            </span>
+            <span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.79 19.79 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+              TEL：078-578-0777
+            </span>
+          </div>
+        </div>
+        <div class="card-fee">
+          <div class="fee-num">1,500</div>
+          <div class="fee-unit">円〜（女性2,000円）</div>
+        </div>
+      </a>
+
       <!-- カード新: ダンシング・スタジオT2 新春ダンスパーティー 1/17 -->
       <a class="party-card" href="http://tatsumi-n.private.coocan.jp/PartySch1.htm" target="_blank" rel="noopener" data-region="kobe">
         <div class="card-border-left"></div>
@@ -1601,40 +1451,6 @@ body{
       </a>
 
       <!-- カード新: ダンシング・プリンセス パーティー 1/25 -->
-      <a class="party-card" href="venues.html" data-region="harima">
-        <div class="card-border-left"></div>
-        <div class="card-date-block">
-          <div class="card-month">1月</div>
-          <div class="card-day">23</div>
-          <div class="card-weekday">土</div>
-        </div>
-        <div class="card-body">
-          <div class="card-tags"><span class="tag tag-region">播磨（明石市）</span><span class="tag tag-new">NEW</span></div>
-          <div class="card-name">あいみ・ひまわり ダンスパーティー</div>
-          <div class="card-meta">
-            <span>
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
-              13:00〜15:30
-            </span>
-            <span>
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
-              大久保市民センター 3F（明石市大久保町大窪612-1）
-            </span>
-            <span>
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg>
-              あいみ・ひまわり（予約不要・当日参加OK）
-            </span>
-            <span>
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.79 19.79 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
-              前川 090-4300-2077
-            </span>
-          </div>
-        </div>
-        <div class="card-fee">
-          <div class="fee-num">600</div>
-          <div class="fee-unit">円</div>
-        </div>
-      </a>
       <a class="party-card" href="http://tatsumi-n.private.coocan.jp/PartySch1.htm" target="_blank" rel="noopener" data-region="kobe">
         <div class="card-border-left"></div>
         <div class="card-date-block">
@@ -1747,7 +1563,7 @@ body{
       <a class="party-card" href="http://tatsumi-n.private.coocan.jp/PartySch1.htm" target="_blank" rel="noopener" data-region="kobe">
         <div class="card-border-left"></div>
         <div class="card-date-block">
-          <div class="card-month">12〜2月</div>
+          <div class="card-month">12〜3月</div>
           <div class="card-day" style="font-size:22px">定期</div>
           <div class="card-weekday">月〜日</div>
         </div>
@@ -1761,7 +1577,7 @@ body{
           <div class="card-meta">
             <span>
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
-              13:00〜16:30　12月〜2月も随時開催（乾さんのHP参照）
+              13:00〜16:30　12月〜3月も随時開催（乾さんのHP参照）
             </span>
             <span>
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
@@ -1783,7 +1599,7 @@ body{
       <a class="party-card" href="http://tatsumi-n.private.coocan.jp/PartySch1.htm" target="_blank" rel="noopener" data-region="kobe">
         <div class="card-border-left"></div>
         <div class="card-date-block">
-          <div class="card-month">12〜2月</div>
+          <div class="card-month">12〜3月</div>
           <div class="card-day" style="font-size:22px">定期</div>
           <div class="card-weekday">月・火・水・土</div>
         </div>
@@ -1797,7 +1613,7 @@ body{
           <div class="card-meta">
             <span>
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
-              13:00〜16:30　10〜12月〜2月も随時開催（クレアホール月次予定表参照）
+              13:00〜16:30　12月〜3月も随時開催（クレアホール月次予定表参照）
             </span>
             <span>
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
@@ -1819,7 +1635,7 @@ body{
       <a class="party-card" href="https://threeseven0777.com/schedule/" target="_blank" rel="noopener" data-region="kobe">
         <div class="card-border-left"></div>
         <div class="card-date-block">
-          <div class="card-month">12〜2月</div>
+          <div class="card-month">12〜3月</div>
           <div class="card-day" style="font-size:22px">定期</div>
           <div class="card-weekday">日・月</div>
         </div>
@@ -1833,11 +1649,11 @@ body{
           <div class="card-meta">
             <span>
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
-              12月：6日・7日・13日・14日・17日・21日・27日・28日、12/31〜1/3 年末年始　花＆はな・パッション ほか（朝活 10:00〜12:30 ¥1,000）
+              12月：14日・21日・28日、12/31〜1/3 年末年始　1月：4日・10日・11日・17日・18日・25日　花＆はな・パッション ほか（朝活 10:00〜12:30 ¥1,000）
             </span>
             <span>
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
-              ダンスホール スリーセブン（神戸市長田区北町1-54 高速長田駅直結 4F）
+              ダンスホール スリーセブン（神戸市長田区北町1-54 高速長田駅直結 5F）
             </span>
             <span>
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg>
@@ -1855,7 +1671,7 @@ body{
       <a class="party-card" href="http://tatsumi-n.private.coocan.jp/PartySch1.htm" target="_blank" rel="noopener" data-region="hanshin">
         <div class="card-border-left"></div>
         <div class="card-date-block">
-          <div class="card-month">12〜2月</div>
+          <div class="card-month">12〜3月</div>
           <div class="card-day" style="font-size:22px">定期</div>
           <div class="card-weekday">日・水・土</div>
         </div>
@@ -1869,7 +1685,7 @@ body{
           <div class="card-meta">
             <span>
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
-              13:00〜16:30　12月：9日・20日・23日　1月：5日・20日　2月：14日・21日・28日
+              13:00〜16:30　12月：20日・23日　1月：5日・20日　2月：14日・21日・28日　3月：17日・31日
             </span>
             <span>
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
@@ -1887,112 +1703,10 @@ body{
         </div>
       </a>
 
-<a class="party-card" href="venues.html" data-region="harima">
-        <div class="card-border-left"></div>
-        <div class="card-date-block">
-          <div class="card-month">1月</div>
-          <div class="card-day">31</div>
-          <div class="card-weekday">日</div>
-        </div>
-        <div class="card-body">
-          <div class="card-tags"><span class="tag tag-region">播磨（明石市）</span><span class="tag tag-new">NEW</span></div>
-          <div class="card-name">あいみ・ひまわり ダンスパーティー</div>
-          <div class="card-meta">
-            <span>
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
-              13:00〜15:30
-            </span>
-            <span>
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
-              大久保市民センター 3F（明石市大久保町大窪612-1）
-            </span>
-            <span>
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg>
-              あいみ・ひまわり（予約不要・当日参加OK）
-            </span>
-            <span>
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.79 19.79 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
-              前川 090-4300-2077
-            </span>
-          </div>
-        </div>
-        <div class="card-fee">
-          <div class="fee-num">600</div>
-          <div class="fee-unit">円</div>
-        </div>
-      </a>
-      <a class="party-card" href="venues.html" data-region="harima">
-        <div class="card-border-left"></div>
-        <div class="card-date-block">
-          <div class="card-month">2月</div>
-          <div class="card-day">20</div>
-          <div class="card-weekday">土</div>
-        </div>
-        <div class="card-body">
-          <div class="card-tags"><span class="tag tag-region">播磨（明石市）</span><span class="tag tag-new">NEW</span></div>
-          <div class="card-name">あいみ・ひまわり ダンスパーティー</div>
-          <div class="card-meta">
-            <span>
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
-              13:00〜15:30
-            </span>
-            <span>
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
-              大久保市民センター 3F（明石市大久保町大窪612-1）
-            </span>
-            <span>
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg>
-              あいみ・ひまわり（予約不要・当日参加OK）
-            </span>
-            <span>
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.79 19.79 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
-              前川 090-4300-2077
-            </span>
-          </div>
-        </div>
-        <div class="card-fee">
-          <div class="fee-num">600</div>
-          <div class="fee-unit">円</div>
-        </div>
-      </a>
-      <a class="party-card" href="venues.html" data-region="harima">
-        <div class="card-border-left"></div>
-        <div class="card-date-block">
-          <div class="card-month">3月</div>
-          <div class="card-day">7</div>
-          <div class="card-weekday">日</div>
-        </div>
-        <div class="card-body">
-          <div class="card-tags"><span class="tag tag-region">播磨（明石市）</span><span class="tag tag-new">NEW</span></div>
-          <div class="card-name">あいみ・ひまわり ダンスパーティー</div>
-          <div class="card-meta">
-            <span>
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
-              13:00〜15:30
-            </span>
-            <span>
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
-              大久保市民センター 3F（明石市大久保町大窪612-1）
-            </span>
-            <span>
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg>
-              あいみ・ひまわり（予約不要・当日参加OK）
-            </span>
-            <span>
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.79 19.79 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
-              前川 090-4300-2077
-            </span>
-          </div>
-        </div>
-        <div class="card-fee">
-          <div class="fee-num">600</div>
-          <div class="fee-unit">円</div>
-        </div>
-      </a>
-      </div><!-- /card-list -->
+</div><!-- /card-list -->
 
     <div class="load-more">
-      <button class="btn-load" id="btn-all-count" onclick="filterRegion(document.querySelector('.filter-btn'),'all')">すべて表示中（0件）</button>
+      <button class="btn-load">すべて表示中（24件）</button>
     </div>
 
     <!-- 会場別パーティー一覧バナー -->
@@ -2005,27 +1719,10 @@ body{
         </div>
       </div>
       <div style="padding:18px 24px">
-        <p style="font-size:13px;color:var(--ink2);line-height:1.8;margin-bottom:16px">三宮クレアホール・スリーセブン・広野市民センターなど、兵庫県内<strong>18会場</strong>の定期パーティー情報を掲載しています。</p>
+        <p style="font-size:13px;color:var(--ink2);line-height:1.8;margin-bottom:16px">三宮クレアホール・スリーセブン・広野市民センターなど、兵庫県内<strong>19会場</strong>の定期パーティー情報を掲載しています。</p>
         <a href="venues.html" style="display:flex;align-items:center;justify-content:space-between;background:var(--gold);border-radius:8px;padding:12px 18px;text-decoration:none;color:var(--ink);font-size:14px;font-weight:500;transition:opacity .15s" onmouseover="this.style.opacity='.85'" onmouseout="this.style.opacity='1'">
           <span>会場別パーティー一覧を見る</span>
           <span style="font-size:12px;font-weight:400;opacity:.8">18会場 →</span>
-        </a>
-      </div>
-    </div>
-    <!-- 教室・サークル紹介バナー -->
-    <div style="margin-top:16px;background:var(--card-bg);border:1px solid var(--border);border-radius:var(--radius);overflow:hidden">
-      <div style="background:var(--teal);padding:16px 24px;display:flex;align-items:center;gap:12px">
-        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
-        <div>
-          <div style="font-family:var(--ff-serif);font-size:16px;font-weight:600;color:#fff;letter-spacing:.04em">社交ダンス教室・サークル紹介</div>
-          <div style="font-size:11px;color:rgba(255,255,255,.7);margin-top:2px">Studios &amp; Circles</div>
-        </div>
-      </div>
-      <div style="padding:18px 24px">
-        <p style="font-size:13px;color:var(--ink2);line-height:1.8;margin-bottom:16px">神戸・阪神・三田北摂・播磨など、兵庫県内の社交ダンス教室・サークル・練習場を<strong>エリア別</strong>に探せます。体験レッスンのある教室も紹介しています。</p>
-        <a href="studios.html" style="display:flex;align-items:center;justify-content:space-between;background:var(--teal);border-radius:8px;padding:12px 18px;text-decoration:none;color:#fff;font-size:14px;font-weight:500;transition:opacity .15s" onmouseover="this.style.opacity='.85'" onmouseout="this.style.opacity='1'">
-          <span>教室・サークルを探す</span>
-          <span style="font-size:12px;font-weight:400;opacity:.85">エリア別 →</span>
         </a>
       </div>
     </div>
@@ -2118,23 +1815,23 @@ body{
         <div class="region-list">
           <a href="#" class="region-item" onclick="filterRegion(null,'kobe');return false">
             <span class="region-name">神戸市内</span>
-            <span class="region-count" data-count-region="kobe">0件</span>
+            <span class="region-count">19件</span>
           </a>
           <a href="#" class="region-item" onclick="filterRegion(null,'hanshin');return false">
             <span class="region-name">阪神（西宮・尼崎等）</span>
-            <span class="region-count" data-count-region="hanshin">0件</span>
+            <span class="region-count">1件</span>
           </a>
           <a href="#" class="region-item" onclick="filterRegion(null,'sanda');return false">
             <span class="region-name">三田・北摂</span>
-            <span class="region-count" data-count-region="sanda">0件</span>
+            <span class="region-count">4件</span>
           </a>
           <a href="#" class="region-item" onclick="filterRegion(null,'harima');return false">
             <span class="region-name">播磨（姫路・明石等）</span>
-            <span class="region-count" data-count-region="harima">0件</span>
+            <span class="region-count">0件</span>
           </a>
           <a href="#" class="region-item" onclick="filterRegion(null,'other');return false">
             <span class="region-name">丹波・但馬・淡路</span>
-            <span class="region-count" data-count-region="other">0件</span>
+            <span class="region-count">0件</span>
           </a>
         </div>
       </div>
@@ -2273,8 +1970,6 @@ body{
   <div class="footer-inner">
     <div class="footer-logo">兵庫 Dance Party</div>
     <div class="footer-links">
-      <a href="studios.html">教室・サークル</a>
-      <a href="beginner.html">はじめての方へ</a>
       <a href="about.html">このサイトについて</a>
       <a href="submit.html">掲載申請</a>
       <a href="request.html">HP作成・リンク依頼</a>
@@ -2287,39 +1982,28 @@ body{
 <script>
 // ── 地域フィルター ─────────────────────────────
 function filterRegion(btn, region) {
-  // 上部ボタンのactive切り替え（サイドバーからの呼び出し時も連動）
-  document.querySelectorAll('.filter-btn').forEach(b => {
-    const m = (b.getAttribute('onclick') || '').match(/'(\w+)'\)/);
-    b.classList.toggle('active', !!m && m[1] === region);
-  });
+  // ボタンのactive切り替え
+  if (btn) {
+    document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+  }
 
   const cards = document.querySelectorAll('.party-card');
   let count = 0;
+
   cards.forEach(card => {
-    const show = region === 'all' || card.dataset.region === region;
+    const cardRegion = card.dataset.region;
+    const show = region === 'all' || cardRegion === region;
     card.style.display = show ? '' : 'none';
     if (show) count++;
   });
+
   document.getElementById('filter-count').textContent = count + '件';
 }
 
-// ── 地域別件数を、実際のカード(data-region)から自動集計 ──
-function updateRegionCounts() {
-  const cards = document.querySelectorAll('.party-card');
-  const counts = {kobe:0, hanshin:0, sanda:0, harima:0, other:0};
-  cards.forEach(c => { const r = c.dataset.region; counts[r] = (counts[r] || 0) + 1; });
-  document.querySelectorAll('[data-count-region]').forEach(el => {
-    el.textContent = (counts[el.dataset.countRegion] || 0) + '件';
-  });
-  document.getElementById('filter-count').textContent = cards.length + '件';
-  const all = document.getElementById('btn-all-count');
-  if (all) all.textContent = 'すべて表示中（' + cards.length + '件）';
-}
-document.addEventListener('DOMContentLoaded', updateRegionCounts);
-
 // ── カレンダー ─────────────────────────────
 (function(){
-  const partyDates = {"2026-12": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31], "2027-1": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31], "2027-2": [6, 7, 8, 13, 14, 16, 20, 21, 22, 23, 27, 28]};
+  const partyDates = {"2026-12": [14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31], "2027-1": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31], "2027-2": [6, 7, 8, 13, 14, 16, 20, 21, 22, 23, 27, 28], "2027-3": [6, 7, 9, 13, 14, 17, 20, 21, 22, 27, 31]};
   const now = new Date();
   let y = now.getFullYear(), m = now.getMonth()+1;
   const grid = document.getElementById('cal-grid');
