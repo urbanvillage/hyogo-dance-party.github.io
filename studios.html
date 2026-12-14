@@ -167,6 +167,7 @@ a{color:var(--teal)}
       <li>掲載内容は、各教室・サークルの公式サイトや紹介サイトなど、<strong>ウェブ上の公開情報をもとに作成</strong>しています（2026年12月時点）。レッスン内容・料金・所在地などは変わっている場合があります。</li>
       <li><span class="tag tag-unv">情報未確認</span> の付いた掲載先は、最新の活動状況を確認できていません。必ずリンク先や電話で事前にご確認ください。</li>
       <li>サークルの中には<strong>会員のみ参加できるもの</strong>や、見学・入会に事前の問い合わせが必要なものがあります。また、<strong>連絡先が登録されていないサークル</strong>もあります。</li>
+      <li>サークルの連絡先は、<a href="https://tatsumi-n.private.coocan.jp/CercleInfo.htm" target="_blank" rel="noopener">奴賀ダンスパーティ情報（サークル連絡先）</a>の掲載内容をもとにしています（連絡先の出典）。カッコ内は担当者のお名前です。お電話は常識的な時間帯にお願いします。</li>
     </ul>
   </div>
 
@@ -290,19 +291,19 @@ const DATA = [
    url:'http://www.artdance.jp/',unverified:true},
   {area:'kobe',type:'hall',name:'ダンススタジオ・カーニバル',city:'神戸市中央区',
    url:'http://www.dance-carnival.com/',unverified:true},
-  {area:'kobe',type:'circle',name:'神戸YMCA社交ダンスクラブ',city:'神戸市',
+  {area:'kobe',type:'circle',name:'神戸YMCA社交ダンスクラブ',tels:[['090-1139-4871', '徐'], ['090-3996-1328', '北']],city:'神戸市',
    addr:'練習会場：新開地アートひろば・湊川ホール ほか',access:'主に土曜日に練習',
    url:'https://so7348.wixsite.com/kobeymcadance',
    desc:'クラブ員募集中。練習日程・会費はリンク先でご確認ください。'},
   {area:'kobe',type:'circle',name:'サークル六甲',city:'神戸市中央区',
    addr:'活動会場：神戸中央区文化センター',member:true,party:true,
    desc:'年忘れパーティーなどを主催。連絡先未登録のため、入会・参加条件はパーティー情報から主催者へお問い合わせください。'},
-  {area:'kobe',type:'circle',name:'迎賓館グループ',city:'神戸市中央区',
+  {area:'kobe',type:'circle',name:'迎賓館グループ',tels:[['090-8215-0965', '矢持']],city:'神戸市中央区',
    addr:'活動会場：神戸中央区文化センター',member:true,party:true,
-   desc:'クリスマス・年忘れパーティーなどを主催。連絡先未登録。'},
-  {area:'kobe',type:'circle',name:'青い鳥',city:'神戸市中央区',
+   desc:'クリスマス・年忘れパーティーなどを主催。'},
+  {area:'kobe',type:'circle',name:'青い鳥',tels:[['078-811-2487', '北野']],city:'神戸市中央区',
    addr:'活動会場：神戸中央区文化センター',member:true,party:true,
-   desc:'抽選会付きパーティーなどを主催。連絡先未登録。'},
+   desc:'抽選会付きパーティーなどを主催。'},
   {area:'kobe',type:'circle',name:'花＆はな',city:'神戸市',
    addr:'活動会場：三宮クレアホール・スリーセブン',member:true,party:true,
    desc:'定期パーティーを主催。連絡先未登録。'},
@@ -338,9 +339,9 @@ const DATA = [
    url:'https://www.studio-do.info/',unverified:true},
   {area:'hanshin',type:'circle',name:'パパイヤ',city:'西宮市',
    url:'http://papayadance.club/index.html',unverified:true},
-  {area:'hanshin',type:'circle',name:'スマイルサークル・フレンズサークル',city:'尼崎市',
+  {area:'hanshin',type:'circle',name:'スマイルサークル・フレンズサークル',tels:[['090-3706-6926', 'スマイル（尼崎）加茂'], ['090-9118-7213', 'フレンズ 鳴海']],city:'尼崎市',
    addr:'活動会場：サンシビック尼崎',member:true,party:true,
-   desc:'サンシビック尼崎での定期パーティーを主催。連絡先未登録。'},
+   desc:'サンシビック尼崎での定期パーティーを主催。'},
 
   /* ── 三田・北摂 ── */
   {area:'sanda',type:'studio',name:'ダンスガーデンG・O',city:'川西市',
@@ -350,20 +351,20 @@ const DATA = [
   {area:'sanda',type:'studio',name:'カルチャースタジオ キワリ',city:'三田市',
    member:true,party:true,
    desc:'合同パーティーなどを主催。教室の詳細はパーティー情報から主催者へお問い合わせください。'},
-  {area:'sanda',type:'circle',name:'三田社交ダンス同好会',city:'三田市',
+  {area:'sanda',type:'circle',name:'三田社交ダンス同好会',tels:[['090-8215-0965', '矢持']],city:'三田市',
    addr:'活動会場：三田市広野市民センター',member:true,party:true,
    url:'http://www.eonet.ne.jp/~dance-party/',
    desc:'広野市民センターでの定期パーティー・年忘れパーティーなどを主催。'},
-  {area:'sanda',type:'circle',name:'愛メロディー',city:'三田市',
+  {area:'sanda',type:'circle',name:'愛メロディー',tels:[['090-8215-0965', '矢持']],city:'三田市',
    addr:'活動会場：三田市広野市民センター',member:true,party:true,
    desc:'クリスマスパーティーなどを主催。'},
-  {area:'sanda',type:'circle',name:'ダンシングJOY',city:'三田市',
+  {area:'sanda',type:'circle',name:'ダンシングJOY',tels:[['090-8215-0965', '矢持']],city:'三田市',
    url:'https://peraichi.com/landing_pages/view/gy9vi',unverified:true},
-  {area:'sanda',type:'circle',name:'猪名川社交ダンス倶楽部',city:'猪名川町',
+  {area:'sanda',type:'circle',name:'猪名川社交ダンス倶楽部',tels:[['090-5168-9567', '長井']],city:'猪名川町',
    addr:'活動会場：猪名川町内の公民館',
    url:'https://tatsumi-n.private.coocan.jp/Inagawa_HP/Top.html',
    desc:'会員募集中。活動日などはリンク先でご確認ください。'},
-  {area:'sanda',type:'circle',name:'日生社交ダンス愛好会',city:'猪名川町',
+  {area:'sanda',type:'circle',name:'日生社交ダンス愛好会',tels:[['090-5168-9567', '長井']],city:'猪名川町',
    addr:'活動会場：日生公民館',member:true,party:true,
    desc:'日生公民館でのダンスパーティーを主催。'},
 
@@ -420,12 +421,14 @@ function card(d){
   if(d.addr)   meta.push(`<li><span class="ic">📍</span>${esc(d.addr)}</li>`);
   if(d.access) meta.push(`<li><span class="ic">🚉</span>${esc(d.access)}</li>`);
   if(d.tel)    meta.push(`<li><span class="ic">📞</span><a href="tel:${d.tel.replace(/-/g,'')}">${esc(d.tel)}</a></li>`);
+  (d.tels||[]).forEach(t=>meta.push(`<li><span class="ic">📞</span><a href="tel:${t[0].replace(/-/g,'')}">${esc(t[0])}</a>（${esc(t[1])}）</li>`));
   const desc = d.unverified && !d.desc
     ? '最新の活動状況・所在地を確認できていません。リンク先でご確認ください。'
     : esc(d.desc);
   const acts = [];
   if(d.url) acts.push(`<a class="c-btn c-btn-web" href="${esc(d.url)}" target="_blank" rel="noopener">ホームページ →</a>`);
   if(d.tel) acts.push(`<a class="c-btn c-btn-tel" href="tel:${d.tel.replace(/-/g,'')}">電話する</a>`);
+  if(d.tels&&d.tels.length===1) acts.push(`<a class="c-btn c-btn-tel" href="tel:${d.tels[0][0].replace(/-/g,'')}">電話する</a>`);
   if(d.party) acts.push(`<a class="c-btn c-btn-party" href="index.html#party-list">パーティー情報</a>`);
   return `<article class="card t-${d.type}">
     <div class="tags">${tags}</div>
