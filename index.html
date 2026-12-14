@@ -715,6 +715,8 @@ body{
 .line-side img{width:130px;height:130px;margin:6px auto 10px;display:block}
 .line-side p{font-size:12px;color:var(--ink2);line-height:1.7;margin:0 0 12px}
 @media(max-width:600px){.line-strip-qr{display:none}.line-strip-inner{padding:12px 16px}.line-btn{width:100%;justify-content:center}}
+.cal-day.has-party{cursor:pointer}.cal-day.has-party:hover{background:#f1ece0}
+.party-card.cal-hl{outline:2px solid #b8893a;outline-offset:2px;background:#fffaf0}
 </style>
 </head>
 <body>
@@ -2201,6 +2203,19 @@ document.addEventListener('DOMContentLoaded', updateRegionCounts);
   }
   document.getElementById('cal-prev').addEventListener('click', function(){ m--; if(m<1){m=12;y--;} render(); });
   document.getElementById('cal-next').addEventListener('click', function(){ m++; if(m>12){m=1;y++;} render(); });
+  grid.addEventListener('click', function(e){
+    var t=e.target.closest('.cal-day.has-party'); if(!t) return;
+    var d=parseInt(t.textContent,10), hit=[];
+    document.querySelectorAll('.party-card').forEach(function(c){
+      c.classList.remove('cal-hl');
+      var mo=c.querySelector('.card-month'), da=c.querySelector('.card-day');
+      if(mo&&da&&parseInt(mo.textContent,10)===m&&parseInt(da.textContent,10)===d){c.classList.add('cal-hl');hit.push(c);}
+    });
+    if(hit.length){
+      hit.forEach(function(c){c.style.display='';});
+      hit[0].scrollIntoView({behavior:'smooth',block:'center'});
+    }
+  });
   render();
 })();
 </script>
