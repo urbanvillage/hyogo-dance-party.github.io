@@ -121,6 +121,10 @@ select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/
 .note-box strong{color:var(--ink)}
 .note-box ul{padding-left:16px;margin-top:6px}
 .note-box ul li{margin-bottom:3px}
+.quick-note{background:var(--gold-l);border:1px solid var(--gold);border-radius:10px;padding:16px 18px;margin-bottom:16px}
+.quick-note-title{font-size:15px;font-weight:700;color:var(--ink);margin-bottom:4px}
+.quick-note p{font-size:13px;color:var(--ink2);line-height:1.8}
+.quick-note .req-mark{color:#C0392B;font-weight:700}
 .info-box{background:var(--teal-l);border:1px solid rgba(29,122,107,.25);border-radius:8px;padding:14px 16px;font-size:12px;color:var(--ink2);line-height:1.8;margin-bottom:20px}
 
 /* 送信ボタン */
@@ -136,6 +140,13 @@ select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/
 .submit-note{font-size:11px;color:var(--ink3);text-align:center;margin-top:10px;line-height:1.7}
 
 /* 完了メッセージ */
+.hp-field{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.form-error{display:none;background:#FEF0F0;border:1px solid #F5C6C6;color:#C0392B;border-radius:8px;padding:12px 14px;font-size:13px;line-height:1.8;margin-bottom:12px}
+.form-error.show{display:block}
+.form-error a{color:#C0392B;font-weight:700}
+.submit-btn:disabled{opacity:.6;cursor:wait}
+.spinner{display:inline-block;width:16px;height:16px;border:2px solid currentColor;border-right-color:transparent;border-radius:50%;animation:spin .8s linear infinite;vertical-align:-3px;margin-right:6px}
+@keyframes spin{to{transform:rotate(360deg)}}
 .done-msg{display:none;background:var(--teal-l);border:1px solid rgba(29,122,107,.3);border-radius:var(--radius);padding:32px;text-align:center}
 .done-msg.show{display:block}
 .done-icon{width:56px;height:56px;border-radius:50%;background:var(--teal);display:flex;align-items:center;justify-content:center;margin:0 auto 16px}
@@ -252,7 +263,7 @@ select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
       </div>
       <div class="done-title">送信が完了しました</div>
-      <p class="done-desc">お問い合わせありがとうございます。<br>内容を確認のうえ、通常3営業日以内にご連絡いたします。<br>しばらくお待ちください。</p>
+      <p class="done-desc">お問い合わせありがとうございます。<br>ご入力のメールアドレスに、受付確認メールをお送りしました。<br>内容を確認のうえ、通常3営業日以内にご連絡いたします。<br><span style="font-size:12px;color:var(--ink3)">※ 確認メールが届かない場合は、迷惑メールフォルダもご確認ください。</span></p>
     </div>
 
     <div id="form-area">
@@ -363,6 +374,12 @@ select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/
         </div>
       </div>
 
+      <!-- 相談のみの方への案内 -->
+      <div class="quick-note">
+        <p class="quick-note-title">💬 相談だけの方は、お名前と連絡先だけで送信できます</p>
+        <p><span class="req-mark">*</span> の付いた「お名前」「メールアドレス」と、個人情報の取り扱いへの同意だけで送信できます。そのほかの項目は分かる範囲で大丈夫です。詳しい内容は、こちらからのご連絡のあとに一緒に決めていきましょう。</p>
+      </div>
+
       <!-- フォーム: 基本情報 -->
       <div class="form-card">
         <div class="form-card-header">
@@ -377,13 +394,13 @@ select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/
               <input type="text" id="name" placeholder="山田 花子" required>
             </div>
             <div>
-              <label>団体・教室名<span class="req">*</span></label>
+              <label>団体・教室名<span class="opt">任意</span></label>
               <input type="text" id="org" placeholder="○○ダンス教室">
             </div>
           </div>
 
           <div class="field">
-            <label>業種<span class="req">*</span></label>
+            <label>業種<span class="opt">任意</span></label>
             <select id="category">
               <option value="">選択してください</option>
               <option value="dance_school">社交ダンス教室・スタジオ</option>
@@ -406,7 +423,7 @@ select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/
           </div>
 
           <div class="field">
-            <label>所在地（都道府県・市区町村）<span class="req">*</span></label>
+            <label>所在地（都道府県・市区町村）<span class="opt">任意</span></label>
             <input type="text" id="location" placeholder="兵庫県神戸市中央区">
           </div>
 
@@ -430,7 +447,7 @@ select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/
             </div>
 
             <div class="field">
-              <label>ご希望の機能・ページ構成<span class="req">*</span></label>
+              <label>ご希望の機能・ページ構成<span class="opt">任意・複数可</span></label>
               <div class="check-group" style="margin-bottom:10px">
                 <label class="check-item-field"><input type="checkbox" value="top"><span>トップページ（ヒーロー・紹介）</span></label>
                 <label class="check-item-field"><input type="checkbox" value="lesson"><span>レッスン・コース紹介ページ</span></label>
@@ -473,7 +490,7 @@ select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/
             </div>
 
             <div class="field">
-              <label>掲載希望のURL<span class="req">*</span></label>
+              <label>掲載希望のURL<span class="opt">任意</span></label>
               <input type="url" id="link-url" placeholder="https://your-studio-website.com">
             </div>
 
@@ -483,7 +500,7 @@ select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/
             </div>
 
             <div class="field">
-              <label>掲載カテゴリ<span class="req">*</span></label>
+              <label>掲載カテゴリ<span class="opt">任意</span></label>
               <div class="radio-group">
                 <label class="radio-item"><input type="radio" name="link-cat" value="school"><span>社交ダンス教室・スタジオ</span></label>
                 <label class="radio-item"><input type="radio" name="link-cat" value="shop"><span>ダンス関連ショップ</span></label>
@@ -493,7 +510,7 @@ select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/
             </div>
 
             <div class="field">
-              <label>紹介文（50〜100文字程度）<span class="req">*</span></label>
+              <label>紹介文（50〜100文字程度）<span class="opt">任意</span></label>
               <textarea id="link-desc" placeholder="神戸三宮で社交ダンスを教えています。初心者から上級者まで丁寧に指導。ワルツ・タンゴ・チャチャチャなど多彩な種目に対応しています。" rows="4"></textarea>
             </div>
 
@@ -513,11 +530,18 @@ select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/
             </label>
           </div>
 
-          <button class="submit-btn" onclick="submitForm()">
+          <!-- 迷惑送信対策（人には見えない入力欄。触らないでください） -->
+          <div class="hp-field" aria-hidden="true">
+            <label>ウェブサイト<input type="text" id="hp-website" tabindex="-1" autocomplete="off"></label>
+          </div>
+
+          <div class="form-error" id="form-error" role="alert"></div>
+
+          <button class="submit-btn" type="button" onclick="submitForm()">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
             送信する
           </button>
-          <p class="submit-note">送信後、3営業日以内にご登録のメールアドレスへご連絡します</p>
+          <p class="submit-note">ボタンを押すと、このページ上で送信が完了します。<br>受付確認メールをお送りし、3営業日以内にご登録のメールアドレスへご連絡します。</p>
 
         </div>
       </div>
@@ -648,103 +672,136 @@ function selectType(type) {
     isCreate ? 'ホームページ作成の詳細' : 'リンク掲載の詳細';
 }
 
-// ── 送信処理（mailto方式） ────────────────────────
-function submitForm() {
+// ── 送信先（Google Apps Script のウェブアプリURL） ─────────────
+// RequestFormWebApp.gs をデプロイして表示された「…/exec」で終わるURLを貼り付けてください。
+// 空のままの場合は、これまでどおりメールアプリを起動する方式で送信します。
+const FORM_ENDPOINT = 'https://script.google.com/macros/s/AKfycby9NGJKOD_fv3FGJVGV1oq7elz-1pw7VRtQQAWV1FIRkTD9l3XQ18YrWGlAUhw6lfdm/exec';
+const FALLBACK_MAIL = 'gondot2000@gmail.com';
 
-  // ── 必須チェック ──
-  const name    = document.getElementById('name').value.trim();
-  const org     = document.getElementById('org').value.trim();
-  const email   = document.getElementById('email').value.trim();
-  const loc     = document.getElementById('location').value.trim();
-  const cat     = document.getElementById('category').value;
-  const tel     = document.getElementById('tel').value.trim();
-  const message = document.getElementById('message').value.trim();
-  const privacy = document.getElementById('privacy').checked;
-
-  if (!name || !org || !email || !loc || !cat) {
-    alert('必須項目（*）をすべてご入力ください。');
-    return;
-  }
-  if (!privacy) {
-    alert('個人情報の取り扱いへの同意が必要です。');
-    return;
-  }
-  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
-    alert('正しいメールアドレスを入力してください。');
-    return;
-  }
-
-  // ── 依頼種別を取得 ──
-  const typeLabel = document.getElementById('tab-create').classList.contains('selected')
-    ? 'ホームページ新規作成'
-    : '広告枠リンクカード掲載';
-
-  // ── 業種ラベルを取得 ──
-  const catEl  = document.getElementById('category');
-  const catLabel = catEl.options[catEl.selectedIndex].text;
-
-  // ── 作成依頼の追加項目 ──
-  let extraBody = '';
-  if (typeLabel === 'ホームページ新規作成') {
-    const currentUrl   = document.getElementById('current-url').value.trim();
-    const designEl     = document.getElementById('design-style');
-    const designLabel  = designEl.options[designEl.selectedIndex]?.text || '未選択';
-    const deadline     = document.getElementById('deadline').value.trim();
-
-    // チェックされた機能を収集
-    const checked = [...document.querySelectorAll('#fields-create .check-group input:checked')]
+// ── 入力内容をまとめる ────────────────────────────────────────
+function collectForm() {
+  const v = id => (document.getElementById(id)?.value || '').trim();
+  const isCreate = document.getElementById('tab-create').classList.contains('selected');
+  const catEl = document.getElementById('category');
+  const designEl = document.getElementById('design-style');
+  const linkCat = document.querySelector('input[name="link-cat"]:checked');
+  const d = {
+    type:     isCreate ? 'ホームページ新規作成' : '広告枠リンクカード掲載',
+    name:     v('name'),
+    org:      v('org'),
+    category: catEl.value ? catEl.options[catEl.selectedIndex].text : '',
+    email:    v('email'),
+    tel:      v('tel'),
+    location: v('location'),
+    message:  v('message'),
+    privacy:  document.getElementById('privacy').checked,
+    website:  v('hp-website'),          // 迷惑送信対策（人には見えない欄）
+    page:     location.href
+  };
+  if (isCreate) {
+    d.functions  = [...document.querySelectorAll('#fields-create .check-group input:checked')]
       .map(el => el.closest('label').querySelector('span').textContent).join('、');
-
-    extraBody =
-      '\n希望機能: ' + (checked || 'なし') +
-      '\nデザイン志向: ' + designLabel +
-      '\n希望納期: ' + (deadline || '未入力') +
-      '\n現在のURL: ' + (currentUrl || 'なし');
-
+    d.design     = designEl.value ? designEl.options[designEl.selectedIndex].text : '';
+    d.deadline   = v('deadline');
+    d.currentUrl = v('current-url');
   } else {
-    // リンク依頼の追加項目
-    const linkUrl  = document.getElementById('link-url').value.trim();
-    const sns      = document.getElementById('sns').value.trim();
-    const linkDesc = document.getElementById('link-desc').value.trim();
-    const linkCat  = document.querySelector('input[name="link-cat"]:checked');
-    const linkCatLabel = linkCat
-      ? linkCat.closest('label').querySelector('span').textContent : '未選択';
-
-    extraBody =
-      '\n掲載URL: ' + (linkUrl || '未入力') +
-      '\nSNSアカウント: ' + (sns || 'なし') +
-      '\n掲載カテゴリ: ' + linkCatLabel +
-      '\n紹介文: ' + (linkDesc || '未入力');
+    d.linkUrl  = v('link-url');
+    d.sns      = v('sns');
+    d.linkCat  = linkCat ? linkCat.closest('label').querySelector('span').textContent : '';
+    d.linkDesc = v('link-desc');
   }
+  return d;
+}
 
-  // ── メール本文を組み立て ──
-  const subject = '【依頼：' + typeLabel + '】' + org + ' / ' + name;
+// ── メッセージ表示 ────────────────────────────────────────────
+function showFormError(msg, withMailLink) {
+  const box = document.getElementById('form-error');
+  box.innerHTML = msg + (withMailLink
+    ? '<br><a href="#" onclick="sendByMail();return false">メールアプリで送信する</a>　または　<a href="mailto:' + FALLBACK_MAIL + '">' + FALLBACK_MAIL + '</a> へ直接ご連絡ください。'
+    : '');
+  box.classList.add('show');
+  box.scrollIntoView({ behavior: 'smooth', block: 'center' });
+}
+function hideFormError() { document.getElementById('form-error').classList.remove('show'); }
 
+function showDone() {
+  document.getElementById('form-area').style.display = 'none';
+  document.getElementById('done-msg').classList.add('show');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+  if (typeof gtag === 'function') gtag('event', 'request_form_submit', { form_type: collectForm.lastType || '' });
+}
+
+// ── 送信処理（ページ上で完了） ─────────────────────────────────
+let isSending = false;
+async function submitForm() {
+  if (isSending) return;
+  hideFormError();
+  const d = collectForm();
+  collectForm.lastType = d.type;
+
+  if (!d.name || !d.email) { showFormError('お名前とメールアドレスをご入力ください。'); return; }
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(d.email)) { showFormError('正しいメールアドレスを入力してください。'); return; }
+  if (!d.privacy) { showFormError('個人情報の取り扱いへの同意が必要です。'); return; }
+
+  if (!FORM_ENDPOINT) { sendByMail(); return; }   // 送信先が未設定のときは従来方式
+
+  const btn = document.querySelector('.submit-btn');
+  const btnHtml = btn.innerHTML;
+  isSending = true;
+  btn.disabled = true;
+  btn.innerHTML = '<span class="spinner"></span>送信しています…';
+
+  try {
+    const ctrl = new AbortController();
+    const timer = setTimeout(() => ctrl.abort(), 20000);
+    // text/plain で送ると、ブラウザの事前確認（CORS）なしで Apps Script に届きます
+    const res = await fetch(FORM_ENDPOINT, {
+      method: 'POST',
+      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+      body: JSON.stringify(d),
+      signal: ctrl.signal
+    });
+    clearTimeout(timer);
+    const out = await res.json();
+    if (out.status === 'ok') { showDone(); return; }
+    showFormError(out.message || '送信できませんでした。', false);
+  } catch (err) {
+    showFormError('通信エラーのため送信できませんでした。電波の良い場所で、もう一度お試しください。', true);
+  } finally {
+    isSending = false;
+    btn.disabled = false;
+    btn.innerHTML = btnHtml;
+  }
+}
+
+// ── 予備：メールアプリで送信（送信先未設定・通信エラー時） ─────────
+function sendByMail() {
+  const d = collectForm();
+  const subject = '【依頼：' + d.type + '】' + (d.org ? d.org + ' / ' : '') + d.name;
+  const extra = d.type === 'ホームページ新規作成'
+    ? '\n希望機能: ' + (d.functions || 'なし') +
+      '\nデザイン志向: ' + (d.design || '未選択') +
+      '\n希望納期: ' + (d.deadline || '未入力') +
+      '\n現在のURL: ' + (d.currentUrl || 'なし')
+    : '\n掲載URL: ' + (d.linkUrl || '未入力') +
+      '\nSNSアカウント: ' + (d.sns || 'なし') +
+      '\n掲載カテゴリ: ' + (d.linkCat || '未選択') +
+      '\n紹介文: ' + (d.linkDesc || '未入力');
   const body =
-    '■ 依頼種別\n' + typeLabel +
+    '■ 依頼種別\n' + d.type +
     '\n\n■ 依頼者情報' +
-    '\nお名前: '     + name +
-    '\n団体・教室名: ' + org +
-    '\n業種: '       + catLabel +
-    '\nメール: '     + email +
-    '\n電話: '       + (tel || '未入力') +
-    '\n所在地: '     + loc +
-    '\n\n■ 依頼内容' + extraBody +
-    '\n\n■ ご要望・ご質問\n' + (message || 'なし') +
+    '\nお名前: ' + d.name +
+    '\n団体・教室名: ' + (d.org || '未入力') +
+    '\n業種: ' + (d.category || '未選択') +
+    '\nメール: ' + d.email +
+    '\n電話: ' + (d.tel || '未入力') +
+    '\n所在地: ' + (d.location || '未入力') +
+    '\n\n■ 依頼内容' + extra +
+    '\n\n■ ご要望・ご質問\n' + (d.message || 'なし') +
     '\n\n──────────────────\n兵庫ダンスパーティー情報 依頼フォームより';
-
-  // ── メールアプリを起動 ──
-  window.location.href =
-    'mailto:gondot2000@gmail.com' +
-    '?subject=' + encodeURIComponent(subject) +
-    '&body='    + encodeURIComponent(body);
-
-  // ── 完了メッセージ表示 ──
-  setTimeout(() => {
-    document.getElementById('form-area').style.display = 'none';
-    document.getElementById('done-msg').classList.add('show');
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-  }, 500);
+  window.location.href = 'mailto:' + FALLBACK_MAIL +
+    '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
+  setTimeout(showDone, 500);
 }
 </script>
 </body>

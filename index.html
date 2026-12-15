@@ -533,6 +533,21 @@ body{
 .ad-tel{font-size:11px;color:var(--ink3);text-decoration:none}
 .ad-tel:hover{color:var(--ink)}
 @media(max-width:600px){.ad-card-body{grid-template-columns:1fr}.ad-right{flex-direction:row;align-items:center;flex-wrap:wrap}}
+/* ── 空の広告枠（広告掲載募集中） ── */
+.ad-slot{display:block;text-decoration:none;color:var(--ink);background:repeating-linear-gradient(135deg,#FDFBF6 0 10px,#F7F3E8 10px 20px);border:2px dashed var(--gold);border-radius:var(--radius);overflow:hidden;transition:transform .15s,box-shadow .15s}
+.ad-slot:hover{transform:translateY(-2px);box-shadow:0 8px 22px rgba(184,147,58,.18)}
+.ad-slot-head{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:11px 16px;border-bottom:1px dashed rgba(184,147,58,.5)}
+.ad-slot-logo{font-family:var(--ff-serif);font-style:italic;font-size:16px;color:var(--ink3)}
+.ad-slot-badge{font-size:9px;letter-spacing:.12em;color:var(--gold);border:1px solid var(--gold);padding:1px 7px;border-radius:2px}
+.ad-slot-body{padding:14px 16px 16px}
+.ad-slot-catch{font-size:14px;font-weight:700;line-height:1.6;margin-bottom:6px}
+.ad-slot-desc{font-size:12px;color:var(--ink2);line-height:1.75;margin-bottom:8px}
+.ad-slot-points{list-style:none;font-size:12px;color:var(--ink2);margin-bottom:12px}
+.ad-slot-points li{padding:2px 0 2px 16px;position:relative}
+.ad-slot-points li::before{content:'✓';position:absolute;left:0;color:var(--teal);font-weight:700}
+.ad-slot-points b{color:var(--ink)}
+.ad-slot-btn{display:block;text-align:center;background:var(--gold);color:var(--ink);font-size:12px;font-weight:700;padding:9px;border-radius:99px}
+
 
 /* ── サイト誘導カード（相続ナビ・売却ナビ） ──── */
 .navi-crosslink{
@@ -715,14 +730,6 @@ body{
 .line-side img{width:130px;height:130px;margin:6px auto 10px;display:block}
 .line-side p{font-size:12px;color:var(--ink2);line-height:1.7;margin:0 0 12px}
 @media(max-width:600px){.line-strip-qr{display:none}.line-strip-inner{padding:12px 16px}.line-btn{width:100%;justify-content:center}}
-.cal-day.has-party{cursor:pointer}.cal-day.has-party:hover{background:#f1ece0}
-.party-card.cal-hide{display:none!important}
-#cal-banner{background:#1c1a14;color:#fff;padding:10px 14px;border-radius:8px;margin-bottom:12px;font-size:14px;display:flex;justify-content:space-between;align-items:center;gap:8px}
-#cal-banner button{background:#b8893a;color:#fff;border:0;border-radius:6px;padding:5px 10px;cursor:pointer;font-size:12px}
-.cal-day.selected{background:#b8893a;color:#fff;border-radius:6px}
-.party-card.cal-hl{outline:2px solid #b8893a;outline-offset:2px;background:#fffaf0}
-.mobile-guide{display:none}
-@media(max-width:600px){.mobile-guide{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:12px 16px;padding:12px 14px;background:#fff8e6;border:1.5px solid #b8893a;border-radius:10px;color:#1c1a14;text-decoration:none;font-size:14px;font-weight:700}.mobile-guide small{display:block;font-weight:400;font-size:11px;color:#6b6456;margin-top:2px}.mobile-guide span.go{background:#b8893a;color:#fff;border-radius:6px;padding:6px 10px;font-size:12px;white-space:nowrap}}
 </style>
 </head>
 <body>
@@ -745,14 +752,12 @@ body{
 </header>
 
 <!-- ── ヒーロー ─────────────────────────────── -->
-<a href="beginner.html" class="mobile-guide"><div>🔰 はじめての方へ<small>パーティーの流れ・服装・マナーをご案内</small></div><span class="go">見てみる ›</span></a>
-
 <section class="hero">
   <div class="hero-inner">
     <p class="hero-eyebrow">Hyogo Social Dance Party Information</p>
     <p style="font-size:11px;color:rgba(255,255,255,.45);margin-bottom:6px;letter-spacing:.06em">
       <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="vertical-align:-1px;margin-right:3px"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
-      最終更新：2026年12月14日
+      最終更新：2026年12月11日
     </p>
     <h1 class="hero-title">兵庫県内の<em>社交ダンス</em><br>パーティー情報</h1>
     <p class="hero-desc">神戸・阪神・三田・播磨・丹波など兵庫県内で開催される社交ダンスパーティーの情報を集めています。主催者の方はぜひ掲載をご申請ください。</p>
@@ -794,7 +799,7 @@ body{
         <span class="date">毎週複数</span>
       </a>
       <a href="venues.html" class="pickup-item" style="border-color:var(--gold);background:var(--gold-l)">
-        📋 会場別・全166件
+        📋 会場別・全179件
         <span class="date">一覧へ</span>
       </a>
     </div>
@@ -816,11 +821,198 @@ body{
       <button class="filter-btn" onclick="filterRegion(this,'sanda')">三田・北摂</button>
       <button class="filter-btn" onclick="filterRegion(this,'harima')">播磨</button>
       <button class="filter-btn" onclick="filterRegion(this,'other')">その他</button>
-      <span class="filter-count" id="filter-count">28件</span>
+      <span class="filter-count" id="filter-count">0件</span>
     </div>
 
     <!-- パーティーカード一覧 -->
     <div class="card-list" id="party-list">
+      <!-- カード新: かりん X'masパーティー 12/2 -->
+      <a class="party-card" href="http://tatsumi-n.private.coocan.jp/PartySch1.htm" target="_blank" rel="noopener" data-region="kobe">
+        <div class="card-border-left"></div>
+        <div class="card-date-block">
+          <div class="card-month">12月</div>
+          <div class="card-day">2</div>
+          <div class="card-weekday">水</div>
+        </div>
+        <div class="card-body">
+          <div class="card-tags">
+            <span class="tag tag-region">神戸市内</span>
+            <span class="tag tag-new">NEW</span>
+          </div>
+          <div class="card-name">かりん X'masパーティー</div>
+          <div class="card-meta">
+            <span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+              12:30〜16:10
+            </span>
+            <span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+              三宮クレアホール（神戸市中央区）
+            </span>
+            <span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg>
+              かりん
+            </span>
+            <span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.79 19.79 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+              TEL：078-265-6566
+            </span>
+          </div>
+        </div>
+        <div class="card-fee">
+          <div class="fee-num">4,000</div>
+          <div class="fee-unit">円〜（女性5,000円）</div>
+        </div>
+      </a>
+
+      <!-- カード新: 垂水OT X'masパーティー 12/5 -->
+      <a class="party-card" href="http://tatsumi-n.private.coocan.jp/PartySch1.htm" target="_blank" rel="noopener" data-region="kobe">
+        <div class="card-border-left"></div>
+        <div class="card-date-block">
+          <div class="card-month">12月</div>
+          <div class="card-day">5</div>
+          <div class="card-weekday">土</div>
+        </div>
+        <div class="card-body">
+          <div class="card-tags">
+            <span class="tag tag-region">神戸市内</span>
+            <span class="tag tag-new">NEW</span>
+          </div>
+          <div class="card-name">垂水OT X'masパーティー</div>
+          <div class="card-meta">
+            <span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+              13:00〜16:00（前売）
+            </span>
+            <span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+              垂水体育館（神戸市垂水区）
+            </span>
+            <span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg>
+              垂水OT
+            </span>
+          </div>
+        </div>
+        <div class="card-fee">
+          <div class="fee-num">3,000</div>
+          <div class="fee-unit">円</div>
+        </div>
+      </a>
+
+      <!-- カード新: ダンシング・プリンセス X'masパーティー（女性限定） 12/7 -->
+      <a class="party-card" href="http://tatsumi-n.private.coocan.jp/PartySch1.htm" target="_blank" rel="noopener" data-region="kobe">
+        <div class="card-border-left"></div>
+        <div class="card-date-block">
+          <div class="card-month">12月</div>
+          <div class="card-day">7</div>
+          <div class="card-weekday">月</div>
+        </div>
+        <div class="card-body">
+          <div class="card-tags">
+            <span class="tag tag-region">神戸市内</span>
+            <span class="tag tag-new">NEW</span>
+          </div>
+          <div class="card-name">ダンシング・プリンセス X'masパーティー（女性限定）</div>
+          <div class="card-meta">
+            <span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+              12:00〜16:10（要予約）
+            </span>
+            <span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+              三宮クレアホール（神戸市中央区）
+            </span>
+            <span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg>
+              ダンシング・プリンセス
+            </span>
+            <span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.79 19.79 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+              TEL：078-265-6566
+            </span>
+          </div>
+        </div>
+        <div class="card-fee">
+          <div class="fee-num">8,000</div>
+          <div class="fee-unit">円</div>
+        </div>
+      </a>
+
+      <!-- カード新: ダンシング・スタジオT2 X'masパーティー 12/13 -->
+      <a class="party-card" href="http://tatsumi-n.private.coocan.jp/PartySch1.htm" target="_blank" rel="noopener" data-region="kobe">
+        <div class="card-border-left"></div>
+        <div class="card-date-block">
+          <div class="card-month">12月</div>
+          <div class="card-day">13</div>
+          <div class="card-weekday">日</div>
+        </div>
+        <div class="card-body">
+          <div class="card-tags">
+            <span class="tag tag-region">神戸市内</span>
+            <span class="tag tag-new">NEW</span>
+          </div>
+          <div class="card-name">ダンシング・スタジオT2 X'masパーティー</div>
+          <div class="card-meta">
+            <span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+              13:00〜16:30
+            </span>
+            <span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+              三宮クレアホール（神戸市中央区）
+            </span>
+            <span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg>
+              ダンシング・スタジオT2
+            </span>
+            <span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.79 19.79 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+              TEL：078-265-6566
+            </span>
+          </div>
+        </div>
+        <div class="card-fee">
+          <div class="fee-num">6,000</div>
+          <div class="fee-unit">円</div>
+        </div>
+      </a>
+
+      <!-- カード新: スリーセブン学生パーティー 12/17 -->
+      <a class="party-card" href="venues.html" data-region="harima">
+        <div class="card-border-left"></div>
+        <div class="card-date-block">
+          <div class="card-month">12月</div>
+          <div class="card-day">13</div>
+          <div class="card-weekday">日</div>
+        </div>
+        <div class="card-body">
+          <div class="card-tags"><span class="tag tag-region">播磨（明石市）</span><span class="tag tag-new">NEW</span></div>
+          <div class="card-name">あいみ・ひまわり ダンスパーティー</div>
+          <div class="card-meta">
+            <span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+              13:00〜15:30
+            </span>
+            <span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+              大久保市民センター 3F（明石市大久保町大窪612-1）
+            </span>
+            <span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg>
+              あいみ・ひまわり（予約不要・当日参加OK）
+            </span>
+            <span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.79 19.79 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+              前川 090-4300-2077
+            </span>
+          </div>
+        </div>
+        <div class="card-fee">
+          <div class="fee-num">600</div>
+          <div class="fee-unit">円</div>
+        </div>
+      </a>
       <a class="party-card" href="https://threeseven0777.com/schedule/" target="_blank" rel="noopener" data-region="kobe">
         <div class="card-border-left"></div>
         <div class="card-date-block">
@@ -997,10 +1189,6 @@ body{
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg>
               迎賓館グループ
             </span>
-            <span>
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.79 19.79 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
-              連絡先：090-8215-0965（矢持）
-            </span>
           </div>
         </div>
         <div class="card-fee">
@@ -1035,10 +1223,6 @@ body{
             <span>
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg>
               愛メロディー
-            </span>
-            <span>
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.79 19.79 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
-              連絡先：090-8215-0965（矢持）
             </span>
             <span>
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.79 19.79 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
@@ -1078,10 +1262,6 @@ body{
             <span>
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg>
               青い鳥
-            </span>
-            <span>
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.79 19.79 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
-              連絡先：078-811-2487（北野）
             </span>
           </div>
         </div>
@@ -1157,10 +1337,6 @@ body{
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg>
               迎賓館グループ
             </span>
-            <span>
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.79 19.79 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
-              連絡先：090-8215-0965（矢持）
-            </span>
           </div>
         </div>
         <div class="card-fee">
@@ -1195,10 +1371,6 @@ body{
             <span>
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg>
               三田社交ダンス同好会
-            </span>
-            <span>
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.79 19.79 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
-              連絡先：090-8215-0965（矢持）
             </span>
             <span>
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.79 19.79 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
@@ -1404,45 +1576,6 @@ body{
         </div>
       </a>
 
-      <!-- カード新: スリーセブン 花＆はなパーティー 1/10 -->
-      <a class="party-card" href="https://threeseven0777.com/schedule/" target="_blank" rel="noopener" data-region="kobe">
-        <div class="card-border-left"></div>
-        <div class="card-date-block">
-          <div class="card-month">1月</div>
-          <div class="card-day">10</div>
-          <div class="card-weekday">日</div>
-        </div>
-        <div class="card-body">
-          <div class="card-tags">
-            <span class="tag tag-region">神戸市内</span>
-            <span class="tag tag-new">NEW</span>
-          </div>
-          <div class="card-name">スリーセブン 花＆はなパーティー</div>
-          <div class="card-meta">
-            <span>
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
-              12:00〜16:00
-            </span>
-            <span>
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
-              ダンスホール スリーセブン（神戸市長田区）
-            </span>
-            <span>
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg>
-              スリーセブン
-            </span>
-            <span>
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.79 19.79 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
-              TEL：078-578-0777
-            </span>
-          </div>
-        </div>
-        <div class="card-fee">
-          <div class="fee-num">1,500</div>
-          <div class="fee-unit">円〜（女性2,000円）</div>
-        </div>
-      </a>
-
       <!-- カード新: ダンシング・スタジオT2 新春ダンスパーティー 1/17 -->
       <a class="party-card" href="http://tatsumi-n.private.coocan.jp/PartySch1.htm" target="_blank" rel="noopener" data-region="kobe">
         <div class="card-border-left"></div>
@@ -1517,7 +1650,6 @@ body{
           <div class="fee-unit">円</div>
         </div>
       </a>
-
       <a class="party-card" href="http://tatsumi-n.private.coocan.jp/PartySch1.htm" target="_blank" rel="noopener" data-region="kobe">
         <div class="card-border-left"></div>
         <div class="card-date-block">
@@ -1595,111 +1727,6 @@ body{
         </div>
       </a>
 
-<a class="party-card" href="venues.html" data-region="harima">
-        <div class="card-border-left"></div>
-        <div class="card-date-block">
-          <div class="card-month">1月</div>
-          <div class="card-day">31</div>
-          <div class="card-weekday">日</div>
-        </div>
-        <div class="card-body">
-          <div class="card-tags"><span class="tag tag-region">播磨（明石市）</span><span class="tag tag-new">NEW</span></div>
-          <div class="card-name">あいみ・ひまわり ダンスパーティー</div>
-          <div class="card-meta">
-            <span>
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
-              13:00〜15:30
-            </span>
-            <span>
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
-              大久保市民センター 3F（明石市大久保町大窪612-1）
-            </span>
-            <span>
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg>
-              あいみ・ひまわり（予約不要・当日参加OK）
-            </span>
-            <span>
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.79 19.79 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
-              前川 090-4300-2077
-            </span>
-          </div>
-        </div>
-        <div class="card-fee">
-          <div class="fee-num">600</div>
-          <div class="fee-unit">円</div>
-        </div>
-      </a>
-
-      <a class="party-card" href="venues.html" data-region="harima">
-        <div class="card-border-left"></div>
-        <div class="card-date-block">
-          <div class="card-month">2月</div>
-          <div class="card-day">20</div>
-          <div class="card-weekday">土</div>
-        </div>
-        <div class="card-body">
-          <div class="card-tags"><span class="tag tag-region">播磨（明石市）</span><span class="tag tag-new">NEW</span></div>
-          <div class="card-name">あいみ・ひまわり ダンスパーティー</div>
-          <div class="card-meta">
-            <span>
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
-              13:00〜15:30
-            </span>
-            <span>
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
-              大久保市民センター 3F（明石市大久保町大窪612-1）
-            </span>
-            <span>
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg>
-              あいみ・ひまわり（予約不要・当日参加OK）
-            </span>
-            <span>
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.79 19.79 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
-              前川 090-4300-2077
-            </span>
-          </div>
-        </div>
-        <div class="card-fee">
-          <div class="fee-num">600</div>
-          <div class="fee-unit">円</div>
-        </div>
-      </a>
-
-      <a class="party-card" href="venues.html" data-region="harima">
-        <div class="card-border-left"></div>
-        <div class="card-date-block">
-          <div class="card-month">3月</div>
-          <div class="card-day">7</div>
-          <div class="card-weekday">日</div>
-        </div>
-        <div class="card-body">
-          <div class="card-tags"><span class="tag tag-region">播磨（明石市）</span><span class="tag tag-new">NEW</span></div>
-          <div class="card-name">あいみ・ひまわり ダンスパーティー</div>
-          <div class="card-meta">
-            <span>
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
-              13:00〜15:30
-            </span>
-            <span>
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
-              大久保市民センター 3F（明石市大久保町大窪612-1）
-            </span>
-            <span>
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg>
-              あいみ・ひまわり（予約不要・当日参加OK）
-            </span>
-            <span>
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.79 19.79 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
-              前川 090-4300-2077
-            </span>
-          </div>
-        </div>
-        <div class="card-fee">
-          <div class="fee-num">600</div>
-          <div class="fee-unit">円</div>
-        </div>
-      </a>
-
       <!-- カード6: 三田広野定期 -->
       <a class="party-card" href="party-p-006.html" data-region="sanda">
         <div class="card-border-left"></div>
@@ -1735,7 +1762,7 @@ body{
       <a class="party-card" href="http://tatsumi-n.private.coocan.jp/PartySch1.htm" target="_blank" rel="noopener" data-region="kobe">
         <div class="card-border-left"></div>
         <div class="card-date-block">
-          <div class="card-month">12〜3月</div>
+          <div class="card-month">12〜2月</div>
           <div class="card-day" style="font-size:22px">定期</div>
           <div class="card-weekday">月〜日</div>
         </div>
@@ -1749,7 +1776,7 @@ body{
           <div class="card-meta">
             <span>
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
-              13:00〜16:30　12月〜3月も随時開催（乾さんのHP参照）
+              13:00〜16:30　12月〜2月も随時開催（乾さんのHP参照）
             </span>
             <span>
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
@@ -1771,7 +1798,7 @@ body{
       <a class="party-card" href="http://tatsumi-n.private.coocan.jp/PartySch1.htm" target="_blank" rel="noopener" data-region="kobe">
         <div class="card-border-left"></div>
         <div class="card-date-block">
-          <div class="card-month">12〜3月</div>
+          <div class="card-month">12〜2月</div>
           <div class="card-day" style="font-size:22px">定期</div>
           <div class="card-weekday">月・火・水・土</div>
         </div>
@@ -1785,7 +1812,7 @@ body{
           <div class="card-meta">
             <span>
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
-              13:00〜16:30　10〜12月〜3月も随時開催（クレアホール月次予定表参照）
+              13:00〜16:30　10〜12月〜2月も随時開催（クレアホール月次予定表参照）
             </span>
             <span>
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
@@ -1807,7 +1834,7 @@ body{
       <a class="party-card" href="https://threeseven0777.com/schedule/" target="_blank" rel="noopener" data-region="kobe">
         <div class="card-border-left"></div>
         <div class="card-date-block">
-          <div class="card-month">12〜3月</div>
+          <div class="card-month">12〜2月</div>
           <div class="card-day" style="font-size:22px">定期</div>
           <div class="card-weekday">日・月</div>
         </div>
@@ -1821,7 +1848,7 @@ body{
           <div class="card-meta">
             <span>
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
-              12月：14日・21日・28日、12/31〜1/3 年末年始　1月：4日・10日・11日・17日・18日・25日　花＆はな・パッション ほか（朝活 10:00〜12:30 ¥1,000）
+              12月：6日・7日・13日・14日・17日・21日・27日・28日、12/31〜1/3 年末年始　花＆はな・パッション ほか（朝活 10:00〜12:30 ¥1,000）
             </span>
             <span>
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
@@ -1843,7 +1870,7 @@ body{
       <a class="party-card" href="http://tatsumi-n.private.coocan.jp/PartySch1.htm" target="_blank" rel="noopener" data-region="hanshin">
         <div class="card-border-left"></div>
         <div class="card-date-block">
-          <div class="card-month">12〜3月</div>
+          <div class="card-month">12〜2月</div>
           <div class="card-day" style="font-size:22px">定期</div>
           <div class="card-weekday">日・水・土</div>
         </div>
@@ -1857,7 +1884,7 @@ body{
           <div class="card-meta">
             <span>
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
-              13:00〜16:30　12月：20日・23日　1月：5日・20日　2月：14日・21日・28日　3月：17日・31日
+              13:00〜16:30　12月：9日・20日・23日　1月：5日・20日　2月：14日・21日・28日
             </span>
             <span>
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
@@ -1867,10 +1894,6 @@ body{
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg>
               スマイルサークル・フレンズサークル
             </span>
-            <span>
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.79 19.79 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
-              連絡先：090-3706-6926（スマイル・加茂）／090-9118-7213（フレンズ・鳴海）
-            </span>
           </div>
         </div>
         <div class="card-fee">
@@ -1879,10 +1902,112 @@ body{
         </div>
       </a>
 
-</div><!-- /card-list -->
+<a class="party-card" href="venues.html" data-region="harima">
+        <div class="card-border-left"></div>
+        <div class="card-date-block">
+          <div class="card-month">1月</div>
+          <div class="card-day">31</div>
+          <div class="card-weekday">日</div>
+        </div>
+        <div class="card-body">
+          <div class="card-tags"><span class="tag tag-region">播磨（明石市）</span><span class="tag tag-new">NEW</span></div>
+          <div class="card-name">あいみ・ひまわり ダンスパーティー</div>
+          <div class="card-meta">
+            <span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+              13:00〜15:30
+            </span>
+            <span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+              大久保市民センター 3F（明石市大久保町大窪612-1）
+            </span>
+            <span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg>
+              あいみ・ひまわり（予約不要・当日参加OK）
+            </span>
+            <span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.79 19.79 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+              前川 090-4300-2077
+            </span>
+          </div>
+        </div>
+        <div class="card-fee">
+          <div class="fee-num">600</div>
+          <div class="fee-unit">円</div>
+        </div>
+      </a>
+      <a class="party-card" href="venues.html" data-region="harima">
+        <div class="card-border-left"></div>
+        <div class="card-date-block">
+          <div class="card-month">2月</div>
+          <div class="card-day">20</div>
+          <div class="card-weekday">土</div>
+        </div>
+        <div class="card-body">
+          <div class="card-tags"><span class="tag tag-region">播磨（明石市）</span><span class="tag tag-new">NEW</span></div>
+          <div class="card-name">あいみ・ひまわり ダンスパーティー</div>
+          <div class="card-meta">
+            <span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+              13:00〜15:30
+            </span>
+            <span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+              大久保市民センター 3F（明石市大久保町大窪612-1）
+            </span>
+            <span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg>
+              あいみ・ひまわり（予約不要・当日参加OK）
+            </span>
+            <span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.79 19.79 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+              前川 090-4300-2077
+            </span>
+          </div>
+        </div>
+        <div class="card-fee">
+          <div class="fee-num">600</div>
+          <div class="fee-unit">円</div>
+        </div>
+      </a>
+      <a class="party-card" href="venues.html" data-region="harima">
+        <div class="card-border-left"></div>
+        <div class="card-date-block">
+          <div class="card-month">3月</div>
+          <div class="card-day">7</div>
+          <div class="card-weekday">日</div>
+        </div>
+        <div class="card-body">
+          <div class="card-tags"><span class="tag tag-region">播磨（明石市）</span><span class="tag tag-new">NEW</span></div>
+          <div class="card-name">あいみ・ひまわり ダンスパーティー</div>
+          <div class="card-meta">
+            <span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+              13:00〜15:30
+            </span>
+            <span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+              大久保市民センター 3F（明石市大久保町大窪612-1）
+            </span>
+            <span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg>
+              あいみ・ひまわり（予約不要・当日参加OK）
+            </span>
+            <span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.79 19.79 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+              前川 090-4300-2077
+            </span>
+          </div>
+        </div>
+        <div class="card-fee">
+          <div class="fee-num">600</div>
+          <div class="fee-unit">円</div>
+        </div>
+      </a>
+      </div><!-- /card-list -->
 
     <div class="load-more">
-      <button class="btn-load" id="btn-all-count" onclick="filterRegion(document.querySelector('.filter-btn'),'all')">すべて表示中（28件）</button>
+      <button class="btn-load" id="btn-all-count" onclick="filterRegion(document.querySelector('.filter-btn'),'all')">すべて表示中（0件）</button>
     </div>
 
     <!-- 会場別パーティー一覧バナー -->
@@ -1895,7 +2020,7 @@ body{
         </div>
       </div>
       <div style="padding:18px 24px">
-        <p style="font-size:13px;color:var(--ink2);line-height:1.8;margin-bottom:16px">三宮クレアホール・スリーセブン・広野市民センターなど、兵庫県内<strong>19会場</strong>の定期パーティー情報を掲載しています。</p>
+        <p style="font-size:13px;color:var(--ink2);line-height:1.8;margin-bottom:16px">三宮クレアホール・スリーセブン・広野市民センターなど、兵庫県内<strong>18会場</strong>の定期パーティー情報を掲載しています。</p>
         <a href="venues.html" style="display:flex;align-items:center;justify-content:space-between;background:var(--gold);border-radius:8px;padding:12px 18px;text-decoration:none;color:var(--ink);font-size:14px;font-weight:500;transition:opacity .15s" onmouseover="this.style.opacity='.85'" onmouseout="this.style.opacity='1'">
           <span>会場別パーティー一覧を見る</span>
           <span style="font-size:12px;font-weight:400;opacity:.8">18会場 →</span>
@@ -1998,7 +2123,6 @@ body{
           <button class="mini-cal-nav" id="cal-next" aria-label="翌月">›</button>
         </div>
         <div class="mini-cal-grid" id="cal-grid"></div>
-        <div id="cal-day-list" style="display:none"></div>
       </div>
     </div>
 
@@ -2067,6 +2191,24 @@ body{
       </div>
     </div>
 
+    <!-- 空の広告枠（広告掲載募集中）
+         掲載が決まったら、このブロックを上の「広告カード」と同じ形のカードに差し替えてください -->
+    <a href="business.html" class="ad-slot" data-cta="index-ad-slot">
+      <div class="ad-slot-head">
+        <span class="ad-slot-logo">Your Dance Studio</span>
+        <span class="ad-slot-badge">広告枠</span>
+      </div>
+      <div class="ad-slot-body">
+        <p class="ad-slot-catch">この場所に、<br>あなたの教室を掲載しませんか？</p>
+        <p class="ad-slot-desc">パーティーを探しに、ダンス好きの方が訪れるページです。カードの作成は無料です。</p>
+        <ul class="ad-slot-points">
+          <li>月額 <b>3,300円</b>（税込）</li>
+          <li>契約期間の縛りなし</li>
+        </ul>
+        <span class="ad-slot-btn">掲載について詳しく見る →</span>
+      </div>
+    </a>
+
     <!-- HP作成・リンク依頼カード -->
     <div class="side-card" style="overflow:hidden">
       <div style="background:var(--ink);padding:14px 16px">
@@ -2076,10 +2218,10 @@ body{
       <div style="padding:12px 16px;display:flex;flex-direction:column;gap:8px">
         <p style="font-size:12px;color:var(--ink2);line-height:1.7">ダンス教室・スタジオ・ショップ向けに、ホームページ作成とリンク掲載を受け付けています。</p>
         <div style="display:flex;flex-direction:column;gap:6px">
-          <a href="request.html" style="display:flex;align-items:center;justify-content:space-between;background:var(--gold);color:var(--ink);padding:9px 12px;border-radius:6px;text-decoration:none;font-size:12px;font-weight:500;transition:opacity .15s" onmouseover="this.style.opacity='.85'" onmouseout="this.style.opacity='1'">
+          <a href="business.html" style="display:flex;align-items:center;justify-content:space-between;background:var(--gold);color:var(--ink);padding:9px 12px;border-radius:6px;text-decoration:none;font-size:12px;font-weight:500;transition:opacity .15s" onmouseover="this.style.opacity='.85'" onmouseout="this.style.opacity='1'">
             <span>▶ HP作成を依頼する</span>
           </a>
-          <a href="request.html" style="display:flex;align-items:center;justify-content:space-between;background:var(--bg2);border:1px solid var(--border);color:var(--ink2);padding:8px 12px;border-radius:6px;text-decoration:none;font-size:12px;transition:border-color .15s" onmouseover="this.style.borderColor='var(--gold)'" onmouseout="this.style.borderColor='var(--border)'">
+          <a href="business.html" style="display:flex;align-items:center;justify-content:space-between;background:var(--bg2);border:1px solid var(--border);color:var(--ink2);padding:8px 12px;border-radius:6px;text-decoration:none;font-size:12px;transition:border-color .15s" onmouseover="this.style.borderColor='var(--gold)'" onmouseout="this.style.borderColor='var(--border)'">
             <span>🔗 リンク掲載を依頼する</span>
           </a>
         </div>
@@ -2210,187 +2352,11 @@ document.addEventListener('DOMContentLoaded', updateRegionCounts);
 
 // ── カレンダー ─────────────────────────────
 (function(){
-  const PARTIES = [
-  {"id": "tarumi-suisan", "date": "2026-12-14", "name": "垂水OT（垂水水産会館）", "venue": "垂水水産会館", "time": "13:00〜16:00", "fee": 700, "region": "kobe", "type": "normal"},
-  {"id": "kobe-chuo", "date": "2026-12-14", "name": "サークル六甲（中央区文化センター）", "venue": "神戸市中央区文化センター", "time": "13:00〜16:30", "fee": 900, "region": "kobe", "type": "normal"},
-  {"id": "three-seven", "date": "2026-12-14", "name": "パッション（スリーセブン）", "venue": "スリーセブン", "time": "13:00〜16:30", "fee": 1000, "region": "kobe", "type": "normal"},
-  {"id": "sannomiya-crea", "date": "2026-12-15", "name": "ラビットダンサーズ（クレアホール）", "venue": "三宮クレアホール", "time": "13:00〜16:30", "fee": 1000, "region": "kobe", "type": "normal"},
-  {"id": "kobe-chuo", "date": "2026-12-16", "name": "サークル六甲（中央区文化センター）", "venue": "神戸市中央区文化センター", "time": "13:00〜16:30", "fee": 900, "region": "kobe", "type": "normal"},
-  {"id": "sannomiya-crea", "date": "2026-12-16", "name": "かりん（クレアホール）", "venue": "三宮クレアホール", "time": "13:00〜16:30", "fee": 1000, "region": "kobe", "type": "normal"},
-  {"id": "three-seven", "date": "2026-12-17", "name": "スリーセブン学生パーティー（スリーセブン）", "venue": "スリーセブン", "time": "13:00〜16:30", "fee": 7000, "region": "kobe", "type": "big"},
-  {"id": "tarumi-suisan", "date": "2026-12-17", "name": "ルピナス（垂水水産会館）", "venue": "垂水水産会館", "time": "13:00〜16:00", "fee": 700, "region": "kobe", "type": "normal"},
-  {"id": "kobe-chuo", "date": "2026-12-17", "name": "ハーモニー（中央区文化センター）", "venue": "神戸市中央区文化センター", "time": "13:00〜16:30", "fee": 900, "region": "kobe", "type": "normal"},
-  {"id": "sannomiya-crea", "date": "2026-12-17", "name": "ボールルーム神戸（クレアホール）", "venue": "三宮クレアホール", "time": "13:00〜16:30", "fee": 1000, "region": "kobe", "type": "normal"},
-  {"id": "kobe-chuo", "date": "2026-12-18", "name": "エレガント（中央区文化センター）", "venue": "神戸市中央区文化センター", "time": "13:00〜16:30", "fee": 900, "region": "kobe", "type": "normal"},
-  {"id": "sannomiya-crea", "date": "2026-12-18", "name": "レッツハッピー（クレアホール）", "venue": "三宮クレアホール", "time": "13:00〜16:30", "fee": 1000, "region": "kobe", "type": "normal"},
-  {"id": "P-009", "date": "2026-12-19", "name": "ソシエテエレガン クリスマスパーティー2026", "venue": "神戸ポートピアホテル 大輪田の間", "time": "14:00〜19:30", "fee": 32000, "region": "kobe", "type": "big"},
-  {"id": "sannomiya-crea", "date": "2026-12-19", "name": "フレッシュ（クレアホール）", "venue": "三宮クレアホール", "time": "13:00〜16:30", "fee": 1000, "region": "kobe", "type": "normal"},
-  {"id": "nada-bunka", "date": "2026-12-19", "name": "ニューフレッシュ X'mas（灘区文化センター）", "venue": "灘区文化センター", "time": "13:00〜16:30", "fee": 1000, "region": "kobe", "type": "normal"},
-  {"id": "kiwari", "date": "2026-12-19", "name": "キワリ・冬の合同パーティー", "venue": "神戸三田ホテル 3階桜の間", "time": "未定", "fee": null, "region": "sanda", "type": "normal", "href": "index.html"},
-  {"id": "amagasaki-chuo", "date": "2026-12-20", "name": "グリーンピース 1F大ホール（尼崎中央北）", "venue": "尼崎中央北生涯学習プラザ", "time": "12:00〜16:30", "fee": 700, "region": "hanshin", "type": "normal"},
-  {"id": "tarumi-suisan", "date": "2026-12-20", "name": "CKダンス（垂水水産会館）", "venue": "垂水水産会館", "time": "13:00〜16:00", "fee": 700, "region": "kobe", "type": "normal"},
-  {"id": "hirono-sanda", "date": "2026-12-20", "name": "愛メロディー X'mas（広野市民センター）", "venue": "広野市民センター（三田）", "time": "13:00〜16:00", "fee": 1000, "region": "sanda", "type": "normal"},
-  {"id": "shiawase-no-mura", "date": "2026-12-20", "name": "オレンジ（しあわせの村）", "venue": "しあわせの村 研修館", "time": "13:00〜16:00", "fee": 700, "region": "kobe", "type": "normal"},
-  {"id": "kobe-chuo", "date": "2026-12-20", "name": "迎賓館グループ X'mas（中央区文化センター）", "venue": "神戸市中央区文化センター", "time": "13:00〜16:30", "fee": 1000, "region": "kobe", "type": "normal"},
-  {"id": "amagasaki-suncivic", "date": "2026-12-20", "name": "フレンズ（サンシビック尼崎）", "venue": "サンシビック尼崎", "time": "13:00〜16:30", "fee": 900, "region": "hanshin", "type": "normal"},
-  {"id": "kobe-chuo", "date": "2026-12-21", "name": "青い鳥 X'mas・抽選会あり（中央区文化センター）", "venue": "神戸市中央区文化センター", "time": "13:00〜16:30", "fee": 1200, "region": "kobe", "type": "normal"},
-  {"id": "three-seven", "date": "2026-12-21", "name": "パッション（スリーセブン）", "venue": "スリーセブン", "time": "13:00〜16:30", "fee": 1000, "region": "kobe", "type": "normal"},
-  {"id": "kobe-chuo", "date": "2026-12-22", "name": "ステップ神戸（中央区文化センター）", "venue": "神戸市中央区文化センター", "time": "13:00〜16:30", "fee": 900, "region": "kobe", "type": "normal"},
-  {"id": "sannomiya-crea", "date": "2026-12-22", "name": "ラビットダンサーズ（クレアホール）", "venue": "三宮クレアホール", "time": "13:00〜16:30", "fee": 1000, "region": "kobe", "type": "normal"},
-  {"id": "amagasaki-chuo", "date": "2026-12-22", "name": "グリーンピース 3F小ホール（尼崎中央北）", "venue": "尼崎中央北生涯学習プラザ", "time": "13:00〜16:30", "fee": 500, "region": "hanshin", "type": "normal"},
-  {"id": "kobe-chuo", "date": "2026-12-23", "name": "ひとみ（中央区文化センター）", "venue": "神戸市中央区文化センター", "time": "13:00〜16:30", "fee": 900, "region": "kobe", "type": "normal"},
-  {"id": "sannomiya-crea", "date": "2026-12-23", "name": "かりん（クレアホール）", "venue": "三宮クレアホール", "time": "13:00〜16:30", "fee": 1000, "region": "kobe", "type": "normal"},
-  {"id": "amagasaki-suncivic", "date": "2026-12-23", "name": "スマイル（サンシビック尼崎）", "venue": "サンシビック尼崎", "time": "13:00〜16:30", "fee": 800, "region": "hanshin", "type": "normal"},
-  {"id": "sannomiya-crea", "date": "2026-12-24", "name": "ボールルーム神戸 X'mas・前売のみ（クレアホール）", "venue": "三宮クレアホール", "time": "12:45〜16:15", "fee": 3500, "region": "kobe", "type": "normal"},
-  {"id": "tarumi-suisan", "date": "2026-12-24", "name": "ルピナス（垂水水産会館）", "venue": "垂水水産会館", "time": "13:00〜16:00", "fee": 700, "region": "kobe", "type": "normal"},
-  {"id": "kobe-chuo", "date": "2026-12-24", "name": "ハーモニー（中央区文化センター）", "venue": "神戸市中央区文化センター", "time": "13:00〜16:30", "fee": 900, "region": "kobe", "type": "normal"},
-  {"id": "kobe-chuo", "date": "2026-12-25", "name": "サークル六甲（中央区文化センター）", "venue": "神戸市中央区文化センター", "time": "13:00〜16:30", "fee": 900, "region": "kobe", "type": "normal"},
-  {"id": "sannomiya-crea", "date": "2026-12-25", "name": "レッツハッピー（クレアホール）", "venue": "三宮クレアホール", "time": "13:00〜16:30", "fee": 1000, "region": "kobe", "type": "normal"},
-  {"id": "inagawa", "date": "2026-12-26", "name": "日生社交ダンス愛好会（日生公民館）", "venue": "日生公民館", "time": "13:00〜15:45", "fee": 500, "region": "hanshin", "type": "normal"},
-  {"id": "sannomiya-crea", "date": "2026-12-26", "name": "フレッシュ（クレアホール）", "venue": "三宮クレアホール", "time": "13:00〜16:30", "fee": 1000, "region": "kobe", "type": "normal"},
-  {"id": "nada-bunka", "date": "2026-12-26", "name": "コスモス（灘区文化センター）", "venue": "灘区文化センター", "time": "13:00〜16:30", "fee": 700, "region": "kobe", "type": "normal"},
-  {"id": "amagasaki-tachibana", "date": "2026-12-26", "name": "ポパイ（尼崎立花南）", "venue": "尼崎立花南生涯学習プラザ", "time": "13:00〜17:00", "fee": 700, "region": "hanshin", "type": "normal"},
-  {"id": "three-seven", "date": "2026-12-27", "name": "スリーセブン学生OBパーティー（スリーセブン）", "venue": "スリーセブン", "time": "13:00〜16:30", "fee": 8000, "region": "kobe", "type": "big"},
-  {"id": "kobe-chuo", "date": "2026-12-27", "name": "迎賓館グループ（中央区文化センター）", "venue": "神戸市中央区文化センター", "time": "11:00〜16:00", "fee": 2000, "region": "kobe", "type": "normal"},
-  {"id": "shinkaichi", "date": "2026-12-27", "name": "神戸YMCA（新開地アートひろば）", "venue": "新開地アートひろば", "time": "12:40〜16:20", "fee": 900, "region": "kobe", "type": "normal"},
-  {"id": "hirono-sanda", "date": "2026-12-27", "name": "三田社交ダンス同好会 年忘れP（広野市民センター）", "venue": "広野市民センター（三田）", "time": "13:00〜16:00", "fee": 1000, "region": "sanda", "type": "normal"},
-  {"id": "shiawase-no-mura", "date": "2026-12-27", "name": "オレンジ（しあわせの村）", "venue": "しあわせの村 研修館", "time": "13:00〜16:00", "fee": 700, "region": "kobe", "type": "normal"},
-  {"id": "amagasaki-chuo", "date": "2026-12-27", "name": "グリーンピース 1F大ホール（尼崎中央北）", "venue": "尼崎中央北生涯学習プラザ", "time": "13:00〜16:30", "fee": 700, "region": "hanshin", "type": "normal"},
-  {"id": "kobe-chuo", "date": "2026-12-28", "name": "サークル六甲 年忘れP・前売・軽食付（中央区文化センター）", "venue": "神戸市中央区文化センター", "time": "12:00〜16:30", "fee": 1500, "region": "kobe", "type": "normal"},
-  {"id": "three-seven", "date": "2026-12-28", "name": "パッション（スリーセブン）", "venue": "スリーセブン", "time": "13:00〜16:30", "fee": 1000, "region": "kobe", "type": "normal"},
-  {"id": "sannomiya-crea", "date": "2026-12-29", "name": "ラビットダンサーズ（クレアホール）", "venue": "三宮クレアホール", "time": "13:00〜16:30", "fee": 1000, "region": "kobe", "type": "normal"},
-  {"id": "sannomiya-crea", "date": "2026-12-30", "name": "かりん（クレアホール）", "venue": "三宮クレアホール", "time": "13:00〜16:30", "fee": 1000, "region": "kobe", "type": "normal"},
-  {"id": "three-seven", "date": "2026-12-31", "name": "スリーセブン 年末年始パーティー（スリーセブン）", "venue": "スリーセブン", "time": "12:00〜18:00", "fee": 1500, "region": "kobe", "type": "normal"},
-  {"id": "three-seven", "date": "2027-01-01", "name": "スリーセブン 年末年始パーティー（スリーセブン）", "venue": "スリーセブン", "time": "12:00〜18:00", "fee": 1500, "region": "kobe", "type": "normal"},
-  {"id": "three-seven", "date": "2027-01-02", "name": "スリーセブン 年末年始パーティー（スリーセブン）", "venue": "スリーセブン", "time": "12:00〜18:00", "fee": 1500, "region": "kobe", "type": "normal"},
-  {"id": "shiawase-no-mura", "date": "2027-01-03", "name": "関西ダンス交流会実行委員会（しあわせの村）", "venue": "しあわせの村 研修館", "time": "11:00〜16:00", "fee": 16000, "region": "kobe", "type": "big"},
-  {"id": "three-seven", "date": "2027-01-03", "name": "スリーセブン 年末年始パーティー（スリーセブン）", "venue": "スリーセブン", "time": "12:00〜18:00", "fee": 1500, "region": "kobe", "type": "normal"},
-  {"id": "hirono-sanda", "date": "2027-01-04", "name": "三田ダンシングJOY（広野市民センター）", "venue": "広野市民センター（三田）", "time": "13:00〜16:00", "fee": 1000, "region": "sanda", "type": "normal"},
-  {"id": "three-seven", "date": "2027-01-04", "name": "パッション（スリーセブン）", "venue": "スリーセブン", "time": "13:00〜16:30", "fee": 1200, "region": "kobe", "type": "normal"},
-  {"id": "kobe-chuo", "date": "2027-01-05", "name": "サークル六甲（中央区文化センター）", "venue": "神戸市中央区文化センター", "time": "13:00〜16:30", "fee": 900, "region": "kobe", "type": "normal"},
-  {"id": "sannomiya-crea", "date": "2027-01-05", "name": "ラビットダンサーズ（クレアホール）", "venue": "三宮クレアホール", "time": "13:00〜16:30", "fee": 1000, "region": "kobe", "type": "normal"},
-  {"id": "amagasaki-suncivic", "date": "2027-01-05", "name": "スマイル（サンシビック尼崎）", "venue": "サンシビック尼崎", "time": "13:00〜16:30", "fee": 800, "region": "hanshin", "type": "normal"},
-  {"id": "sannomiya-crea", "date": "2027-01-06", "name": "かりん 初踊り（クレアホール）", "venue": "三宮クレアホール", "time": "13:00〜16:30", "fee": 1000, "region": "kobe", "type": "normal"},
-  {"id": "tarumi-taiiku", "date": "2027-01-07", "name": "垂水OT（垂水体育館）", "venue": "垂水体育館", "time": "13:00〜16:00", "fee": 700, "region": "kobe", "type": "normal"},
-  {"id": "kobe-chuo", "date": "2027-01-07", "name": "ハーモニー（中央区文化センター）", "venue": "神戸市中央区文化センター", "time": "13:00〜16:30", "fee": 900, "region": "kobe", "type": "normal"},
-  {"id": "sannomiya-crea", "date": "2027-01-07", "name": "ボールルーム神戸 初踊り（クレアホール）", "venue": "三宮クレアホール", "time": "13:00〜16:30", "fee": 1000, "region": "kobe", "type": "normal"},
-  {"id": "kobe-chuo", "date": "2027-01-08", "name": "ひとみ（中央区文化センター）", "venue": "神戸市中央区文化センター", "time": "13:00〜16:30", "fee": 900, "region": "kobe", "type": "normal"},
-  {"id": "sannomiya-crea", "date": "2027-01-08", "name": "レッツハッピー（クレアホール）", "venue": "三宮クレアホール", "time": "13:00〜16:30", "fee": 1000, "region": "kobe", "type": "normal"},
-  {"id": "shiawase-no-mura", "date": "2027-01-09", "name": "オレンジ（しあわせの村）", "venue": "しあわせの村 研修館", "time": "13:00〜16:00", "fee": 700, "region": "kobe", "type": "normal"},
-  {"id": "sannomiya-crea", "date": "2027-01-09", "name": "フレッシュ（クレアホール）", "venue": "三宮クレアホール", "time": "13:00〜16:30", "fee": 1000, "region": "kobe", "type": "normal"},
-  {"id": "amagasaki-tachibana", "date": "2027-01-09", "name": "ポパイ（尼崎立花南）", "venue": "尼崎立花南生涯学習プラザ", "time": "13:00〜17:00", "fee": 700, "region": "hanshin", "type": "normal"},
-  {"id": "shiawase-no-mura", "date": "2027-01-10", "name": "ハーモニー（しあわせの村）", "venue": "しあわせの村 研修館", "time": "11:15〜16:00", "fee": 3000, "region": "kobe", "type": "normal"},
-  {"id": "three-seven", "date": "2027-01-10", "name": "花＆はな（スリーセブン）", "venue": "スリーセブン", "time": "12:00〜16:00", "fee": 1500, "region": "kobe", "type": "normal"},
-  {"id": "hirono-sanda", "date": "2027-01-10", "name": "森のクマさん（広野市民センター）", "venue": "広野市民センター（三田）", "time": "13:00〜16:00", "fee": 1000, "region": "sanda", "type": "normal"},
-  {"id": "miki-minami", "date": "2027-01-10", "name": "パッション（三木南交流センター）", "venue": "三木南交流センター", "time": "13:00〜16:00", "fee": 1000, "region": "harima", "type": "normal"},
-  {"id": "amagasaki-chuo", "date": "2027-01-10", "name": "グリーンピース 1F大ホール（尼崎中央北）", "venue": "尼崎中央北生涯学習プラザ", "time": "13:00〜16:30", "fee": 700, "region": "hanshin", "type": "normal"},
-  {"id": "sannomiya-crea", "date": "2027-01-11", "name": "ダンスの森KUDO倶楽部（クレアホール）", "venue": "三宮クレアホール", "time": "12:30〜16:00", "fee": 1000, "region": "kobe", "type": "normal"},
-  {"id": "hirono-sanda", "date": "2027-01-11", "name": "兵庫カサブランカ（広野市民センター）", "venue": "広野市民センター（三田）", "time": "13:00〜16:00", "fee": 1000, "region": "sanda", "type": "normal"},
-  {"id": "kobe-chuo", "date": "2027-01-11", "name": "神戸YMCA（中央区文化センター）", "venue": "神戸市中央区文化センター", "time": "13:00〜16:30", "fee": 900, "region": "kobe", "type": "normal"},
-  {"id": "three-seven", "date": "2027-01-11", "name": "パッション（スリーセブン）", "venue": "スリーセブン", "time": "13:00〜16:30", "fee": 1000, "region": "kobe", "type": "normal"},
-  {"id": "kobe-chuo", "date": "2027-01-12", "name": "ステップ神戸（中央区文化センター）", "venue": "神戸市中央区文化センター", "time": "13:00〜16:30", "fee": 900, "region": "kobe", "type": "normal"},
-  {"id": "sannomiya-crea", "date": "2027-01-12", "name": "ラビットダンサーズ（クレアホール）", "venue": "三宮クレアホール", "time": "13:00〜16:30", "fee": 1000, "region": "kobe", "type": "normal"},
-  {"id": "amagasaki-chuo", "date": "2027-01-12", "name": "グリーンピース 3F小ホール（尼崎中央北）", "venue": "尼崎中央北生涯学習プラザ", "time": "13:00〜16:30", "fee": 500, "region": "hanshin", "type": "normal"},
-  {"id": "sannomiya-crea", "date": "2027-01-13", "name": "かりん（クレアホール）", "venue": "三宮クレアホール", "time": "13:00〜16:30", "fee": 1000, "region": "kobe", "type": "normal"},
-  {"id": "kobe-chuo", "date": "2027-01-14", "name": "ハーモニー（中央区文化センター）", "venue": "神戸市中央区文化センター", "time": "13:00〜16:30", "fee": 900, "region": "kobe", "type": "normal"},
-  {"id": "sannomiya-crea", "date": "2027-01-14", "name": "ボールルーム神戸（クレアホール）", "venue": "三宮クレアホール", "time": "13:00〜16:30", "fee": 1000, "region": "kobe", "type": "normal"},
-  {"id": "sannomiya-crea", "date": "2027-01-15", "name": "レッツハッピー（クレアホール）", "venue": "三宮クレアホール", "time": "13:00〜16:30", "fee": 1000, "region": "kobe", "type": "normal"},
-  {"id": "sannomiya-crea", "date": "2027-01-16", "name": "フレッシュ（クレアホール）", "venue": "三宮クレアホール", "time": "13:00〜16:30", "fee": 1000, "region": "kobe", "type": "normal"},
-  {"id": "sannomiya-crea", "date": "2027-01-17", "name": "ダンシング・スタジオT2 新春DP（クレアホール）", "venue": "三宮クレアホール", "time": "13:00〜16:30", "fee": 7000, "region": "kobe", "type": "big"},
-  {"id": "tarumi-suisan", "date": "2027-01-17", "name": "CKダンス（垂水水産会館）", "venue": "垂水水産会館", "time": "13:00〜16:00", "fee": 700, "region": "kobe", "type": "normal"},
-  {"id": "hirono-sanda", "date": "2027-01-17", "name": "愛メロディー（広野市民センター）", "venue": "広野市民センター（三田）", "time": "13:00〜16:00", "fee": 1000, "region": "sanda", "type": "normal"},
-  {"id": "shiawase-no-mura", "date": "2027-01-17", "name": "神戸ダンシングJoy（しあわせの村）", "venue": "しあわせの村 研修館", "time": "13:00〜16:00", "fee": 1000, "region": "kobe", "type": "normal"},
-  {"id": "three-seven", "date": "2027-01-17", "name": "花＆はな（スリーセブン）", "venue": "スリーセブン", "time": "13:00〜16:30", "fee": 1100, "region": "kobe", "type": "normal"},
-  {"id": "amagasaki-sonoda", "date": "2027-01-17", "name": "夢工房（尼崎園田東）", "venue": "尼崎園田東生涯学習プラザ", "time": "13:00〜16:30", "fee": 500, "region": "hanshin", "type": "normal"},
-  {"id": "kobe-chuo", "date": "2027-01-18", "name": "サークル六甲（中央区文化センター）", "venue": "神戸市中央区文化センター", "time": "13:00〜16:30", "fee": 900, "region": "kobe", "type": "normal"},
-  {"id": "three-seven", "date": "2027-01-18", "name": "パッション（スリーセブン）", "venue": "スリーセブン", "time": "13:00〜16:30", "fee": 1000, "region": "kobe", "type": "normal"},
-  {"id": "kobe-chuo", "date": "2027-01-19", "name": "エレガント（中央区文化センター）", "venue": "神戸市中央区文化センター", "time": "13:00〜16:30", "fee": 900, "region": "kobe", "type": "normal"},
-  {"id": "sannomiya-crea", "date": "2027-01-19", "name": "ラビットダンサーズ（クレアホール）", "venue": "三宮クレアホール", "time": "13:00〜16:30", "fee": 1000, "region": "kobe", "type": "normal"},
-  {"id": "amagasaki-chuo", "date": "2027-01-19", "name": "グリーンピース 3F小ホール（尼崎中央北）", "venue": "尼崎中央北生涯学習プラザ", "time": "13:00〜16:30", "fee": 500, "region": "hanshin", "type": "normal"},
-  {"id": "sannomiya-crea", "date": "2027-01-20", "name": "かりん（クレアホール）", "venue": "三宮クレアホール", "time": "13:00〜16:30", "fee": 1000, "region": "kobe", "type": "normal"},
-  {"id": "amagasaki-suncivic", "date": "2027-01-20", "name": "スマイル（サンシビック尼崎）", "venue": "サンシビック尼崎", "time": "13:00〜16:30", "fee": 800, "region": "hanshin", "type": "normal"},
-  {"id": "kobe-chuo", "date": "2027-01-21", "name": "ハーモニー（中央区文化センター）", "venue": "神戸市中央区文化センター", "time": "13:00〜16:30", "fee": 900, "region": "kobe", "type": "normal"},
-  {"id": "sannomiya-crea", "date": "2027-01-21", "name": "ボールルーム神戸（クレアホール）", "venue": "三宮クレアホール", "time": "13:00〜16:30", "fee": 1000, "region": "kobe", "type": "normal"},
-  {"id": "ashiya-luna", "date": "2027-01-22", "name": "ステップ芦屋（芦屋ルナホール）", "venue": "芦屋ルナホール", "time": "13:00〜16:00", "fee": 500, "region": "hanshin", "type": "normal"},
-  {"id": "sannomiya-crea", "date": "2027-01-22", "name": "レッツハッピー（クレアホール）", "venue": "三宮クレアホール", "time": "13:00〜16:30", "fee": 1000, "region": "kobe", "type": "normal"},
-  {"id": "okubo-shimin", "date": "2027-01-23", "name": "あいみ・ひまわり（大久保市民センター）", "venue": "大久保市民センター（明石）", "time": "13:00〜15:30", "fee": 600, "region": "harima", "type": "normal"},
-  {"id": "sannomiya-crea", "date": "2027-01-23", "name": "フレッシュ（クレアホール）", "venue": "三宮クレアホール", "time": "13:00〜16:30", "fee": 1000, "region": "kobe", "type": "normal"},
-  {"id": "nada-bunka", "date": "2027-01-23", "name": "エレガント（灘区文化センター）", "venue": "灘区文化センター", "time": "13:00〜16:30", "fee": 700, "region": "kobe", "type": "normal"},
-  {"id": "inagawa", "date": "2027-01-23", "name": "日生社交ダンス愛好会（日生公民館）", "venue": "日生公民館", "time": "13:10〜15:45", "fee": 500, "region": "hanshin", "type": "normal"},
-  {"id": "hirono-sanda", "date": "2027-01-24", "name": "シグナル（広野市民センター）", "venue": "広野市民センター（三田）", "time": "13:00〜16:00", "fee": 1000, "region": "sanda", "type": "normal"},
-  {"id": "nada-bunka", "date": "2027-01-24", "name": "迎賓館グループ（灘区文化センター）", "venue": "灘区文化センター", "time": "13:00〜16:30", "fee": 700, "region": "kobe", "type": "normal"},
-  {"id": "amagasaki-sonoda", "date": "2027-01-24", "name": "夢工房（尼崎園田東）", "venue": "尼崎園田東生涯学習プラザ", "time": "13:00〜16:30", "fee": 500, "region": "hanshin", "type": "normal"},
-  {"id": "sannomiya-crea", "date": "2027-01-25", "name": "ダンシング・プリンセス（クレアホール）", "venue": "三宮クレアホール", "time": "12:00〜16:10", "fee": 7500, "region": "kobe", "type": "big"},
-  {"id": "tarumi-suisan", "date": "2027-01-25", "name": "垂水OT（垂水水産会館）", "venue": "垂水水産会館", "time": "13:00〜16:00", "fee": 700, "region": "kobe", "type": "normal"},
-  {"id": "kobe-chuo", "date": "2027-01-25", "name": "サークル六甲（中央区文化センター）", "venue": "神戸市中央区文化センター", "time": "13:00〜16:30", "fee": 900, "region": "kobe", "type": "normal"},
-  {"id": "three-seven", "date": "2027-01-25", "name": "パッション（スリーセブン）", "venue": "スリーセブン", "time": "13:00〜16:30", "fee": 1000, "region": "kobe", "type": "normal"},
-  {"id": "kobe-chuo", "date": "2027-01-26", "name": "エレガント（中央区文化センター）", "venue": "神戸市中央区文化センター", "time": "13:00〜16:30", "fee": 900, "region": "kobe", "type": "normal"},
-  {"id": "sannomiya-crea", "date": "2027-01-26", "name": "ラビットダンサーズ（クレアホール）", "venue": "三宮クレアホール", "time": "13:00〜16:30", "fee": 1000, "region": "kobe", "type": "normal"},
-  {"id": "sannomiya-crea", "date": "2027-01-27", "name": "かりん（クレアホール）", "venue": "三宮クレアホール", "time": "13:00〜16:30", "fee": 1000, "region": "kobe", "type": "normal"},
-  {"id": "tarumi-taiiku", "date": "2027-01-28", "name": "垂水OT（垂水体育館）", "venue": "垂水体育館", "time": "13:00〜16:00", "fee": 700, "region": "kobe", "type": "normal"},
-  {"id": "kobe-chuo", "date": "2027-01-28", "name": "ハーモニー（中央区文化センター）", "venue": "神戸市中央区文化センター", "time": "13:00〜16:30", "fee": 900, "region": "kobe", "type": "normal"},
-  {"id": "sannomiya-crea", "date": "2027-01-28", "name": "ボールルーム神戸（クレアホール）", "venue": "三宮クレアホール", "time": "13:00〜16:30", "fee": 1000, "region": "kobe", "type": "normal"},
-  {"id": "sannomiya-crea", "date": "2027-01-29", "name": "レッツハッピー（クレアホール）", "venue": "三宮クレアホール", "time": "13:00〜16:30", "fee": 1000, "region": "kobe", "type": "normal"},
-  {"id": "shiawase-no-mura", "date": "2027-01-30", "name": "オレンジ（しあわせの村）", "venue": "しあわせの村 研修館", "time": "13:00〜16:00", "fee": 700, "region": "kobe", "type": "normal"},
-  {"id": "kobe-chuo", "date": "2027-01-30", "name": "サークル六甲（中央区文化センター）", "venue": "神戸市中央区文化センター", "time": "13:00〜16:30", "fee": 900, "region": "kobe", "type": "normal"},
-  {"id": "sannomiya-crea", "date": "2027-01-30", "name": "フレッシュ 3周年記念P（クレアホール）", "venue": "三宮クレアホール", "time": "13:00〜16:30", "fee": 2000, "region": "kobe", "type": "normal"},
-  {"id": "amagasaki-tachibana", "date": "2027-01-30", "name": "ポパイ（尼崎立花南）", "venue": "尼崎立花南生涯学習プラザ", "time": "13:00〜17:00", "fee": 700, "region": "hanshin", "type": "normal"},
-  {"id": "shiawase-no-mura", "date": "2027-01-31", "name": "神戸ダンシングJoy（しあわせの村）", "venue": "しあわせの村 研修館", "time": "12:00〜16:00", "fee": 1000, "region": "kobe", "type": "normal"},
-  {"id": "okubo-shimin", "date": "2027-01-31", "name": "あいみ・ひまわり（大久保市民センター）", "venue": "大久保市民センター（明石）", "time": "13:00〜15:30", "fee": 600, "region": "harima", "type": "normal"},
-  {"id": "nada-bunka", "date": "2027-01-31", "name": "ブルームーン（灘区文化センター）", "venue": "灘区文化センター", "time": "13:00〜16:30", "fee": 700, "region": "kobe", "type": "normal"},
-  {"id": "amagasaki-sonoda", "date": "2027-01-31", "name": "夢工房（尼崎園田東）", "venue": "尼崎園田東生涯学習プラザ", "time": "13:00〜16:30", "fee": 500, "region": "hanshin", "type": "normal"},
-  {"id": "amagasaki-tachibana", "date": "2027-02-06", "name": "ポパイ（尼崎立花南）", "venue": "尼崎立花南生涯学習プラザ", "time": "13:00〜17:00", "fee": 700, "region": "hanshin", "type": "normal"},
-  {"id": "shiawase-no-mura", "date": "2027-02-07", "name": "迎賓館グループ（しあわせの村）", "venue": "しあわせの村 研修館", "time": "12:00〜16:00", "fee": 1000, "region": "kobe", "type": "normal"},
-  {"id": "hirono-sanda", "date": "2027-02-07", "name": "愛メロディー（広野市民センター）", "venue": "広野市民センター（三田）", "time": "13:00〜16:00", "fee": 1000, "region": "sanda", "type": "normal"},
-  {"id": "amagasaki-sonoda", "date": "2027-02-07", "name": "夢工房（尼崎園田東）", "venue": "尼崎園田東生涯学習プラザ", "time": "13:00〜16:30", "fee": 500, "region": "hanshin", "type": "normal"},
-  {"id": "sannomiya-crea", "date": "2027-02-08", "name": "ダンスの森KUDO倶楽部（クレアホール）", "venue": "三宮クレアホール", "time": "12:30〜16:00", "fee": 1000, "region": "kobe", "type": "normal"},
-  {"id": "amagasaki-tachibana", "date": "2027-02-13", "name": "ポパイ（尼崎立花南）", "venue": "尼崎立花南生涯学習プラザ", "time": "13:00〜17:00", "fee": 700, "region": "hanshin", "type": "normal"},
-  {"id": "hirono-sanda", "date": "2027-02-14", "name": "森のクマさん（広野市民センター）", "venue": "広野市民センター（三田）", "time": "13:00〜16:00", "fee": 1000, "region": "sanda", "type": "normal"},
-  {"id": "nada-bunka", "date": "2027-02-14", "name": "迎賓館グループ（灘区文化センター）", "venue": "灘区文化センター", "time": "13:00〜16:30", "fee": 700, "region": "kobe", "type": "normal"},
-  {"id": "amagasaki-suncivic", "date": "2027-02-14", "name": "スマイル（サンシビック尼崎）", "venue": "サンシビック尼崎", "time": "13:00〜16:30", "fee": 800, "region": "hanshin", "type": "normal"},
-  {"id": "amagasaki-chuo", "date": "2027-02-14", "name": "グリーンピース 1F大ホール（尼崎中央北）", "venue": "尼崎中央北生涯学習プラザ", "time": "13:00〜16:30", "fee": 700, "region": "hanshin", "type": "normal"},
-  {"id": "amagasaki-chuo", "date": "2027-02-16", "name": "グリーンピース 3F小ホール（尼崎中央北）", "venue": "尼崎中央北生涯学習プラザ", "time": "13:00〜16:30", "fee": 500, "region": "hanshin", "type": "normal"},
-  {"id": "okubo-shimin", "date": "2027-02-20", "name": "あいみ・ひまわり（大久保市民センター）", "venue": "大久保市民センター（明石）", "time": "13:00〜15:30", "fee": 600, "region": "harima", "type": "normal"},
-  {"id": "amagasaki-tachibana", "date": "2027-02-20", "name": "ポパイ（尼崎立花南）", "venue": "尼崎立花南生涯学習プラザ", "time": "13:00〜17:00", "fee": 700, "region": "hanshin", "type": "normal"},
-  {"id": "shiawase-no-mura", "date": "2027-02-21", "name": "神戸ダンシングJoy（しあわせの村）", "venue": "しあわせの村 研修館", "time": "13:00〜16:00", "fee": 1000, "region": "kobe", "type": "normal"},
-  {"id": "amagasaki-suncivic", "date": "2027-02-21", "name": "フレンズ（サンシビック尼崎）", "venue": "サンシビック尼崎", "time": "13:00〜16:30", "fee": 900, "region": "hanshin", "type": "normal"},
-  {"id": "amagasaki-sonoda", "date": "2027-02-21", "name": "夢工房（尼崎園田東）", "venue": "尼崎園田東生涯学習プラザ", "time": "13:00〜16:30", "fee": 500, "region": "hanshin", "type": "normal"},
-  {"id": "hirono-sanda", "date": "2027-02-21", "name": "スマイル三田（広野市民センター）", "venue": "広野市民センター（三田）", "time": "13:10〜16:00", "fee": 1000, "region": "sanda", "type": "normal"},
-  {"id": "kobe-chuo", "date": "2027-02-22", "name": "迎賓館グループ（中央区文化センター）", "venue": "神戸市中央区文化センター", "time": "13:00〜16:30", "fee": 1000, "region": "kobe", "type": "normal"},
-  {"id": "hirono-sanda", "date": "2027-02-23", "name": "三田社交ダンス同好会（広野市民センター）", "venue": "広野市民センター（三田）", "time": "13:00〜16:00", "fee": 1000, "region": "sanda", "type": "normal"},
-  {"id": "nada-bunka", "date": "2027-02-23", "name": "迎賓館グループ（灘区文化センター）", "venue": "灘区文化センター", "time": "13:00〜16:30", "fee": 700, "region": "kobe", "type": "normal"},
-  {"id": "amagasaki-tachibana", "date": "2027-02-27", "name": "ポパイ（尼崎立花南）", "venue": "尼崎立花南生涯学習プラザ", "time": "13:00〜17:00", "fee": 700, "region": "hanshin", "type": "normal"},
-  {"id": "inagawa", "date": "2027-02-27", "name": "日生社交ダンス愛好会（日生公民館）", "venue": "日生公民館", "time": "13:10〜15:45", "fee": 500, "region": "hanshin", "type": "normal"},
-  {"id": "hirono-sanda", "date": "2027-02-28", "name": "シグナル（広野市民センター）", "venue": "広野市民センター（三田）", "time": "13:00〜16:00", "fee": 1000, "region": "sanda", "type": "normal"},
-  {"id": "kobe-chuo", "date": "2027-02-28", "name": "迎賓館グループ（中央区文化センター）", "venue": "神戸市中央区文化センター", "time": "13:00〜16:30", "fee": 1000, "region": "kobe", "type": "normal"},
-  {"id": "amagasaki-suncivic", "date": "2027-02-28", "name": "スマイル（サンシビック尼崎）", "venue": "サンシビック尼崎", "time": "13:00〜16:30", "fee": 800, "region": "hanshin", "type": "normal"},
-  {"id": "amagasaki-chuo", "date": "2027-02-28", "name": "グリーンピース 1F大ホール（尼崎中央北）", "venue": "尼崎中央北生涯学習プラザ", "time": "13:00〜16:30", "fee": 700, "region": "hanshin", "type": "normal"},
-  {"id": "amagasaki-tachibana", "date": "2027-03-06", "name": "ポパイ（尼崎立花南）", "venue": "尼崎立花南生涯学習プラザ", "time": "13:00〜17:00", "fee": 700, "region": "hanshin", "type": "normal"},
-  {"id": "okubo-shimin", "date": "2027-03-07", "name": "あいみ・ひまわり（大久保市民センター）", "venue": "大久保市民センター（明石）", "time": "13:00〜15:30", "fee": 600, "region": "harima", "type": "normal"},
-  {"id": "amagasaki-chuo", "date": "2027-03-07", "name": "グリーンピース 1F大ホール（尼崎中央北）", "venue": "尼崎中央北生涯学習プラザ", "time": "13:00〜16:30", "fee": 700, "region": "hanshin", "type": "normal"},
-  {"id": "amagasaki-chuo", "date": "2027-03-09", "name": "グリーンピース 3F小ホール・最終P（尼崎中央北）", "venue": "尼崎中央北生涯学習プラザ", "time": "13:00〜16:30", "fee": 500, "region": "hanshin", "type": "normal"},
-  {"id": "amagasaki-tachibana", "date": "2027-03-13", "name": "ポパイ（尼崎立花南）", "venue": "尼崎立花南生涯学習プラザ", "time": "13:00〜17:00", "fee": 700, "region": "hanshin", "type": "normal"},
-  {"id": "amagasaki-sonoda", "date": "2027-03-14", "name": "夢工房（尼崎園田東）", "venue": "尼崎園田東生涯学習プラザ", "time": "13:00〜16:30", "fee": 500, "region": "hanshin", "type": "normal"},
-  {"id": "amagasaki-suncivic", "date": "2027-03-17", "name": "スマイル（サンシビック尼崎）", "venue": "サンシビック尼崎", "time": "13:00〜16:30", "fee": 800, "region": "hanshin", "type": "normal"},
-  {"id": "amagasaki-tachibana", "date": "2027-03-20", "name": "ポパイ（尼崎立花南）", "venue": "尼崎立花南生涯学習プラザ", "time": "13:00〜17:00", "fee": 700, "region": "hanshin", "type": "normal"},
-  {"id": "amagasaki-chuo", "date": "2027-03-21", "name": "グリーンピース 1F大ホール（尼崎中央北）", "venue": "尼崎中央北生涯学習プラザ", "time": "13:00〜16:30", "fee": 700, "region": "hanshin", "type": "normal"},
-  {"id": "sannomiya-crea", "date": "2027-03-22", "name": "ダンスの森KUDO倶楽部（クレアホール）", "venue": "三宮クレアホール", "time": "12:30〜16:00", "fee": 1000, "region": "kobe", "type": "normal"},
-  {"id": "amagasaki-sonoda", "date": "2027-03-27", "name": "夢工房（尼崎園田東）", "venue": "尼崎園田東生涯学習プラザ", "time": "13:00〜16:30", "fee": 500, "region": "hanshin", "type": "normal"},
-  {"id": "amagasaki-tachibana", "date": "2027-03-27", "name": "ポパイ（尼崎立花南）", "venue": "尼崎立花南生涯学習プラザ", "time": "13:00〜17:00", "fee": 700, "region": "hanshin", "type": "normal"},
-  {"id": "inagawa", "date": "2027-03-27", "name": "日生社交ダンス愛好会（日生公民館）", "venue": "日生公民館", "time": "13:10〜15:45", "fee": 500, "region": "hanshin", "type": "normal"},
-  {"id": "amagasaki-suncivic", "date": "2027-03-31", "name": "スマイル（サンシビック尼崎）", "venue": "サンシビック尼崎", "time": "13:00〜16:30", "fee": 800, "region": "hanshin", "type": "normal"},
-];
-  const PARTY_PAGES = ['P-001','P-002','P-003','P-004','P-005','P-006','P-007','P-008','P-009'];
-  function partyHref(p){ if(p.href) return p.href; if(PARTY_PAGES.includes(p.id)) return 'party-'+p.id.toLowerCase()+'.html'; return 'venues.html#'+p.id; }
-  function fee(p){ if(p.fee===null||p.fee===undefined) return '未定'; if(p.type==='free'||p.fee===0) return '無料'; return p.fee.toLocaleString()+'円'; }
-  function esc(t){ return String(t).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];}); }
-  var byDate={}; PARTIES.forEach(function(p){ (byDate[p.date]=byDate[p.date]||[]).push(p); });
-  function key(y,m,d){ return y+'-'+(m<10?'0':'')+m+'-'+(d<10?'0':'')+d; }
+  const partyDates = {"2026-12": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31], "2027-1": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31], "2027-2": [6, 7, 8, 13, 14, 16, 20, 21, 22, 23, 27, 28]};
   const now = new Date();
-  let y = now.getFullYear(), m = now.getMonth()+1, sel=null;
+  let y = now.getFullYear(), m = now.getMonth()+1;
   const grid = document.getElementById('cal-grid');
   const title = document.getElementById('cal-title');
-  const panel = document.getElementById('cal-day-list');
   function render(){
     title.textContent = y + '年' + m + '月';
     const dows = ['日','月','火','水','木','金','土'];
@@ -2398,34 +2364,20 @@ document.addEventListener('DOMContentLoaded', updateRegionCounts);
     const first = new Date(y, m-1, 1).getDay();
     const last = new Date(y, m, 0).getDate();
     const prevLast = new Date(y, m-1, 0).getDate();
+    const list = partyDates[y+'-'+m] || [];
     for(let i=first-1;i>=0;i--) h += '<div class="cal-day other-month">'+(prevLast-i)+'</div>';
     for(let d=1; d<=last; d++){
-      let c = 'cal-day', k=key(y,m,d);
-      if(byDate[k]) c += ' has-party';
-      if(k===sel) c += ' selected';
+      let c = 'cal-day';
+      if(list.indexOf(d)>=0) c += ' has-party';
       if(y===now.getFullYear() && m===now.getMonth()+1 && d===now.getDate()) c += ' today';
-      h += '<div class="'+c+'" data-k="'+k+'">'+d+'</div>';
+      h += '<div class="'+c+'">'+d+'</div>';
     }
     const rest = (7 - ((first+last)%7))%7;
     for(let d=1; d<=rest; d++) h += '<div class="cal-day other-month">'+d+'</div>';
     grid.innerHTML = h;
-    showDay();
   }
-  function showDay(){
-    if(!sel||!byDate[sel]){ panel.innerHTML=''; panel.style.display='none'; return; }
-    var parts=sel.split('-'), list=byDate[sel];
-    panel.innerHTML='<div class="cdl-head">'+parseInt(parts[1],10)+'月'+parseInt(parts[2],10)+'日のパーティー（'+list.length+'件）</div>'+
-      list.map(function(p){ return '<a class="cdl-item" href="'+partyHref(p)+'"><b>'+esc(p.name)+'</b><span>'+esc(p.time)+'／'+fee(p)+'</span></a>'; }).join('')+
-      '<a class="cdl-more" href="calendar.html">カレンダーページで見る →</a>';
-    panel.style.display='block';
-  }
-  grid.addEventListener('click', function(e){
-    var t=e.target.closest('.cal-day.has-party'); if(!t) return;
-    sel = (sel===t.getAttribute('data-k')) ? null : t.getAttribute('data-k');
-    render();
-  });
-  document.getElementById('cal-prev').addEventListener('click', function(){ m--; if(m<1){m=12;y--;} sel=null; render(); });
-  document.getElementById('cal-next').addEventListener('click', function(){ m++; if(m>12){m=1;y++;} sel=null; render(); });
+  document.getElementById('cal-prev').addEventListener('click', function(){ m--; if(m<1){m=12;y--;} render(); });
+  document.getElementById('cal-next').addEventListener('click', function(){ m++; if(m>12){m=1;y++;} render(); });
   render();
 })();
 </script>
