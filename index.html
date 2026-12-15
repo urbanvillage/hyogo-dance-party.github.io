@@ -1998,6 +1998,7 @@ body{
           <button class="mini-cal-nav" id="cal-next" aria-label="翌月">›</button>
         </div>
         <div class="mini-cal-grid" id="cal-grid"></div>
+        <div id="cal-day-list" style="display:none"></div>
       </div>
     </div>
 
@@ -2209,11 +2210,187 @@ document.addEventListener('DOMContentLoaded', updateRegionCounts);
 
 // ── カレンダー ─────────────────────────────
 (function(){
-  const partyDates = {"2026-12": [17, 19, 20, 21, 24, 27, 28, 31], "2027-1": [3, 10, 17, 23, 25, 30, 31], "2027-2": [20], "2027-3": [7]};
+  const PARTIES = [
+  {"id": "tarumi-suisan", "date": "2026-12-14", "name": "垂水OT（垂水水産会館）", "venue": "垂水水産会館", "time": "13:00〜16:00", "fee": 700, "region": "kobe", "type": "normal"},
+  {"id": "kobe-chuo", "date": "2026-12-14", "name": "サークル六甲（中央区文化センター）", "venue": "神戸市中央区文化センター", "time": "13:00〜16:30", "fee": 900, "region": "kobe", "type": "normal"},
+  {"id": "three-seven", "date": "2026-12-14", "name": "パッション（スリーセブン）", "venue": "スリーセブン", "time": "13:00〜16:30", "fee": 1000, "region": "kobe", "type": "normal"},
+  {"id": "sannomiya-crea", "date": "2026-12-15", "name": "ラビットダンサーズ（クレアホール）", "venue": "三宮クレアホール", "time": "13:00〜16:30", "fee": 1000, "region": "kobe", "type": "normal"},
+  {"id": "kobe-chuo", "date": "2026-12-16", "name": "サークル六甲（中央区文化センター）", "venue": "神戸市中央区文化センター", "time": "13:00〜16:30", "fee": 900, "region": "kobe", "type": "normal"},
+  {"id": "sannomiya-crea", "date": "2026-12-16", "name": "かりん（クレアホール）", "venue": "三宮クレアホール", "time": "13:00〜16:30", "fee": 1000, "region": "kobe", "type": "normal"},
+  {"id": "three-seven", "date": "2026-12-17", "name": "スリーセブン学生パーティー（スリーセブン）", "venue": "スリーセブン", "time": "13:00〜16:30", "fee": 7000, "region": "kobe", "type": "big"},
+  {"id": "tarumi-suisan", "date": "2026-12-17", "name": "ルピナス（垂水水産会館）", "venue": "垂水水産会館", "time": "13:00〜16:00", "fee": 700, "region": "kobe", "type": "normal"},
+  {"id": "kobe-chuo", "date": "2026-12-17", "name": "ハーモニー（中央区文化センター）", "venue": "神戸市中央区文化センター", "time": "13:00〜16:30", "fee": 900, "region": "kobe", "type": "normal"},
+  {"id": "sannomiya-crea", "date": "2026-12-17", "name": "ボールルーム神戸（クレアホール）", "venue": "三宮クレアホール", "time": "13:00〜16:30", "fee": 1000, "region": "kobe", "type": "normal"},
+  {"id": "kobe-chuo", "date": "2026-12-18", "name": "エレガント（中央区文化センター）", "venue": "神戸市中央区文化センター", "time": "13:00〜16:30", "fee": 900, "region": "kobe", "type": "normal"},
+  {"id": "sannomiya-crea", "date": "2026-12-18", "name": "レッツハッピー（クレアホール）", "venue": "三宮クレアホール", "time": "13:00〜16:30", "fee": 1000, "region": "kobe", "type": "normal"},
+  {"id": "P-009", "date": "2026-12-19", "name": "ソシエテエレガン クリスマスパーティー2026", "venue": "神戸ポートピアホテル 大輪田の間", "time": "14:00〜19:30", "fee": 32000, "region": "kobe", "type": "big"},
+  {"id": "sannomiya-crea", "date": "2026-12-19", "name": "フレッシュ（クレアホール）", "venue": "三宮クレアホール", "time": "13:00〜16:30", "fee": 1000, "region": "kobe", "type": "normal"},
+  {"id": "nada-bunka", "date": "2026-12-19", "name": "ニューフレッシュ X'mas（灘区文化センター）", "venue": "灘区文化センター", "time": "13:00〜16:30", "fee": 1000, "region": "kobe", "type": "normal"},
+  {"id": "kiwari", "date": "2026-12-19", "name": "キワリ・冬の合同パーティー", "venue": "神戸三田ホテル 3階桜の間", "time": "未定", "fee": null, "region": "sanda", "type": "normal", "href": "index.html"},
+  {"id": "amagasaki-chuo", "date": "2026-12-20", "name": "グリーンピース 1F大ホール（尼崎中央北）", "venue": "尼崎中央北生涯学習プラザ", "time": "12:00〜16:30", "fee": 700, "region": "hanshin", "type": "normal"},
+  {"id": "tarumi-suisan", "date": "2026-12-20", "name": "CKダンス（垂水水産会館）", "venue": "垂水水産会館", "time": "13:00〜16:00", "fee": 700, "region": "kobe", "type": "normal"},
+  {"id": "hirono-sanda", "date": "2026-12-20", "name": "愛メロディー X'mas（広野市民センター）", "venue": "広野市民センター（三田）", "time": "13:00〜16:00", "fee": 1000, "region": "sanda", "type": "normal"},
+  {"id": "shiawase-no-mura", "date": "2026-12-20", "name": "オレンジ（しあわせの村）", "venue": "しあわせの村 研修館", "time": "13:00〜16:00", "fee": 700, "region": "kobe", "type": "normal"},
+  {"id": "kobe-chuo", "date": "2026-12-20", "name": "迎賓館グループ X'mas（中央区文化センター）", "venue": "神戸市中央区文化センター", "time": "13:00〜16:30", "fee": 1000, "region": "kobe", "type": "normal"},
+  {"id": "amagasaki-suncivic", "date": "2026-12-20", "name": "フレンズ（サンシビック尼崎）", "venue": "サンシビック尼崎", "time": "13:00〜16:30", "fee": 900, "region": "hanshin", "type": "normal"},
+  {"id": "kobe-chuo", "date": "2026-12-21", "name": "青い鳥 X'mas・抽選会あり（中央区文化センター）", "venue": "神戸市中央区文化センター", "time": "13:00〜16:30", "fee": 1200, "region": "kobe", "type": "normal"},
+  {"id": "three-seven", "date": "2026-12-21", "name": "パッション（スリーセブン）", "venue": "スリーセブン", "time": "13:00〜16:30", "fee": 1000, "region": "kobe", "type": "normal"},
+  {"id": "kobe-chuo", "date": "2026-12-22", "name": "ステップ神戸（中央区文化センター）", "venue": "神戸市中央区文化センター", "time": "13:00〜16:30", "fee": 900, "region": "kobe", "type": "normal"},
+  {"id": "sannomiya-crea", "date": "2026-12-22", "name": "ラビットダンサーズ（クレアホール）", "venue": "三宮クレアホール", "time": "13:00〜16:30", "fee": 1000, "region": "kobe", "type": "normal"},
+  {"id": "amagasaki-chuo", "date": "2026-12-22", "name": "グリーンピース 3F小ホール（尼崎中央北）", "venue": "尼崎中央北生涯学習プラザ", "time": "13:00〜16:30", "fee": 500, "region": "hanshin", "type": "normal"},
+  {"id": "kobe-chuo", "date": "2026-12-23", "name": "ひとみ（中央区文化センター）", "venue": "神戸市中央区文化センター", "time": "13:00〜16:30", "fee": 900, "region": "kobe", "type": "normal"},
+  {"id": "sannomiya-crea", "date": "2026-12-23", "name": "かりん（クレアホール）", "venue": "三宮クレアホール", "time": "13:00〜16:30", "fee": 1000, "region": "kobe", "type": "normal"},
+  {"id": "amagasaki-suncivic", "date": "2026-12-23", "name": "スマイル（サンシビック尼崎）", "venue": "サンシビック尼崎", "time": "13:00〜16:30", "fee": 800, "region": "hanshin", "type": "normal"},
+  {"id": "sannomiya-crea", "date": "2026-12-24", "name": "ボールルーム神戸 X'mas・前売のみ（クレアホール）", "venue": "三宮クレアホール", "time": "12:45〜16:15", "fee": 3500, "region": "kobe", "type": "normal"},
+  {"id": "tarumi-suisan", "date": "2026-12-24", "name": "ルピナス（垂水水産会館）", "venue": "垂水水産会館", "time": "13:00〜16:00", "fee": 700, "region": "kobe", "type": "normal"},
+  {"id": "kobe-chuo", "date": "2026-12-24", "name": "ハーモニー（中央区文化センター）", "venue": "神戸市中央区文化センター", "time": "13:00〜16:30", "fee": 900, "region": "kobe", "type": "normal"},
+  {"id": "kobe-chuo", "date": "2026-12-25", "name": "サークル六甲（中央区文化センター）", "venue": "神戸市中央区文化センター", "time": "13:00〜16:30", "fee": 900, "region": "kobe", "type": "normal"},
+  {"id": "sannomiya-crea", "date": "2026-12-25", "name": "レッツハッピー（クレアホール）", "venue": "三宮クレアホール", "time": "13:00〜16:30", "fee": 1000, "region": "kobe", "type": "normal"},
+  {"id": "inagawa", "date": "2026-12-26", "name": "日生社交ダンス愛好会（日生公民館）", "venue": "日生公民館", "time": "13:00〜15:45", "fee": 500, "region": "hanshin", "type": "normal"},
+  {"id": "sannomiya-crea", "date": "2026-12-26", "name": "フレッシュ（クレアホール）", "venue": "三宮クレアホール", "time": "13:00〜16:30", "fee": 1000, "region": "kobe", "type": "normal"},
+  {"id": "nada-bunka", "date": "2026-12-26", "name": "コスモス（灘区文化センター）", "venue": "灘区文化センター", "time": "13:00〜16:30", "fee": 700, "region": "kobe", "type": "normal"},
+  {"id": "amagasaki-tachibana", "date": "2026-12-26", "name": "ポパイ（尼崎立花南）", "venue": "尼崎立花南生涯学習プラザ", "time": "13:00〜17:00", "fee": 700, "region": "hanshin", "type": "normal"},
+  {"id": "three-seven", "date": "2026-12-27", "name": "スリーセブン学生OBパーティー（スリーセブン）", "venue": "スリーセブン", "time": "13:00〜16:30", "fee": 8000, "region": "kobe", "type": "big"},
+  {"id": "kobe-chuo", "date": "2026-12-27", "name": "迎賓館グループ（中央区文化センター）", "venue": "神戸市中央区文化センター", "time": "11:00〜16:00", "fee": 2000, "region": "kobe", "type": "normal"},
+  {"id": "shinkaichi", "date": "2026-12-27", "name": "神戸YMCA（新開地アートひろば）", "venue": "新開地アートひろば", "time": "12:40〜16:20", "fee": 900, "region": "kobe", "type": "normal"},
+  {"id": "hirono-sanda", "date": "2026-12-27", "name": "三田社交ダンス同好会 年忘れP（広野市民センター）", "venue": "広野市民センター（三田）", "time": "13:00〜16:00", "fee": 1000, "region": "sanda", "type": "normal"},
+  {"id": "shiawase-no-mura", "date": "2026-12-27", "name": "オレンジ（しあわせの村）", "venue": "しあわせの村 研修館", "time": "13:00〜16:00", "fee": 700, "region": "kobe", "type": "normal"},
+  {"id": "amagasaki-chuo", "date": "2026-12-27", "name": "グリーンピース 1F大ホール（尼崎中央北）", "venue": "尼崎中央北生涯学習プラザ", "time": "13:00〜16:30", "fee": 700, "region": "hanshin", "type": "normal"},
+  {"id": "kobe-chuo", "date": "2026-12-28", "name": "サークル六甲 年忘れP・前売・軽食付（中央区文化センター）", "venue": "神戸市中央区文化センター", "time": "12:00〜16:30", "fee": 1500, "region": "kobe", "type": "normal"},
+  {"id": "three-seven", "date": "2026-12-28", "name": "パッション（スリーセブン）", "venue": "スリーセブン", "time": "13:00〜16:30", "fee": 1000, "region": "kobe", "type": "normal"},
+  {"id": "sannomiya-crea", "date": "2026-12-29", "name": "ラビットダンサーズ（クレアホール）", "venue": "三宮クレアホール", "time": "13:00〜16:30", "fee": 1000, "region": "kobe", "type": "normal"},
+  {"id": "sannomiya-crea", "date": "2026-12-30", "name": "かりん（クレアホール）", "venue": "三宮クレアホール", "time": "13:00〜16:30", "fee": 1000, "region": "kobe", "type": "normal"},
+  {"id": "three-seven", "date": "2026-12-31", "name": "スリーセブン 年末年始パーティー（スリーセブン）", "venue": "スリーセブン", "time": "12:00〜18:00", "fee": 1500, "region": "kobe", "type": "normal"},
+  {"id": "three-seven", "date": "2027-01-01", "name": "スリーセブン 年末年始パーティー（スリーセブン）", "venue": "スリーセブン", "time": "12:00〜18:00", "fee": 1500, "region": "kobe", "type": "normal"},
+  {"id": "three-seven", "date": "2027-01-02", "name": "スリーセブン 年末年始パーティー（スリーセブン）", "venue": "スリーセブン", "time": "12:00〜18:00", "fee": 1500, "region": "kobe", "type": "normal"},
+  {"id": "shiawase-no-mura", "date": "2027-01-03", "name": "関西ダンス交流会実行委員会（しあわせの村）", "venue": "しあわせの村 研修館", "time": "11:00〜16:00", "fee": 16000, "region": "kobe", "type": "big"},
+  {"id": "three-seven", "date": "2027-01-03", "name": "スリーセブン 年末年始パーティー（スリーセブン）", "venue": "スリーセブン", "time": "12:00〜18:00", "fee": 1500, "region": "kobe", "type": "normal"},
+  {"id": "hirono-sanda", "date": "2027-01-04", "name": "三田ダンシングJOY（広野市民センター）", "venue": "広野市民センター（三田）", "time": "13:00〜16:00", "fee": 1000, "region": "sanda", "type": "normal"},
+  {"id": "three-seven", "date": "2027-01-04", "name": "パッション（スリーセブン）", "venue": "スリーセブン", "time": "13:00〜16:30", "fee": 1200, "region": "kobe", "type": "normal"},
+  {"id": "kobe-chuo", "date": "2027-01-05", "name": "サークル六甲（中央区文化センター）", "venue": "神戸市中央区文化センター", "time": "13:00〜16:30", "fee": 900, "region": "kobe", "type": "normal"},
+  {"id": "sannomiya-crea", "date": "2027-01-05", "name": "ラビットダンサーズ（クレアホール）", "venue": "三宮クレアホール", "time": "13:00〜16:30", "fee": 1000, "region": "kobe", "type": "normal"},
+  {"id": "amagasaki-suncivic", "date": "2027-01-05", "name": "スマイル（サンシビック尼崎）", "venue": "サンシビック尼崎", "time": "13:00〜16:30", "fee": 800, "region": "hanshin", "type": "normal"},
+  {"id": "sannomiya-crea", "date": "2027-01-06", "name": "かりん 初踊り（クレアホール）", "venue": "三宮クレアホール", "time": "13:00〜16:30", "fee": 1000, "region": "kobe", "type": "normal"},
+  {"id": "tarumi-taiiku", "date": "2027-01-07", "name": "垂水OT（垂水体育館）", "venue": "垂水体育館", "time": "13:00〜16:00", "fee": 700, "region": "kobe", "type": "normal"},
+  {"id": "kobe-chuo", "date": "2027-01-07", "name": "ハーモニー（中央区文化センター）", "venue": "神戸市中央区文化センター", "time": "13:00〜16:30", "fee": 900, "region": "kobe", "type": "normal"},
+  {"id": "sannomiya-crea", "date": "2027-01-07", "name": "ボールルーム神戸 初踊り（クレアホール）", "venue": "三宮クレアホール", "time": "13:00〜16:30", "fee": 1000, "region": "kobe", "type": "normal"},
+  {"id": "kobe-chuo", "date": "2027-01-08", "name": "ひとみ（中央区文化センター）", "venue": "神戸市中央区文化センター", "time": "13:00〜16:30", "fee": 900, "region": "kobe", "type": "normal"},
+  {"id": "sannomiya-crea", "date": "2027-01-08", "name": "レッツハッピー（クレアホール）", "venue": "三宮クレアホール", "time": "13:00〜16:30", "fee": 1000, "region": "kobe", "type": "normal"},
+  {"id": "shiawase-no-mura", "date": "2027-01-09", "name": "オレンジ（しあわせの村）", "venue": "しあわせの村 研修館", "time": "13:00〜16:00", "fee": 700, "region": "kobe", "type": "normal"},
+  {"id": "sannomiya-crea", "date": "2027-01-09", "name": "フレッシュ（クレアホール）", "venue": "三宮クレアホール", "time": "13:00〜16:30", "fee": 1000, "region": "kobe", "type": "normal"},
+  {"id": "amagasaki-tachibana", "date": "2027-01-09", "name": "ポパイ（尼崎立花南）", "venue": "尼崎立花南生涯学習プラザ", "time": "13:00〜17:00", "fee": 700, "region": "hanshin", "type": "normal"},
+  {"id": "shiawase-no-mura", "date": "2027-01-10", "name": "ハーモニー（しあわせの村）", "venue": "しあわせの村 研修館", "time": "11:15〜16:00", "fee": 3000, "region": "kobe", "type": "normal"},
+  {"id": "three-seven", "date": "2027-01-10", "name": "花＆はな（スリーセブン）", "venue": "スリーセブン", "time": "12:00〜16:00", "fee": 1500, "region": "kobe", "type": "normal"},
+  {"id": "hirono-sanda", "date": "2027-01-10", "name": "森のクマさん（広野市民センター）", "venue": "広野市民センター（三田）", "time": "13:00〜16:00", "fee": 1000, "region": "sanda", "type": "normal"},
+  {"id": "miki-minami", "date": "2027-01-10", "name": "パッション（三木南交流センター）", "venue": "三木南交流センター", "time": "13:00〜16:00", "fee": 1000, "region": "harima", "type": "normal"},
+  {"id": "amagasaki-chuo", "date": "2027-01-10", "name": "グリーンピース 1F大ホール（尼崎中央北）", "venue": "尼崎中央北生涯学習プラザ", "time": "13:00〜16:30", "fee": 700, "region": "hanshin", "type": "normal"},
+  {"id": "sannomiya-crea", "date": "2027-01-11", "name": "ダンスの森KUDO倶楽部（クレアホール）", "venue": "三宮クレアホール", "time": "12:30〜16:00", "fee": 1000, "region": "kobe", "type": "normal"},
+  {"id": "hirono-sanda", "date": "2027-01-11", "name": "兵庫カサブランカ（広野市民センター）", "venue": "広野市民センター（三田）", "time": "13:00〜16:00", "fee": 1000, "region": "sanda", "type": "normal"},
+  {"id": "kobe-chuo", "date": "2027-01-11", "name": "神戸YMCA（中央区文化センター）", "venue": "神戸市中央区文化センター", "time": "13:00〜16:30", "fee": 900, "region": "kobe", "type": "normal"},
+  {"id": "three-seven", "date": "2027-01-11", "name": "パッション（スリーセブン）", "venue": "スリーセブン", "time": "13:00〜16:30", "fee": 1000, "region": "kobe", "type": "normal"},
+  {"id": "kobe-chuo", "date": "2027-01-12", "name": "ステップ神戸（中央区文化センター）", "venue": "神戸市中央区文化センター", "time": "13:00〜16:30", "fee": 900, "region": "kobe", "type": "normal"},
+  {"id": "sannomiya-crea", "date": "2027-01-12", "name": "ラビットダンサーズ（クレアホール）", "venue": "三宮クレアホール", "time": "13:00〜16:30", "fee": 1000, "region": "kobe", "type": "normal"},
+  {"id": "amagasaki-chuo", "date": "2027-01-12", "name": "グリーンピース 3F小ホール（尼崎中央北）", "venue": "尼崎中央北生涯学習プラザ", "time": "13:00〜16:30", "fee": 500, "region": "hanshin", "type": "normal"},
+  {"id": "sannomiya-crea", "date": "2027-01-13", "name": "かりん（クレアホール）", "venue": "三宮クレアホール", "time": "13:00〜16:30", "fee": 1000, "region": "kobe", "type": "normal"},
+  {"id": "kobe-chuo", "date": "2027-01-14", "name": "ハーモニー（中央区文化センター）", "venue": "神戸市中央区文化センター", "time": "13:00〜16:30", "fee": 900, "region": "kobe", "type": "normal"},
+  {"id": "sannomiya-crea", "date": "2027-01-14", "name": "ボールルーム神戸（クレアホール）", "venue": "三宮クレアホール", "time": "13:00〜16:30", "fee": 1000, "region": "kobe", "type": "normal"},
+  {"id": "sannomiya-crea", "date": "2027-01-15", "name": "レッツハッピー（クレアホール）", "venue": "三宮クレアホール", "time": "13:00〜16:30", "fee": 1000, "region": "kobe", "type": "normal"},
+  {"id": "sannomiya-crea", "date": "2027-01-16", "name": "フレッシュ（クレアホール）", "venue": "三宮クレアホール", "time": "13:00〜16:30", "fee": 1000, "region": "kobe", "type": "normal"},
+  {"id": "sannomiya-crea", "date": "2027-01-17", "name": "ダンシング・スタジオT2 新春DP（クレアホール）", "venue": "三宮クレアホール", "time": "13:00〜16:30", "fee": 7000, "region": "kobe", "type": "big"},
+  {"id": "tarumi-suisan", "date": "2027-01-17", "name": "CKダンス（垂水水産会館）", "venue": "垂水水産会館", "time": "13:00〜16:00", "fee": 700, "region": "kobe", "type": "normal"},
+  {"id": "hirono-sanda", "date": "2027-01-17", "name": "愛メロディー（広野市民センター）", "venue": "広野市民センター（三田）", "time": "13:00〜16:00", "fee": 1000, "region": "sanda", "type": "normal"},
+  {"id": "shiawase-no-mura", "date": "2027-01-17", "name": "神戸ダンシングJoy（しあわせの村）", "venue": "しあわせの村 研修館", "time": "13:00〜16:00", "fee": 1000, "region": "kobe", "type": "normal"},
+  {"id": "three-seven", "date": "2027-01-17", "name": "花＆はな（スリーセブン）", "venue": "スリーセブン", "time": "13:00〜16:30", "fee": 1100, "region": "kobe", "type": "normal"},
+  {"id": "amagasaki-sonoda", "date": "2027-01-17", "name": "夢工房（尼崎園田東）", "venue": "尼崎園田東生涯学習プラザ", "time": "13:00〜16:30", "fee": 500, "region": "hanshin", "type": "normal"},
+  {"id": "kobe-chuo", "date": "2027-01-18", "name": "サークル六甲（中央区文化センター）", "venue": "神戸市中央区文化センター", "time": "13:00〜16:30", "fee": 900, "region": "kobe", "type": "normal"},
+  {"id": "three-seven", "date": "2027-01-18", "name": "パッション（スリーセブン）", "venue": "スリーセブン", "time": "13:00〜16:30", "fee": 1000, "region": "kobe", "type": "normal"},
+  {"id": "kobe-chuo", "date": "2027-01-19", "name": "エレガント（中央区文化センター）", "venue": "神戸市中央区文化センター", "time": "13:00〜16:30", "fee": 900, "region": "kobe", "type": "normal"},
+  {"id": "sannomiya-crea", "date": "2027-01-19", "name": "ラビットダンサーズ（クレアホール）", "venue": "三宮クレアホール", "time": "13:00〜16:30", "fee": 1000, "region": "kobe", "type": "normal"},
+  {"id": "amagasaki-chuo", "date": "2027-01-19", "name": "グリーンピース 3F小ホール（尼崎中央北）", "venue": "尼崎中央北生涯学習プラザ", "time": "13:00〜16:30", "fee": 500, "region": "hanshin", "type": "normal"},
+  {"id": "sannomiya-crea", "date": "2027-01-20", "name": "かりん（クレアホール）", "venue": "三宮クレアホール", "time": "13:00〜16:30", "fee": 1000, "region": "kobe", "type": "normal"},
+  {"id": "amagasaki-suncivic", "date": "2027-01-20", "name": "スマイル（サンシビック尼崎）", "venue": "サンシビック尼崎", "time": "13:00〜16:30", "fee": 800, "region": "hanshin", "type": "normal"},
+  {"id": "kobe-chuo", "date": "2027-01-21", "name": "ハーモニー（中央区文化センター）", "venue": "神戸市中央区文化センター", "time": "13:00〜16:30", "fee": 900, "region": "kobe", "type": "normal"},
+  {"id": "sannomiya-crea", "date": "2027-01-21", "name": "ボールルーム神戸（クレアホール）", "venue": "三宮クレアホール", "time": "13:00〜16:30", "fee": 1000, "region": "kobe", "type": "normal"},
+  {"id": "ashiya-luna", "date": "2027-01-22", "name": "ステップ芦屋（芦屋ルナホール）", "venue": "芦屋ルナホール", "time": "13:00〜16:00", "fee": 500, "region": "hanshin", "type": "normal"},
+  {"id": "sannomiya-crea", "date": "2027-01-22", "name": "レッツハッピー（クレアホール）", "venue": "三宮クレアホール", "time": "13:00〜16:30", "fee": 1000, "region": "kobe", "type": "normal"},
+  {"id": "okubo-shimin", "date": "2027-01-23", "name": "あいみ・ひまわり（大久保市民センター）", "venue": "大久保市民センター（明石）", "time": "13:00〜15:30", "fee": 600, "region": "harima", "type": "normal"},
+  {"id": "sannomiya-crea", "date": "2027-01-23", "name": "フレッシュ（クレアホール）", "venue": "三宮クレアホール", "time": "13:00〜16:30", "fee": 1000, "region": "kobe", "type": "normal"},
+  {"id": "nada-bunka", "date": "2027-01-23", "name": "エレガント（灘区文化センター）", "venue": "灘区文化センター", "time": "13:00〜16:30", "fee": 700, "region": "kobe", "type": "normal"},
+  {"id": "inagawa", "date": "2027-01-23", "name": "日生社交ダンス愛好会（日生公民館）", "venue": "日生公民館", "time": "13:10〜15:45", "fee": 500, "region": "hanshin", "type": "normal"},
+  {"id": "hirono-sanda", "date": "2027-01-24", "name": "シグナル（広野市民センター）", "venue": "広野市民センター（三田）", "time": "13:00〜16:00", "fee": 1000, "region": "sanda", "type": "normal"},
+  {"id": "nada-bunka", "date": "2027-01-24", "name": "迎賓館グループ（灘区文化センター）", "venue": "灘区文化センター", "time": "13:00〜16:30", "fee": 700, "region": "kobe", "type": "normal"},
+  {"id": "amagasaki-sonoda", "date": "2027-01-24", "name": "夢工房（尼崎園田東）", "venue": "尼崎園田東生涯学習プラザ", "time": "13:00〜16:30", "fee": 500, "region": "hanshin", "type": "normal"},
+  {"id": "sannomiya-crea", "date": "2027-01-25", "name": "ダンシング・プリンセス（クレアホール）", "venue": "三宮クレアホール", "time": "12:00〜16:10", "fee": 7500, "region": "kobe", "type": "big"},
+  {"id": "tarumi-suisan", "date": "2027-01-25", "name": "垂水OT（垂水水産会館）", "venue": "垂水水産会館", "time": "13:00〜16:00", "fee": 700, "region": "kobe", "type": "normal"},
+  {"id": "kobe-chuo", "date": "2027-01-25", "name": "サークル六甲（中央区文化センター）", "venue": "神戸市中央区文化センター", "time": "13:00〜16:30", "fee": 900, "region": "kobe", "type": "normal"},
+  {"id": "three-seven", "date": "2027-01-25", "name": "パッション（スリーセブン）", "venue": "スリーセブン", "time": "13:00〜16:30", "fee": 1000, "region": "kobe", "type": "normal"},
+  {"id": "kobe-chuo", "date": "2027-01-26", "name": "エレガント（中央区文化センター）", "venue": "神戸市中央区文化センター", "time": "13:00〜16:30", "fee": 900, "region": "kobe", "type": "normal"},
+  {"id": "sannomiya-crea", "date": "2027-01-26", "name": "ラビットダンサーズ（クレアホール）", "venue": "三宮クレアホール", "time": "13:00〜16:30", "fee": 1000, "region": "kobe", "type": "normal"},
+  {"id": "sannomiya-crea", "date": "2027-01-27", "name": "かりん（クレアホール）", "venue": "三宮クレアホール", "time": "13:00〜16:30", "fee": 1000, "region": "kobe", "type": "normal"},
+  {"id": "tarumi-taiiku", "date": "2027-01-28", "name": "垂水OT（垂水体育館）", "venue": "垂水体育館", "time": "13:00〜16:00", "fee": 700, "region": "kobe", "type": "normal"},
+  {"id": "kobe-chuo", "date": "2027-01-28", "name": "ハーモニー（中央区文化センター）", "venue": "神戸市中央区文化センター", "time": "13:00〜16:30", "fee": 900, "region": "kobe", "type": "normal"},
+  {"id": "sannomiya-crea", "date": "2027-01-28", "name": "ボールルーム神戸（クレアホール）", "venue": "三宮クレアホール", "time": "13:00〜16:30", "fee": 1000, "region": "kobe", "type": "normal"},
+  {"id": "sannomiya-crea", "date": "2027-01-29", "name": "レッツハッピー（クレアホール）", "venue": "三宮クレアホール", "time": "13:00〜16:30", "fee": 1000, "region": "kobe", "type": "normal"},
+  {"id": "shiawase-no-mura", "date": "2027-01-30", "name": "オレンジ（しあわせの村）", "venue": "しあわせの村 研修館", "time": "13:00〜16:00", "fee": 700, "region": "kobe", "type": "normal"},
+  {"id": "kobe-chuo", "date": "2027-01-30", "name": "サークル六甲（中央区文化センター）", "venue": "神戸市中央区文化センター", "time": "13:00〜16:30", "fee": 900, "region": "kobe", "type": "normal"},
+  {"id": "sannomiya-crea", "date": "2027-01-30", "name": "フレッシュ 3周年記念P（クレアホール）", "venue": "三宮クレアホール", "time": "13:00〜16:30", "fee": 2000, "region": "kobe", "type": "normal"},
+  {"id": "amagasaki-tachibana", "date": "2027-01-30", "name": "ポパイ（尼崎立花南）", "venue": "尼崎立花南生涯学習プラザ", "time": "13:00〜17:00", "fee": 700, "region": "hanshin", "type": "normal"},
+  {"id": "shiawase-no-mura", "date": "2027-01-31", "name": "神戸ダンシングJoy（しあわせの村）", "venue": "しあわせの村 研修館", "time": "12:00〜16:00", "fee": 1000, "region": "kobe", "type": "normal"},
+  {"id": "okubo-shimin", "date": "2027-01-31", "name": "あいみ・ひまわり（大久保市民センター）", "venue": "大久保市民センター（明石）", "time": "13:00〜15:30", "fee": 600, "region": "harima", "type": "normal"},
+  {"id": "nada-bunka", "date": "2027-01-31", "name": "ブルームーン（灘区文化センター）", "venue": "灘区文化センター", "time": "13:00〜16:30", "fee": 700, "region": "kobe", "type": "normal"},
+  {"id": "amagasaki-sonoda", "date": "2027-01-31", "name": "夢工房（尼崎園田東）", "venue": "尼崎園田東生涯学習プラザ", "time": "13:00〜16:30", "fee": 500, "region": "hanshin", "type": "normal"},
+  {"id": "amagasaki-tachibana", "date": "2027-02-06", "name": "ポパイ（尼崎立花南）", "venue": "尼崎立花南生涯学習プラザ", "time": "13:00〜17:00", "fee": 700, "region": "hanshin", "type": "normal"},
+  {"id": "shiawase-no-mura", "date": "2027-02-07", "name": "迎賓館グループ（しあわせの村）", "venue": "しあわせの村 研修館", "time": "12:00〜16:00", "fee": 1000, "region": "kobe", "type": "normal"},
+  {"id": "hirono-sanda", "date": "2027-02-07", "name": "愛メロディー（広野市民センター）", "venue": "広野市民センター（三田）", "time": "13:00〜16:00", "fee": 1000, "region": "sanda", "type": "normal"},
+  {"id": "amagasaki-sonoda", "date": "2027-02-07", "name": "夢工房（尼崎園田東）", "venue": "尼崎園田東生涯学習プラザ", "time": "13:00〜16:30", "fee": 500, "region": "hanshin", "type": "normal"},
+  {"id": "sannomiya-crea", "date": "2027-02-08", "name": "ダンスの森KUDO倶楽部（クレアホール）", "venue": "三宮クレアホール", "time": "12:30〜16:00", "fee": 1000, "region": "kobe", "type": "normal"},
+  {"id": "amagasaki-tachibana", "date": "2027-02-13", "name": "ポパイ（尼崎立花南）", "venue": "尼崎立花南生涯学習プラザ", "time": "13:00〜17:00", "fee": 700, "region": "hanshin", "type": "normal"},
+  {"id": "hirono-sanda", "date": "2027-02-14", "name": "森のクマさん（広野市民センター）", "venue": "広野市民センター（三田）", "time": "13:00〜16:00", "fee": 1000, "region": "sanda", "type": "normal"},
+  {"id": "nada-bunka", "date": "2027-02-14", "name": "迎賓館グループ（灘区文化センター）", "venue": "灘区文化センター", "time": "13:00〜16:30", "fee": 700, "region": "kobe", "type": "normal"},
+  {"id": "amagasaki-suncivic", "date": "2027-02-14", "name": "スマイル（サンシビック尼崎）", "venue": "サンシビック尼崎", "time": "13:00〜16:30", "fee": 800, "region": "hanshin", "type": "normal"},
+  {"id": "amagasaki-chuo", "date": "2027-02-14", "name": "グリーンピース 1F大ホール（尼崎中央北）", "venue": "尼崎中央北生涯学習プラザ", "time": "13:00〜16:30", "fee": 700, "region": "hanshin", "type": "normal"},
+  {"id": "amagasaki-chuo", "date": "2027-02-16", "name": "グリーンピース 3F小ホール（尼崎中央北）", "venue": "尼崎中央北生涯学習プラザ", "time": "13:00〜16:30", "fee": 500, "region": "hanshin", "type": "normal"},
+  {"id": "okubo-shimin", "date": "2027-02-20", "name": "あいみ・ひまわり（大久保市民センター）", "venue": "大久保市民センター（明石）", "time": "13:00〜15:30", "fee": 600, "region": "harima", "type": "normal"},
+  {"id": "amagasaki-tachibana", "date": "2027-02-20", "name": "ポパイ（尼崎立花南）", "venue": "尼崎立花南生涯学習プラザ", "time": "13:00〜17:00", "fee": 700, "region": "hanshin", "type": "normal"},
+  {"id": "shiawase-no-mura", "date": "2027-02-21", "name": "神戸ダンシングJoy（しあわせの村）", "venue": "しあわせの村 研修館", "time": "13:00〜16:00", "fee": 1000, "region": "kobe", "type": "normal"},
+  {"id": "amagasaki-suncivic", "date": "2027-02-21", "name": "フレンズ（サンシビック尼崎）", "venue": "サンシビック尼崎", "time": "13:00〜16:30", "fee": 900, "region": "hanshin", "type": "normal"},
+  {"id": "amagasaki-sonoda", "date": "2027-02-21", "name": "夢工房（尼崎園田東）", "venue": "尼崎園田東生涯学習プラザ", "time": "13:00〜16:30", "fee": 500, "region": "hanshin", "type": "normal"},
+  {"id": "hirono-sanda", "date": "2027-02-21", "name": "スマイル三田（広野市民センター）", "venue": "広野市民センター（三田）", "time": "13:10〜16:00", "fee": 1000, "region": "sanda", "type": "normal"},
+  {"id": "kobe-chuo", "date": "2027-02-22", "name": "迎賓館グループ（中央区文化センター）", "venue": "神戸市中央区文化センター", "time": "13:00〜16:30", "fee": 1000, "region": "kobe", "type": "normal"},
+  {"id": "hirono-sanda", "date": "2027-02-23", "name": "三田社交ダンス同好会（広野市民センター）", "venue": "広野市民センター（三田）", "time": "13:00〜16:00", "fee": 1000, "region": "sanda", "type": "normal"},
+  {"id": "nada-bunka", "date": "2027-02-23", "name": "迎賓館グループ（灘区文化センター）", "venue": "灘区文化センター", "time": "13:00〜16:30", "fee": 700, "region": "kobe", "type": "normal"},
+  {"id": "amagasaki-tachibana", "date": "2027-02-27", "name": "ポパイ（尼崎立花南）", "venue": "尼崎立花南生涯学習プラザ", "time": "13:00〜17:00", "fee": 700, "region": "hanshin", "type": "normal"},
+  {"id": "inagawa", "date": "2027-02-27", "name": "日生社交ダンス愛好会（日生公民館）", "venue": "日生公民館", "time": "13:10〜15:45", "fee": 500, "region": "hanshin", "type": "normal"},
+  {"id": "hirono-sanda", "date": "2027-02-28", "name": "シグナル（広野市民センター）", "venue": "広野市民センター（三田）", "time": "13:00〜16:00", "fee": 1000, "region": "sanda", "type": "normal"},
+  {"id": "kobe-chuo", "date": "2027-02-28", "name": "迎賓館グループ（中央区文化センター）", "venue": "神戸市中央区文化センター", "time": "13:00〜16:30", "fee": 1000, "region": "kobe", "type": "normal"},
+  {"id": "amagasaki-suncivic", "date": "2027-02-28", "name": "スマイル（サンシビック尼崎）", "venue": "サンシビック尼崎", "time": "13:00〜16:30", "fee": 800, "region": "hanshin", "type": "normal"},
+  {"id": "amagasaki-chuo", "date": "2027-02-28", "name": "グリーンピース 1F大ホール（尼崎中央北）", "venue": "尼崎中央北生涯学習プラザ", "time": "13:00〜16:30", "fee": 700, "region": "hanshin", "type": "normal"},
+  {"id": "amagasaki-tachibana", "date": "2027-03-06", "name": "ポパイ（尼崎立花南）", "venue": "尼崎立花南生涯学習プラザ", "time": "13:00〜17:00", "fee": 700, "region": "hanshin", "type": "normal"},
+  {"id": "okubo-shimin", "date": "2027-03-07", "name": "あいみ・ひまわり（大久保市民センター）", "venue": "大久保市民センター（明石）", "time": "13:00〜15:30", "fee": 600, "region": "harima", "type": "normal"},
+  {"id": "amagasaki-chuo", "date": "2027-03-07", "name": "グリーンピース 1F大ホール（尼崎中央北）", "venue": "尼崎中央北生涯学習プラザ", "time": "13:00〜16:30", "fee": 700, "region": "hanshin", "type": "normal"},
+  {"id": "amagasaki-chuo", "date": "2027-03-09", "name": "グリーンピース 3F小ホール・最終P（尼崎中央北）", "venue": "尼崎中央北生涯学習プラザ", "time": "13:00〜16:30", "fee": 500, "region": "hanshin", "type": "normal"},
+  {"id": "amagasaki-tachibana", "date": "2027-03-13", "name": "ポパイ（尼崎立花南）", "venue": "尼崎立花南生涯学習プラザ", "time": "13:00〜17:00", "fee": 700, "region": "hanshin", "type": "normal"},
+  {"id": "amagasaki-sonoda", "date": "2027-03-14", "name": "夢工房（尼崎園田東）", "venue": "尼崎園田東生涯学習プラザ", "time": "13:00〜16:30", "fee": 500, "region": "hanshin", "type": "normal"},
+  {"id": "amagasaki-suncivic", "date": "2027-03-17", "name": "スマイル（サンシビック尼崎）", "venue": "サンシビック尼崎", "time": "13:00〜16:30", "fee": 800, "region": "hanshin", "type": "normal"},
+  {"id": "amagasaki-tachibana", "date": "2027-03-20", "name": "ポパイ（尼崎立花南）", "venue": "尼崎立花南生涯学習プラザ", "time": "13:00〜17:00", "fee": 700, "region": "hanshin", "type": "normal"},
+  {"id": "amagasaki-chuo", "date": "2027-03-21", "name": "グリーンピース 1F大ホール（尼崎中央北）", "venue": "尼崎中央北生涯学習プラザ", "time": "13:00〜16:30", "fee": 700, "region": "hanshin", "type": "normal"},
+  {"id": "sannomiya-crea", "date": "2027-03-22", "name": "ダンスの森KUDO倶楽部（クレアホール）", "venue": "三宮クレアホール", "time": "12:30〜16:00", "fee": 1000, "region": "kobe", "type": "normal"},
+  {"id": "amagasaki-sonoda", "date": "2027-03-27", "name": "夢工房（尼崎園田東）", "venue": "尼崎園田東生涯学習プラザ", "time": "13:00〜16:30", "fee": 500, "region": "hanshin", "type": "normal"},
+  {"id": "amagasaki-tachibana", "date": "2027-03-27", "name": "ポパイ（尼崎立花南）", "venue": "尼崎立花南生涯学習プラザ", "time": "13:00〜17:00", "fee": 700, "region": "hanshin", "type": "normal"},
+  {"id": "inagawa", "date": "2027-03-27", "name": "日生社交ダンス愛好会（日生公民館）", "venue": "日生公民館", "time": "13:10〜15:45", "fee": 500, "region": "hanshin", "type": "normal"},
+  {"id": "amagasaki-suncivic", "date": "2027-03-31", "name": "スマイル（サンシビック尼崎）", "venue": "サンシビック尼崎", "time": "13:00〜16:30", "fee": 800, "region": "hanshin", "type": "normal"},
+];
+  const PARTY_PAGES = ['P-001','P-002','P-003','P-004','P-005','P-006','P-007','P-008','P-009'];
+  function partyHref(p){ if(p.href) return p.href; if(PARTY_PAGES.includes(p.id)) return 'party-'+p.id.toLowerCase()+'.html'; return 'venues.html#'+p.id; }
+  function fee(p){ if(p.fee===null||p.fee===undefined) return '未定'; if(p.type==='free'||p.fee===0) return '無料'; return p.fee.toLocaleString()+'円'; }
+  function esc(t){ return String(t).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];}); }
+  var byDate={}; PARTIES.forEach(function(p){ (byDate[p.date]=byDate[p.date]||[]).push(p); });
+  function key(y,m,d){ return y+'-'+(m<10?'0':'')+m+'-'+(d<10?'0':'')+d; }
   const now = new Date();
-  let y = now.getFullYear(), m = now.getMonth()+1;
+  let y = now.getFullYear(), m = now.getMonth()+1, sel=null;
   const grid = document.getElementById('cal-grid');
   const title = document.getElementById('cal-title');
+  const panel = document.getElementById('cal-day-list');
   function render(){
     title.textContent = y + '年' + m + '月';
     const dows = ['日','月','火','水','木','金','土'];
@@ -2221,48 +2398,34 @@ document.addEventListener('DOMContentLoaded', updateRegionCounts);
     const first = new Date(y, m-1, 1).getDay();
     const last = new Date(y, m, 0).getDate();
     const prevLast = new Date(y, m-1, 0).getDate();
-    const list = partyDates[y+'-'+m] || [];
     for(let i=first-1;i>=0;i--) h += '<div class="cal-day other-month">'+(prevLast-i)+'</div>';
     for(let d=1; d<=last; d++){
-      let c = 'cal-day';
-      if(list.indexOf(d)>=0) c += ' has-party';
+      let c = 'cal-day', k=key(y,m,d);
+      if(byDate[k]) c += ' has-party';
+      if(k===sel) c += ' selected';
       if(y===now.getFullYear() && m===now.getMonth()+1 && d===now.getDate()) c += ' today';
-      h += '<div class="'+c+'">'+d+'</div>';
+      h += '<div class="'+c+'" data-k="'+k+'">'+d+'</div>';
     }
     const rest = (7 - ((first+last)%7))%7;
     for(let d=1; d<=rest; d++) h += '<div class="cal-day other-month">'+d+'</div>';
     grid.innerHTML = h;
+    showDay();
   }
-  document.getElementById('cal-prev').addEventListener('click', function(){ m--; if(m<1){m=12;y--;} render(); });
-  document.getElementById('cal-next').addEventListener('click', function(){ m++; if(m>12){m=1;y++;} render(); });
-  var sel=null;
-  function clearSel(){
-    sel=null;
-    document.querySelectorAll('.party-card').forEach(function(c){c.classList.remove('cal-hide','cal-hl');});
-    var bn=document.getElementById('cal-banner'); if(bn) bn.remove();
-    render();
+  function showDay(){
+    if(!sel||!byDate[sel]){ panel.innerHTML=''; panel.style.display='none'; return; }
+    var parts=sel.split('-'), list=byDate[sel];
+    panel.innerHTML='<div class="cdl-head">'+parseInt(parts[1],10)+'月'+parseInt(parts[2],10)+'日のパーティー（'+list.length+'件）</div>'+
+      list.map(function(p){ return '<a class="cdl-item" href="'+partyHref(p)+'"><b>'+esc(p.name)+'</b><span>'+esc(p.time)+'／'+fee(p)+'</span></a>'; }).join('')+
+      '<a class="cdl-more" href="calendar.html">カレンダーページで見る →</a>';
+    panel.style.display='block';
   }
   grid.addEventListener('click', function(e){
     var t=e.target.closest('.cal-day.has-party'); if(!t) return;
-    var d=parseInt(t.textContent,10), key=y+'-'+m+'-'+d;
-    if(sel===key){clearSel();return;}
-    sel=key; var hit=[];
-    document.querySelectorAll('.party-card').forEach(function(c){
-      var mo=c.querySelector('.card-month'), da=c.querySelector('.card-day');
-      var ok=mo&&da&&parseInt(mo.textContent,10)===m&&parseInt(da.textContent,10)===d;
-      c.classList.toggle('cal-hide',!ok); c.classList.toggle('cal-hl',ok);
-      if(ok) hit.push(c);
-    });
-    var bn=document.getElementById('cal-banner');
-    if(!bn){bn=document.createElement('div');bn.id='cal-banner';hit[0].parentNode.insertBefore(bn,hit[0]);}
-    else if(bn.nextSibling!==hit[0]) hit[0].parentNode.insertBefore(bn,hit[0]);
-    bn.innerHTML='📅 '+m+'月'+d+'日のパーティー（'+hit.length+'件） <button type="button" id="cal-clear">絞り込みを解除</button>';
-    document.getElementById('cal-clear').onclick=clearSel;
+    sel = (sel===t.getAttribute('data-k')) ? null : t.getAttribute('data-k');
     render();
-    var cells=grid.querySelectorAll('.cal-day.has-party');
-    cells.forEach(function(c){ if(parseInt(c.textContent,10)===d) c.classList.add('selected'); });
-    bn.scrollIntoView({behavior:'smooth',block:'center'});
   });
+  document.getElementById('cal-prev').addEventListener('click', function(){ m--; if(m<1){m=12;y--;} sel=null; render(); });
+  document.getElementById('cal-next').addEventListener('click', function(){ m++; if(m>12){m=1;y++;} sel=null; render(); });
   render();
 })();
 </script>
