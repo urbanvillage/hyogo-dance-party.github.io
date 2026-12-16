@@ -249,6 +249,29 @@ img{max-width:100%}
 .sticky-cta span b{color:var(--gold)}
 .sticky-cta a{background:var(--gold);color:var(--ink);font-weight:700;text-decoration:none;font-size:14px;padding:10px 18px;border-radius:99px;white-space:nowrap}
 
+/* 締切バナー（締切効果・損失回避） */
+.deadline-bar{background:linear-gradient(90deg,#7A5C1E,#B8933A);color:#fff;font-size:13px;text-align:center;padding:9px 14px;line-height:1.6}
+.deadline-bar b{color:#FFF4D6}
+.deadline-bar a{color:#fff;font-weight:700;margin-left:6px;white-space:nowrap}
+.cd-num{display:inline-block;background:#1C1A14;color:var(--gold);font-family:var(--ff-serif);font-weight:600;font-size:17px;padding:0 8px;border-radius:5px;margin:0 2px;line-height:1.5}
+/* 3/31までと4/1以降の比較 */
+.compare{max-width:820px;margin:28px auto 0;background:#fff;border:2px solid var(--gold);border-radius:14px;overflow:hidden}
+.compare-head{background:var(--ink);color:#fff;padding:14px 20px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.compare-head h3{font-family:var(--ff-jp-serif);font-size:17px}
+.compare-head .cd{font-size:13px;color:rgba(255,255,255,.8)}
+.compare table{width:100%;border-collapse:collapse;font-size:14px}
+.compare th,.compare td{padding:11px 16px;border-bottom:1px solid var(--bg2);text-align:right}
+.compare th:first-child,.compare td:first-child{text-align:left;color:var(--ink2);font-weight:400}
+.compare thead th{font-size:13px;background:var(--bg2);color:var(--ink)}
+.compare thead th.win{background:var(--gold-l);color:#7A5C1E}
+.compare td.win{background:#FFFBF0;font-weight:700;color:var(--ink)}
+.compare tr.total td{font-size:16px;border-bottom:none}
+.compare tr.total td.win{color:var(--red)}
+.compare-foot{padding:12px 20px 16px;font-size:14px;color:var(--ink2);border-top:1px solid var(--border)}
+.compare-foot strong{color:var(--red)}
+.compare td:not(:first-child),.compare th:not(:first-child){white-space:nowrap}
+@media(max-width:600px){.compare th,.compare td{padding:10px 8px;font-size:13px}.compare tr.total td{font-size:15px}.compare-head h3{font-size:15px}}
+.final-cd{display:inline-block;margin-bottom:16px;font-size:14px;color:var(--gold);border:1px solid rgba(184,147,58,.5);border-radius:99px;padding:5px 14px}
 /* フッター */
 .site-footer{background:var(--ink);color:rgba(255,255,255,.6);padding:32px clamp(16px,5vw,48px);margin-top:64px;font-size:12px}
 .footer-inner{max-width:1100px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px}
@@ -295,6 +318,17 @@ img{max-width:100%}
 </header>
 
 <!--
+  ★ 心理効果メモ：締切バナー
+  ・締切効果：実際の期限（2027年3月31日）と残り日数を、ページの一番上に表示
+  ・損失回避：「ずっと無料」を逃すと毎月3,300円かかることを意識させる
+  ※ 期限を過ぎると、このバナーと残り日数の表示は自動で消えます
+-->
+<div class="deadline-bar deadline-only" role="note">
+  <b>2027年3月31日（水）まで</b>にHP作成をご依頼の教室は、広告カード（月3,300円）が<b>ずっと無料</b>　締切まであと<span class="cd-num" data-countdown>--</span>日
+  <a href="#price">特典を見る ↓</a>
+</div>
+
+<!--
   ★ 心理効果メモ：ヒーロー
   ・カクテルパーティー効果：「兵庫のダンス教室・ショップの方へ」と呼びかけ、自分ごと化
   ・プライミング：「スマホで教室を探す初心者」の場面を最初に想像させる
@@ -306,11 +340,11 @@ img{max-width:100%}
     <div>
       <p class="breadcrumb"><a href="index.html">トップ</a> ／ 教室・ショップの方へ</p>
       <p class="hero-eyebrow">兵庫のダンス教室・スタジオ・ショップの方へ</p>
-      <h1 class="hero-title">「踊ってみたい」人は今、<br><em>スマホで</em>教室を探しています。</h1>
+      <h1 class="hero-title">「踊ってみたい」人は今、<br><em>スマホで</em><br>教室を探しています。</h1>
       <p class="hero-desc">そのとき、先生の教室は<strong>見つかりますか？</strong> 選ばれますか？<br>兵庫のダンスパーティー情報が集まるこのサイトから、教室の魅力をダンス好きの方へ届けます。</p>
       <ul class="hero-points">
         <li>HP作成 初期費用 <b>0円</b></li>
-        <li>広告カード作成 <b>無料</b></li>
+        <li>3/31までのご依頼で 広告カード <b>ずっと無料</b></li>
         <li>更新・運用も<b>おまかせ</b></li>
         <li>契約期間の縛り<b>なし</b></li>
       </ul>
@@ -454,7 +488,7 @@ img{max-width:100%}
             <li>スマホ・タブレット対応のデザイン</li>
             <li>レッスン時間や料金の変更も代わりに更新</li>
             <li>写真がなくても、フリー素材で対応</li>
-            <li>当サイトの広告リンクカードも無料で作成・掲載</li>
+            <li>2027年3月31日までのご依頼なら、当サイトの広告リンクカードも<b>ご契約中ずっと無料</b>で掲載</li>
           </ul>
           <p class="svc-fit">👉 HPがない・古い・自分で更新できない教室に</p>
         </div>
@@ -519,6 +553,9 @@ img{max-width:100%}
   ★ 心理効果メモ：料金
   ・松竹梅／おとり効果：2つのプランを並べ、HP作成プランを「おすすめ」として大きく見せる
   ・ザッツ・ノット・オール：HPプランに広告カード（月3,300円相当）が無料で付くことを特典として表示
+  ・締切効果：特典は2027年3月31日までのご依頼が対象（実際の期限）。残り日数も表示
+  ・損失回避＋フレーミング：4月以降のご依頼との差を「年間39,600円」として見せる
+  ・コントラスト効果：3/31までと4/1以降を横に並べ、差をひと目で分かるようにする
   ・メンタル・アカウンティング：「実質、HP代は月2,200円」と別の財布で考えてもらう
   ・月々換算：1日あたりの金額を表示
   ・アンカリング：一般的な制作費（初期費用）を先に示し、0円を際立たせる
@@ -556,16 +593,33 @@ img{max-width:100%}
           <li>レッスン時間・料金などの更新代行</li>
           <li>運用・更新のサポート</li>
           <li>契約期間の縛りなし・いつでも解約OK</li>
-          <li class="bonus"><b>特典：</b>当サイトの広告リンクカード（月3,300円相当）を<b>無料</b>で作成・掲載</li>
+          <li class="bonus"><b>2027年3月31日までのご依頼特典：</b>当サイトの広告リンクカード（月3,300円相当）を、HPのご契約中<b>ずっと無料</b>で掲載</li>
         </ul>
         <a href="request.html" class="btn-plan primary" data-cta="plan-hp">HP作成について相談する →</a>
       </div>
     </div>
     <div class="anchor-box">
       <div class="ic">💡</div>
-      <p>制作会社にホームページを頼むと、<strong>初期費用だけで数十万円</strong>かかる場合もあります。このプランなら初期費用0円。さらに広告カード（月3,300円相当）が付くので、<strong>ホームページ部分は実質 月2,200円</strong>で持てる計算です。<strong>合わなければいつでも解約できる</strong>ので、まずは1か月試してみる、という始め方もできます。</p>
+      <p>制作会社にホームページを頼むと、<strong>初期費用だけで数十万円</strong>かかる場合もあります。このプランなら初期費用0円。さらに<strong>2027年3月31日（水）まで</strong>にご依頼いただくと、広告カード（月3,300円相当）がご契約中ずっと無料になるので、<strong>ホームページ部分は実質 月2,200円</strong>で持てる計算です。<strong>合わなければいつでも解約できる</strong>ので、まずは1か月試してみる、という始め方もできます。</p>
     </div>
-    <p class="price-note">※ 特別な機能（予約システムなど）をご希望の場合は、内容に応じてご相談となります。</p>
+
+    <!-- コントラスト効果・損失回避：同じ内容で、依頼の時期だけが違う場合の比較 -->
+    <div class="compare">
+      <div class="compare-head">
+        <h3>HP作成＋広告カードの月額　ご依頼の時期で比べると</h3>
+        <span class="cd deadline-only">特典の締切まで あと<span class="cd-num" data-countdown>--</span>日</span>
+      </div>
+      <table>
+        <thead><tr><th></th><th class="win">3月31日まで</th><th>4月1日以降</th></tr></thead>
+        <tbody>
+          <tr><td>HP作成・更新代行</td><td class="win">5,500円</td><td>5,500円</td></tr>
+          <tr><td>広告カード</td><td class="win">0円（ずっと）</td><td>3,300円</td></tr>
+          <tr class="total"><td>月額の合計</td><td class="win">5,500円</td><td>8,800円</td></tr>
+        </tbody>
+      </table>
+      <p class="compare-foot">同じホームページと広告カードでも、ご依頼が4月以降になると<strong>1年で39,600円</strong>の差になります。まずは相談だけでも、3月31日までにお送りください。</p>
+    </div>
+    <p class="price-note">※ 広告カードの無料特典は、2027年3月31日（水）までにホームページ作成をご依頼いただいた教室・スタジオが対象です。HPのご契約が続く間、ずっと無料です。金額はすべて税込です。<br>※ 特別な機能（予約システムなど）をご希望の場合は、内容に応じてご相談となります。</p>
   </div>
 </section>
 
@@ -649,6 +703,7 @@ img{max-width:100%}
       <details><summary>サークルや個人の先生でも依頼できますか？</summary><div class="ans">はい。ダンス教室・スタジオ・ショップのほか、サークルや個人で教えている先生からのご相談もお受けしています。</div></details>
       <details><summary>兵庫県外の教室ですが、依頼できますか？</summary><div class="ans">ホームページ作成は県外からのご依頼も可能です。広告枠の掲載は兵庫県内の事業者が対象です。</div></details>
       <details><summary>完成後に内容を変えたくなったら？</summary><div class="ans">レッスン時間や料金などの更新は月額料金の中で代行します。大幅な作り直しなどは内容に応じてご相談となります。</div></details>
+      <details><summary>特典の広告カードは、いつまで無料ですか？</summary><div class="ans">2027年3月31日（水）までにホームページ作成をご依頼いただいた教室・スタジオは、<strong>HPのご契約が続く間、ずっと無料</strong>です。4月1日以降のご依頼では、広告カードは月3,300円になります。</div></details>
       <details open><summary>契約期間の縛りはありますか？途中で解約できますか？</summary><div class="ans">契約期間の縛りはありません。<strong>いつでも解約できます。</strong>「まずは試してみたい」という教室も安心してご利用ください。</div></details>
     </div>
   </div>
@@ -665,9 +720,10 @@ img{max-width:100%}
     <div class="final">
       <h2>先生の教室を、<br><em>踊りたい人</em>に見つけてもらいましょう。</h2>
       <p>社交ダンスを始めたいと思った方が、先生の教室に出会えるように。まずはお気軽にご相談ください。教室に合った掲載のしかたを、無料でご提案します。</p>
+      <p class="final-cd deadline-only">広告カードずっと無料の特典は 3月31日（水）まで ／ あと<span data-countdown>--</span>日</p>
       <p style="font-size:15px;color:#fff;margin-bottom:14px"><b>どちらから始めますか？</b></p>
       <div class="choice">
-        <a href="request.html" class="c1" data-cta="final-hp"><b>HP作成から</b><small>初期費用0円・広告カード付き</small></a>
+        <a href="request.html" class="c1" data-cta="final-hp"><b>HP作成から</b><small>初期費用0円・3/31までなら広告カードずっと無料</small></a>
         <a href="request.html" class="c2" data-cta="final-ad"><b>広告掲載から</b><small>HPをお持ちの方・月3,300円</small></a>
       </div>
       <p class="final-sub">相談だけでも歓迎です。契約期間の縛りはなく、いつでも解約できます。そのほかのお問い合わせは<a href="about.html#contact">こちら</a></p>
@@ -677,7 +733,7 @@ img{max-width:100%}
 
 <!-- 追従CTA（スマホのみ） -->
 <div class="sticky-cta" id="sticky">
-  <span>HP作成 <b>初期費用0円</b>・縛りなし<br>まずは無料でご相談</span>
+  <span>HP作成 <b>初期費用0円</b>・縛りなし<br><span class="deadline-only">広告カード無料は<b>3/31まで</b></span></span>
   <a href="request.html" data-cta="sticky">相談する →</a>
 </div>
 
@@ -714,6 +770,15 @@ img{max-width:100%}
     li.addEventListener('click',t);
     li.addEventListener('keydown',function(e){if(e.key===' '||e.key==='Enter'){e.preventDefault();t();}});
   });
+})();
+
+// 締切までの残り日数（日本時間 2027年3月31日 23:59:59 まで）。過ぎたら締切関連の表示を消す
+(function(){
+  var end=new Date('2027-03-31T23:59:59+09:00').getTime();
+  var left=end-Date.now();
+  if(left<0){document.querySelectorAll('.deadline-only').forEach(function(e){e.style.display='none'});return;}
+  var days=Math.ceil(left/86400000);
+  document.querySelectorAll('[data-countdown]').forEach(function(e){e.textContent=days});
 })();
 
 // スクロールでフェードイン
