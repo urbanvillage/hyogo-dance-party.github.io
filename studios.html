@@ -76,24 +76,20 @@ a{color:var(--teal)}
 .area-head h2{font-family:'Noto Serif JP',serif;font-size:20px;font-weight:700}
 .area-head .en{font-family:var(--ff-serif);font-style:italic;color:var(--gold);font-size:14px}
 .area-head .cities{font-size:12px;color:var(--ink3);margin-left:auto}
+@media(max-width:600px){.area-head{flex-wrap:wrap}.area-head h2{white-space:nowrap}.area-head .cities{margin-left:0;width:100%}}
 
-/* カード */
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:14px}
+/* ピックアップ枠（神戸市内トップ） */
+.pick-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:16px}
+@media(max-width:900px){.pick-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:600px){.pick-grid{grid-template-columns:1fr}.ad-slot+.ad-slot{display:none}}
 .card{background:var(--card-bg);border:1px solid var(--border);border-radius:var(--radius);padding:16px 18px;display:flex;flex-direction:column;gap:8px;position:relative;transition:box-shadow .18s,border-color .18s}
 .card:hover{box-shadow:0 4px 18px rgba(0,0,0,.07);border-color:var(--gold)}
-.card::before{content:'';position:absolute;left:0;top:12px;bottom:12px;width:3px;border-radius:99px;background:var(--border)}
-.card.t-studio::before{background:var(--gold)}
-.card.t-circle::before{background:var(--teal)}
-.card.t-hall::before{background:#8A6BB8}
+.card::before{content:'';position:absolute;left:0;top:12px;bottom:12px;width:3px;border-radius:99px;background:var(--gold)}
 .tags{display:flex;gap:5px;flex-wrap:wrap}
 .tag{font-size:10px;font-weight:500;padding:1px 8px;border-radius:99px;letter-spacing:.03em}
 .tag-studio{background:var(--gold-l);color:#7A5C1E}
-.tag-circle{background:var(--teal-l);color:var(--teal)}
-.tag-hall{background:#EEE8F7;color:#5B4386}
 .tag-city{background:var(--bg2);color:var(--ink2)}
 .tag-trial{background:#FEF9EC;color:#92620A;border:1px solid #EDD99A}
-.tag-member{background:var(--red-l);color:var(--red);border:1px solid #F5C6C6}
-.tag-unv{background:#F4F4F4;color:#888;border:1px dashed #ccc}
 .c-name{font-size:16px;font-weight:700;line-height:1.4}
 .c-desc{font-size:13px;color:var(--ink2)}
 .c-meta{list-style:none;font-size:12px;color:var(--ink2);display:flex;flex-direction:column;gap:3px}
@@ -104,7 +100,29 @@ a{color:var(--teal)}
 .c-btn{font-size:12px;text-decoration:none;padding:6px 14px;border-radius:6px;font-weight:500}
 .c-btn-web{background:var(--ink);color:#fff}
 .c-btn-tel{background:var(--bg2);color:var(--ink);border:1px solid var(--border)}
-.c-btn-party{background:var(--gold-l);color:#7A5C1E}
+.ad-slot{min-height:200px;border:2px dashed var(--border);border-radius:var(--radius);background:repeating-linear-gradient(135deg,#FDFCF8 0 12px,#F7F4EC 12px 24px);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:22px 18px;gap:6px;text-decoration:none;color:var(--ink2);transition:border-color .15s}
+.ad-slot:hover{border-color:var(--gold)}
+.ad-slot .slot-en{font-family:var(--ff-serif);font-style:italic;color:var(--gold);font-size:13px;letter-spacing:.08em}
+.ad-slot .slot-ttl{font-size:15px;font-weight:700;color:var(--ink)}
+.ad-slot .slot-txt{font-size:12px;line-height:1.7}
+.ad-slot .slot-btn{margin-top:6px;font-size:12px;background:var(--ink);color:#fff;padding:6px 16px;border-radius:99px}
+
+/* テキスト一覧 */
+.tlist{width:100%;border-collapse:collapse;background:var(--card-bg);border:1px solid var(--border);border-radius:var(--radius);overflow:hidden;font-size:13px}
+.tlist th{background:var(--bg2);color:var(--ink3);font-weight:500;font-size:11px;letter-spacing:.06em;text-align:left;padding:8px 14px}
+.tlist td{padding:9px 14px;border-top:1px solid var(--bg2);vertical-align:top;color:var(--ink2)}
+.tlist td.nm{color:var(--ink);font-weight:500}
+.tlist .kind{font-size:10px;color:var(--ink3);margin-left:6px;font-weight:400}
+.tlist .note{font-size:10px;color:var(--ink3)}
+.tlist a{color:var(--teal)}
+.tlist col.c1{width:34%}.tlist col.c2{width:40%}.tlist col.c3{width:26%}
+@media(max-width:700px){
+  .tlist thead{display:none}
+  .tlist,.tlist tbody,.tlist tr,.tlist td{display:block;width:100%}
+  .tlist tr{border-top:1px solid var(--border);padding:8px 0}
+  .tlist td{border:none;padding:2px 14px}
+  .tlist td[data-l]::before{content:attr(data-l)'：';color:var(--ink3);font-size:11px}
+}
 .empty{text-align:center;padding:40px;color:var(--ink3);background:var(--card-bg);border:1px dashed var(--border);border-radius:var(--radius)}
 
 /* 掲載依頼 */
@@ -165,9 +183,8 @@ a{color:var(--teal)}
     <strong>ご利用にあたって</strong>
     <ul>
       <li>掲載内容は、各教室・サークルの公式サイトや紹介サイトなど、<strong>ウェブ上の公開情報をもとに作成</strong>しています（2026年12月時点）。レッスン内容・料金・所在地などは変わっている場合があります。</li>
-      <li><span class="tag tag-unv">情報未確認</span> の付いた掲載先は、最新の活動状況を確認できていません。必ずリンク先や電話で事前にご確認ください。</li>
+      <li>「（情報未確認）」と記した掲載先は、最新の活動状況を確認できていません。必ずリンク先や電話で事前にご確認ください。</li>
       <li>サークルの中には<strong>会員のみ参加できるもの</strong>や、見学・入会に事前の問い合わせが必要なものがあります。また、<strong>連絡先が登録されていないサークル</strong>もあります。</li>
-      <li>サークルの連絡先は、<a href="https://tatsumi-n.private.coocan.jp/CercleInfo.htm" target="_blank" rel="noopener">奴賀ダンスパーティ情報（サークル連絡先）</a>の掲載内容をもとにしています（連絡先の出典）。カッコ内は担当者のお名前です。お電話は常識的な時間帯にお願いします。</li>
     </ul>
   </div>
 
@@ -190,8 +207,7 @@ a{color:var(--teal)}
       <button class="f-btn" data-type="hall">ダンスホール・練習場</button>
     </div>
     <div class="f-row">
-      <input type="search" class="f-search" id="q" placeholder="教室名・市区町村・駅名で検索（例：塚口、須磨）" aria-label="キーワード検索">
-      <label class="f-check"><input type="checkbox" id="trial-only"> 体験・見学ありのみ</label>
+      <input type="search" class="f-search" id="q" placeholder="名称・市区町村・住所で検索（例：塚口、須磨）" aria-label="キーワード検索">
       <span class="f-count" id="count"></span>
     </div>
   </div>
@@ -241,10 +257,6 @@ a{color:var(--teal)}
 ────────────────────────────────────────────── */
 const DATA = [
   /* ── 神戸市内 ── */
-  {area:'kobe',type:'studio',name:'ダンス教室ソシエテエレガン',city:'神戸市中央区',
-   addr:'三宮センタープラザ西館5階',access:'三宮駅周辺',tel:'078-391-2565',
-   url:'https://societeelegante.wixsite.com/mysite',trial:true,
-   desc:'初心者から経験者まで。スタンダード・ラテン各種目に対応。見学・相談歓迎。'},
   {area:'kobe',type:'studio',name:'ダンシングスタジオT2',city:'神戸市兵庫区',
    addr:'駅南通1-2-3 2F',access:'JR兵庫駅 徒歩2分',tel:'078-651-1121',
    url:'http://www.dancingstudio-t2.jp/',trial:true,
@@ -269,6 +281,9 @@ const DATA = [
    addr:'深田町4-1-45 PORTA六甲道4F',access:'JR六甲道・阪神新在家・阪急六甲',tel:'078-843-1055',
    url:'https://yukimuradance.jimdofree.com/',trial:true,
    desc:'プライベートレッスン・グループレッスンあり。期間限定の無料体験レッスンの案内あり。月〜金 12:00〜22:00、土・祝 12:00〜18:00、日曜定休。'},
+  {area:'kobe',type:'studio',name:'ダンススタジオいつき',city:'神戸市',
+   addr:'',access:'',tel:'',url:'http://www.dance-studio-itsuki.net/',trial:true,
+   desc:'無料体験レッスン（グループレッスン）・無料見学の案内あり。所在地はリンク先でご確認ください。'},
   {area:'kobe',type:'studio',name:'クニヒロダンススタジオ',city:'神戸市',
    url:'http://www.kunihirodance.com/index.html',unverified:true},
   {area:'kobe',type:'studio',name:'濱田哲平ダンススタジオ',city:'神戸市',
@@ -291,19 +306,19 @@ const DATA = [
    url:'http://www.artdance.jp/',unverified:true},
   {area:'kobe',type:'hall',name:'ダンススタジオ・カーニバル',city:'神戸市中央区',
    url:'http://www.dance-carnival.com/',unverified:true},
-  {area:'kobe',type:'circle',name:'神戸YMCA社交ダンスクラブ',tels:[['090-1139-4871', '徐'], ['090-3996-1328', '北']],city:'神戸市',
+  {area:'kobe',type:'circle',name:'神戸YMCA社交ダンスクラブ',city:'神戸市',
    addr:'練習会場：新開地アートひろば・湊川ホール ほか',access:'主に土曜日に練習',
    url:'https://so7348.wixsite.com/kobeymcadance',
    desc:'クラブ員募集中。練習日程・会費はリンク先でご確認ください。'},
   {area:'kobe',type:'circle',name:'サークル六甲',city:'神戸市中央区',
    addr:'活動会場：神戸中央区文化センター',member:true,party:true,
    desc:'年忘れパーティーなどを主催。連絡先未登録のため、入会・参加条件はパーティー情報から主催者へお問い合わせください。'},
-  {area:'kobe',type:'circle',name:'迎賓館グループ',tels:[['090-8215-0965', '矢持']],city:'神戸市中央区',
+  {area:'kobe',type:'circle',name:'迎賓館グループ',city:'神戸市中央区',
    addr:'活動会場：神戸中央区文化センター',member:true,party:true,
-   desc:'クリスマス・年忘れパーティーなどを主催。'},
-  {area:'kobe',type:'circle',name:'青い鳥',tels:[['078-811-2487', '北野']],city:'神戸市中央区',
+   desc:'クリスマス・年忘れパーティーなどを主催。連絡先未登録。'},
+  {area:'kobe',type:'circle',name:'青い鳥',city:'神戸市中央区',
    addr:'活動会場：神戸中央区文化センター',member:true,party:true,
-   desc:'抽選会付きパーティーなどを主催。'},
+   desc:'抽選会付きパーティーなどを主催。連絡先未登録。'},
   {area:'kobe',type:'circle',name:'花＆はな',city:'神戸市',
    addr:'活動会場：三宮クレアホール・スリーセブン',member:true,party:true,
    desc:'定期パーティーを主催。連絡先未登録。'},
@@ -339,9 +354,9 @@ const DATA = [
    url:'https://www.studio-do.info/',unverified:true},
   {area:'hanshin',type:'circle',name:'パパイヤ',city:'西宮市',
    url:'http://papayadance.club/index.html',unverified:true},
-  {area:'hanshin',type:'circle',name:'スマイルサークル・フレンズサークル',tels:[['090-3706-6926', 'スマイル（尼崎）加茂'], ['090-9118-7213', 'フレンズ 鳴海']],city:'尼崎市',
+  {area:'hanshin',type:'circle',name:'スマイルサークル・フレンズサークル',city:'尼崎市',
    addr:'活動会場：サンシビック尼崎',member:true,party:true,
-   desc:'サンシビック尼崎での定期パーティーを主催。'},
+   desc:'サンシビック尼崎での定期パーティーを主催。連絡先未登録。'},
 
   /* ── 三田・北摂 ── */
   {area:'sanda',type:'studio',name:'ダンスガーデンG・O',city:'川西市',
@@ -351,20 +366,20 @@ const DATA = [
   {area:'sanda',type:'studio',name:'カルチャースタジオ キワリ',city:'三田市',
    member:true,party:true,
    desc:'合同パーティーなどを主催。教室の詳細はパーティー情報から主催者へお問い合わせください。'},
-  {area:'sanda',type:'circle',name:'三田社交ダンス同好会',tels:[['090-8215-0965', '矢持']],city:'三田市',
+  {area:'sanda',type:'circle',name:'三田社交ダンス同好会',city:'三田市',
    addr:'活動会場：三田市広野市民センター',member:true,party:true,
    url:'http://www.eonet.ne.jp/~dance-party/',
    desc:'広野市民センターでの定期パーティー・年忘れパーティーなどを主催。'},
-  {area:'sanda',type:'circle',name:'愛メロディー',tels:[['090-8215-0965', '矢持']],city:'三田市',
+  {area:'sanda',type:'circle',name:'愛メロディー',city:'三田市',
    addr:'活動会場：三田市広野市民センター',member:true,party:true,
    desc:'クリスマスパーティーなどを主催。'},
-  {area:'sanda',type:'circle',name:'ダンシングJOY',tels:[['090-8215-0965', '矢持']],city:'三田市',
+  {area:'sanda',type:'circle',name:'ダンシングJOY',city:'三田市',
    url:'https://peraichi.com/landing_pages/view/gy9vi',unverified:true},
-  {area:'sanda',type:'circle',name:'猪名川社交ダンス倶楽部',tels:[['090-5168-9567', '長井']],city:'猪名川町',
+  {area:'sanda',type:'circle',name:'猪名川社交ダンス倶楽部',city:'猪名川町',
    addr:'活動会場：猪名川町内の公民館',
    url:'https://tatsumi-n.private.coocan.jp/Inagawa_HP/Top.html',
    desc:'会員募集中。活動日などはリンク先でご確認ください。'},
-  {area:'sanda',type:'circle',name:'日生社交ダンス愛好会',tels:[['090-5168-9567', '長井']],city:'猪名川町',
+  {area:'sanda',type:'circle',name:'日生社交ダンス愛好会',city:'猪名川町',
    addr:'活動会場：日生公民館',member:true,party:true,
    desc:'日生公民館でのダンスパーティーを主催。'},
 
@@ -405,46 +420,47 @@ const AREAS = {
 };
 const TYPES = {studio:'ダンス教室',circle:'サークル・団体',hall:'ダンスホール・練習場'};
 
-let state = {area:'all',type:'all',q:'',trial:false};
+let state = {area:'all',type:'all',q:''};
 
 function esc(s){return String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
 
-function card(d){
-  const tags = [
-    `<span class="tag tag-${d.type}">${TYPES[d.type]}</span>`,
-    `<span class="tag tag-city">${esc(d.city)}</span>`,
-    d.trial ? '<span class="tag tag-trial">体験・見学あり</span>' : '',
-    d.member ? '<span class="tag tag-member">会員制・要問い合わせ</span>' : '',
-    d.unverified ? '<span class="tag tag-unv">情報未確認</span>' : ''
-  ].join('');
-  const meta = [];
-  if(d.addr)   meta.push(`<li><span class="ic">📍</span>${esc(d.addr)}</li>`);
-  if(d.access) meta.push(`<li><span class="ic">🚉</span>${esc(d.access)}</li>`);
-  if(d.tel)    meta.push(`<li><span class="ic">📞</span><a href="tel:${d.tel.replace(/-/g,'')}">${esc(d.tel)}</a></li>`);
-  (d.tels||[]).forEach(t=>meta.push(`<li><span class="ic">📞</span><a href="tel:${t[0].replace(/-/g,'')}">${esc(t[0])}</a>（${esc(t[1])}）</li>`));
-  const desc = d.unverified && !d.desc
-    ? '最新の活動状況・所在地を確認できていません。リンク先でご確認ください。'
-    : esc(d.desc);
-  const acts = [];
-  if(d.url) acts.push(`<a class="c-btn c-btn-web" href="${esc(d.url)}" target="_blank" rel="noopener">ホームページ →</a>`);
-  if(d.tel) acts.push(`<a class="c-btn c-btn-tel" href="tel:${d.tel.replace(/-/g,'')}">電話する</a>`);
-  if(d.tels&&d.tels.length===1) acts.push(`<a class="c-btn c-btn-tel" href="tel:${d.tels[0][0].replace(/-/g,'')}">電話する</a>`);
-  if(d.party) acts.push(`<a class="c-btn c-btn-party" href="index.html#party-list">パーティー情報</a>`);
-  return `<article class="card t-${d.type}">
-    <div class="tags">${tags}</div>
-    <h3 class="c-name">${esc(d.name)}</h3>
-    ${desc ? `<p class="c-desc">${desc}</p>` : ''}
-    ${meta.length ? `<ul class="c-meta">${meta.join('')}</ul>` : ''}
-    ${acts.length ? `<div class="c-actions">${acts.join('')}</div>` : ''}
-  </article>`;
+function row(d){
+  const notes=[];
+  if(d.member) notes.push('会員制・要問い合わせ');
+  if(d.unverified) notes.push('情報未確認');
+  const name = `${esc(d.name)}<span class="kind">${TYPES[d.type]}</span>${notes.length?`<div class="note">（${notes.join('／')}）</div>`:''}`;
+  const place = esc(d.city) + (d.addr ? ' ' + esc(d.addr) : '');
+  let contact;
+  if(d.tel) contact = `<a href="tel:${d.tel.replace(/-/g,'')}">${esc(d.tel)}</a>`;
+  else if(d.url) contact = `<a href="${esc(d.url)}" target="_blank" rel="noopener">ホームページ</a>`;
+  else if(d.party) contact = `未登録（<a href="index.html#party-list">パーティー情報</a>）`;
+  else contact = '未登録';
+  return `<tr><td class="nm" data-l="名称">${name}</td><td data-l="所在地">${place}</td><td data-l="連絡先">${contact}</td></tr>`;
 }
+
+const PICK = `<div class="pick-grid">
+  <article class="card">
+    <div class="tags"><span class="tag tag-studio">ダンス教室</span><span class="tag tag-city">神戸市中央区</span><span class="tag tag-trial">体験・見学あり</span></div>
+    <h3 class="c-name">ダンス教室ソシエテエレガン</h3>
+    <p class="c-desc">初心者から経験者まで。スタンダード・ラテン各種目に対応。見学・相談歓迎。</p>
+    <ul class="c-meta">
+      <li><span class="ic">📍</span><a href="https://maps.app.goo.gl/5LNnWi9U1c1sXz6G7" target="_blank" rel="noopener" style="text-decoration:none">三宮センタープラザ西館5階</a></li>
+      <li><span class="ic">🚉</span>三宮駅周辺</li>
+      <li><span class="ic">📞</span><a href="tel:0783912565">078-391-2565</a></li>
+    </ul>
+    <div class="c-actions">
+      <a class="c-btn c-btn-web" href="https://societeelegante.wixsite.com/mysite" target="_blank" rel="noopener">ホームページ →</a>
+      <a class="c-btn c-btn-tel" href="tel:0783912565">電話する</a>
+    </div>
+  </article>
+  ${'<a class="ad-slot" href="request.html"><span class="slot-en">Advertising Space</span><span class="slot-ttl">掲載教室 広告枠</span><span class="slot-txt">あなたの教室・スタジオを<br>この枠でご紹介しませんか？</span><span class="slot-btn">広告掲載のお問い合わせ →</span></a>'.repeat(2)}
+</div>`;
 
 function match(d){
   if(state.area!=='all' && d.area!==state.area) return false;
   if(state.type!=='all' && d.type!==state.type) return false;
-  if(state.trial && !d.trial) return false;
   if(state.q){
-    const hay = [d.name,d.city,d.addr,d.access,d.desc].join(' ').toLowerCase();
+    const hay = [d.name,d.city,d.addr,d.access].join(' ').toLowerCase();
     if(!hay.includes(state.q.toLowerCase())) return false;
   }
   return true;
@@ -453,16 +469,19 @@ function match(d){
 function render(){
   const list = document.getElementById('list');
   const hits = DATA.filter(match);
-  // 確認済みを先に、未確認を後に
   const order = d => (d.unverified?1:0);
   let html = '';
   Object.keys(AREAS).forEach(a=>{
     const items = hits.filter(d=>d.area===a).sort((x,y)=>order(x)-order(y));
-    if(!items.length) return;
+    const showPick = a==='kobe' && (state.area==='all'||state.area==='kobe') && (state.type==='all'||state.type==='studio') && !state.q;
+    if(!items.length && !showPick) return;
     const A = AREAS[a];
     html += `<section class="area-block" id="area-${a}">
       <div class="area-head"><h2>${A.name}</h2><span class="en">${A.en}</span><span class="cities">${A.cities}</span></div>
-      <div class="grid">${items.map(card).join('')}</div></section>`;
+      ${showPick?PICK:''}
+      ${items.length?`<table class="tlist"><colgroup><col class="c1"><col class="c2"><col class="c3"></colgroup>
+      <thead><tr><th>名称</th><th>所在地</th><th>連絡先</th></tr></thead>
+      <tbody>${items.map(row).join('')}</tbody></table>`:''}</section>`;
   });
   list.innerHTML = html || '<div class="empty">条件に合う教室・サークルが見つかりませんでした。条件を変えてお試しください。</div>';
   document.getElementById('count').textContent = hits.length + '件';
@@ -486,7 +505,6 @@ document.getElementById('type-filters').addEventListener('click',e=>{
   b.classList.add('active'); state.type=b.dataset.type; render();
 });
 document.getElementById('q').addEventListener('input',e=>{state.q=e.target.value.trim(); render();});
-document.getElementById('trial-only').addEventListener('change',e=>{state.trial=e.target.checked; render();});
 
 // URLの #kobe などで初期エリアを指定可能（例：studios.html#hanshin）
 const h = location.hash.replace('#','');
