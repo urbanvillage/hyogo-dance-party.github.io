@@ -1,10 +1,5 @@
 {
  "rows": {
-  "amagasaki-chuo|2026-12-22|グリーンピース": {
-   "time": "13:00〜16:30",
-   "fee": "500円",
-   "missing": 0
-  },
   "amagasaki-chuo|2026-12-27|グリーンピース": {
    "time": "13:00〜16:30",
    "fee": "700円",
@@ -260,11 +255,6 @@
    "fee": "500円",
    "missing": 0
   },
-  "kobe-chuo|2026-12-22|ステップ神戸": {
-   "time": "13:00〜16:30",
-   "fee": "900円",
-   "missing": 0
-  },
   "kobe-chuo|2026-12-23|ひとみ": {
    "time": "13:00〜16:30",
    "fee": "900円",
@@ -438,11 +428,6 @@
   "okubo-shimin|2027-03-07|あいみひまわり": {
    "time": "13:00〜15:30",
    "fee": "600円",
-   "missing": 0
-  },
-  "sannomiya-crea|2026-12-22|ラビットダンサーズ": {
-   "time": "13:00〜16:30",
-   "fee": "1,000円",
    "missing": 0
   },
   "sannomiya-crea|2026-12-23|かりん": {
@@ -737,5 +722,7 @@
   }
  },
  "last_count": 167,
- "reported": []
+ "reported": [
+  "https://tatsumi-n.private.coocan.jp/PartySch1.htm を取得できません: 403 Client Error: Forbidden for url: https://tatsumi-n.private.coocan.jp/PartySch1.htm"
+ ]
 }
