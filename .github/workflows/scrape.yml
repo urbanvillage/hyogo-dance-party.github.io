@@ -2,12 +2,18 @@ name: Hyogo Dance Info Scraper
 
 on:
   schedule:
-    - cron: '0 0 * * *'
+    # 毎日 0:17（日本時間）。混雑で数時間遅れることがありますが、朝までには終わります
+    - cron: '17 15 * * *'
   workflow_dispatch:
+
+concurrency:
+  group: site-update
+  cancel-in-progress: false
 
 jobs:
   scrape:
     runs-on: ubuntu-latest
+    timeout-minutes: 20
     permissions:
       contents: write
 
@@ -23,7 +29,26 @@ jobs:
       - name: Install dependencies
         run: pip install requests beautifulsoup4
 
+      # 終了分の削除・新着の追加（index / venues / calendar を書き換え）
+      - name: Update site
+        id: update
+        env:
+          GMAIL_USER: ${{ secrets.GMAIL_USER }}
+          GMAIL_PASS: ${{ secrets.GMAIL_PASS }}
+        run: python3 auto_update.py
+
+      - name: Commit site
+        run: |
+          git config --local user.email "github-actions[bot]@users.noreply.github.com"
+          git config --local user.name "GitHub Actions Bot"
+          git add index.html venues.html calendar.html auto_state.json
+          git diff --staged --quiet || git commit -m "Auto update $(TZ=Asia/Tokyo date '+%Y-%m-%d %H:%M')"
+          git pull --rebase
+          git push
+
+      # 従来の収集（JDSF兵庫・神戸YMCAなど。スプレッドシートとメールへの通知のみ）
       - name: Run scraper
+        continue-on-error: true
         env:
           GMAIL_USER:       ${{ secrets.GMAIL_USER }}
           GMAIL_PASS:       ${{ secrets.GMAIL_PASS }}
@@ -33,10 +58,16 @@ jobs:
           GS_SHEET_NAME:    ${{ secrets.GS_SHEET_NAME }}
         run: python3 hyogo_dance_scraper.py
 
-      - name: Commit results
+      - name: Commit scraper results
         run: |
-          git config --local user.email "github-actions[bot]@users.noreply.github.com"
-          git config --local user.name "GitHub Actions Bot"
           git add scraped_result.json known_parties.json || true
           git diff --staged --quiet || git commit -m "Auto scrape $(date '+%Y-%m-%d %H:%M')"
-          git push || true
+          git pull --rebase
+          git push
+
+      # 情報源を読めなかった日は「失敗」にして、GitHubからメールで知らせる
+      - name: Report source errors
+        if: steps.update.outputs.failed == 'true'
+        run: |
+          echo "情報源を読み取れませんでした。実行結果の概要（Summary）をご確認ください。"
+          exit 1
