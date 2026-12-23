@@ -80,11 +80,6 @@
    "fee": "500円",
    "missing": 0
   },
-  "amagasaki-suncivic|2026-12-23|スマイル": {
-   "time": "13:00〜16:30",
-   "fee": "800円",
-   "missing": 0
-  },
   "amagasaki-suncivic|2027-01-05|スマイル": {
    "time": "13:00〜16:30",
    "fee": "800円",
@@ -210,6 +205,11 @@
    "fee": "1,000円",
    "missing": 0
   },
+  "hirono-sanda|2027-01-31|スマイル三田": {
+   "time": "13:00〜16:00",
+   "fee": "1,000円",
+   "missing": 0
+  },
   "hirono-sanda|2027-02-07|愛メロディー": {
    "time": "13:00〜16:00",
    "fee": "1,000円",
@@ -235,6 +235,11 @@
    "fee": "1,000円",
    "missing": 0
   },
+  "hirono-sanda|2027-03-21|スマイル三田": {
+   "time": "13:00〜16:00",
+   "fee": "1,000円",
+   "missing": 0
+  },
   "inagawa|2026-12-26|日生社交ダンス愛好会": {
    "time": "13:00〜15:45",
    "fee": "500円",
@@ -253,11 +258,6 @@
   "inagawa|2027-03-27|日生社交ダンス愛好会": {
    "time": "13:10〜15:45",
    "fee": "500円",
-   "missing": 0
-  },
-  "kobe-chuo|2026-12-23|ひとみ": {
-   "time": "13:00〜16:30",
-   "fee": "900円",
    "missing": 0
   },
   "kobe-chuo|2026-12-24|ハーモニー": {
@@ -413,7 +413,7 @@
   "okubo-shimin|2027-01-23|あいみひまわり": {
    "time": "13:00〜15:30",
    "fee": "600円",
-   "missing": 0
+   "missing": 1
   },
   "okubo-shimin|2027-01-31|あいみひまわり": {
    "time": "13:00〜15:30",
@@ -428,11 +428,6 @@
   "okubo-shimin|2027-03-07|あいみひまわり": {
    "time": "13:00〜15:30",
    "fee": "600円",
-   "missing": 0
-  },
-  "sannomiya-crea|2026-12-23|かりん": {
-   "time": "13:00〜16:30",
-   "fee": "1,000円",
    "missing": 0
   },
   "sannomiya-crea|2026-12-24|ボールルーム神戸": {
@@ -721,8 +716,8 @@
    "missing": 0
   }
  },
- "last_count": 167,
+ "last_count": 162,
  "reported": [
-  "https://tatsumi-n.private.coocan.jp/PartySch1.htm を取得できません: 403 Client Error: Forbidden for url: https://tatsumi-n.private.coocan.jp/PartySch1.htm"
+  "主催者名がない: ・1月3日(日) 11:00~16:00  \\16,000 (12/24まで)（その他）"
  ]
 }
