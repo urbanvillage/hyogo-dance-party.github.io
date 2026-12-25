@@ -130,6 +130,8 @@ body{
   transition:opacity .15s;white-space:nowrap;
 }
 .btn-primary:hover{opacity:.85}
+.btn-first{display:inline-flex;align-items:center;background:#fff;color:var(--ink);border-radius:99px;padding:12px 24px;font-size:14px;font-weight:500;text-decoration:none;transition:opacity .15s}
+.btn-first:hover{opacity:.85}
 .btn-ghost{
   color:rgba(255,255,255,.8);text-decoration:none;
   font-size:13px;display:inline-flex;align-items:center;gap:5px;
@@ -467,6 +469,7 @@ body{
   .hero-desc{font-size:13px;margin-bottom:20px}
   .hero-cta .btn-ghost{display:none}
   .btn-primary{font-size:13px;padding:10px 20px}
+  .hero-cta .btn-primary,.hero-cta .btn-first{width:100%;justify-content:center;min-height:48px;font-size:15px}
 
   /* ピックアップ */
   .pickup{padding:10px 16px}
@@ -745,7 +748,7 @@ body{
       <a href="venues.html" class="nav-hide">会場別一覧</a>
       <a href="competitions.html" class="nav-hide">競技会</a>
       <a href="studios.html" class="nav-hide">教室・サークル</a>
-      <a href="beginner.html" class="nav-hide">はじめての方へ</a>
+      <a href="beginner.html" class="nav-hide">社交ダンスが初めての方へ</a>
       <a href="request.html" class="nav-hide nav-wide">HP作成・リンク依頼</a>
       <a href="about.html" class="nav-hide nav-wide">このサイトについて</a>
       <a href="submit.html" class="btn-post">＋ パーティーを掲載する</a>
@@ -768,6 +771,7 @@ body{
         <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
         パーティーを探す
       </a>
+      <a href="beginner.html" class="btn-first">社交ダンスが初めての方へ</a>
       <a href="submit.html" class="btn-ghost">
         掲載申請はこちら →
       </a>
@@ -1810,6 +1814,37 @@ body{
       </div>
     </div>
 
+    <!-- 姉妹サイト PROMENADE への案内 -->
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poiret+One&text=PROMENADE&display=swap">
+    <style>
+    .pmn{display:grid;grid-template-columns:1fr 38%;margin-top:16px;background:#98122A;color:#fff;border-radius:var(--radius);overflow:hidden;min-height:270px}
+    .pmn-t{padding:26px 24px;align-self:center}
+    .pmn-s{font-size:12px;line-height:1.6}
+    .pmn-n{display:block;font:400 clamp(30px,5.4vw,46px)/1.2 'Poiret One','Noto Sans JP',sans-serif;color:#fff;text-decoration:none;margin:4px 0 10px}
+    .pmn-d{font-size:14px;line-height:1.8;margin-bottom:14px}
+    .pmn-l{display:flex;flex-wrap:wrap;gap:4px 18px;margin-bottom:18px;font-size:13px}
+    .pmn-l a{color:#fff;text-underline-offset:4px;padding:4px 0}
+    .pmn-b{display:inline-block;background:#fff;color:#98122A;text-decoration:none;font-size:14px;font-weight:500;padding:12px 20px}
+    .pmn-b:hover{opacity:.88}
+    .pmn-i{position:relative;overflow:hidden}
+    .pmn-i img{position:absolute;top:18px;left:50%;transform:translateX(-50%);height:175%;width:auto;max-width:none}
+    @media(max-width:600px){.pmn{grid-template-columns:1fr 32%}.pmn-t{padding:22px 4px 22px 18px}}
+    </style>
+    <section class="pmn" aria-label="姉妹サイトの案内">
+      <div class="pmn-t">
+        <p class="pmn-s">姉妹サイト（広告を含みます）</p>
+        <a class="pmn-n" href="https://urbanvillage.github.io/promenade/">PROMENADE</a>
+        <p class="pmn-d">社交ダンスの靴・衣装・小物の選び方ガイド。初めての1足や、パーティーの服装に迷ったらどうぞ。</p>
+        <div class="pmn-l">
+          <a href="https://urbanvillage.github.io/promenade/column-shoes.html">シューズの選び方</a>
+          <a href="https://urbanvillage.github.io/promenade/column-party.html">パーティーの服装</a>
+          <a href="https://urbanvillage.github.io/promenade/prepare.html">持ち物リスト</a>
+        </div>
+        <a class="pmn-b" href="https://urbanvillage.github.io/promenade/">PROMENADEを見る</a>
+      </div>
+      <div class="pmn-i"><img src="https://urbanvillage.github.io/promenade/dress-lat.webp" alt="" loading="lazy"></div>
+    </section>
+
   </main>
 
   <!-- ── サイドバー ──────────────────────────── -->
@@ -2101,9 +2136,10 @@ body{
     <div class="footer-links">
       <a href="competitions.html">競技会</a>
       <a href="studios.html">教室・サークル</a>
-      <a href="beginner.html">はじめての方へ</a>
+      <a href="beginner.html">社交ダンスが初めての方へ</a>
       <a href="standard-style.html">装いガイド（スタンダード）</a>
       <a href="latin-style.html">装いガイド（ラテン）</a>
+      <a href="https://urbanvillage.github.io/promenade/">PROMENADE（靴・衣装・小物の選び方）</a>
       <a href="about.html">このサイトについて</a>
       <a href="submit.html">掲載申請</a>
       <a href="request.html">HP作成・リンク依頼</a>
@@ -2177,5 +2213,6 @@ document.addEventListener('DOMContentLoaded', updateRegionCounts);
   render();
 })();
 </script>
+<script src="menu.js"></script>
 </body>
 </html>

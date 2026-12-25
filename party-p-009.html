@@ -87,6 +87,8 @@ body{background:var(--bg);color:var(--ink);font-family:var(--ff-sans);font-size:
 .info-card:nth-child(2){animation-delay:.05s}
 .info-card:nth-child(3){animation-delay:.1s}
 </style>
+<style>/* 幅が足りないときは、メニューだけを横に送れるようにする */
+@media(max-width:1200px){.header-nav{min-width:0;overflow-x:auto;scrollbar-width:none}.header-nav a{flex-shrink:0;white-space:nowrap}}</style>
 </head>
 <body>
 
@@ -100,7 +102,7 @@ body{background:var(--bg);color:var(--ink);font-family:var(--ff-sans);font-size:
       <a href="index.html" class="nav-hide">パーティー一覧</a>
       <a href="venues.html" class="nav-hide">会場別一覧</a>
       <a href="studios.html" class="nav-hide">教室・サークル</a>
-      <a href="beginner.html" class="nav-hide">はじめての方へ</a>
+      <a href="beginner.html" class="nav-hide">社交ダンスが初めての方へ</a>
       <a href="about.html" class="nav-hide">このサイトについて</a>
       <a href="submit.html" class="btn-post">＋ 掲載申請</a>
     </nav>
@@ -283,5 +285,6 @@ body{background:var(--bg);color:var(--ink);font-family:var(--ff-sans);font-size:
   </div>
 </footer>
 
+<script src="menu.js"></script>
 </body>
 </html>

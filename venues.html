@@ -87,6 +87,8 @@ body{background:var(--bg);color:var(--ink);font-family:var(--ff-sans);font-size:
   .party-table th:nth-child(4),.party-table td:nth-child(4){display:none}
 }
 </style>
+<style>/* 幅が足りないときは、メニューだけを横に送れるようにする */
+@media(max-width:1200px){.header-nav{min-width:0;overflow-x:auto;scrollbar-width:none}.header-nav a{flex-shrink:0;white-space:nowrap}}</style>
 </head>
 <body>
 <header class="site-header">
@@ -96,12 +98,16 @@ body{background:var(--bg);color:var(--ink);font-family:var(--ff-sans);font-size:
       <a href="calendar.html" class="nav-hide">カレンダー</a>
       <a href="index.html" class="nav-hide">パーティー一覧</a>
       <a href="studios.html" class="nav-hide">教室・サークル</a>
-      <a href="beginner.html" class="nav-hide">はじめての方へ</a>
+      <a href="beginner.html" class="nav-hide">社交ダンスが初めての方へ</a>
       <a href="about.html" class="nav-hide">このサイトについて</a>
       <a href="submit.html" class="btn-post">＋ 掲載申請</a>
     </nav>
   </div>
 </header>
+<!-- スマホ用：初心者ページへの案内（上のメニューが隠れる幅でだけ表示） -->
+<style>.first-bar{display:none}@media(max-width:1000px){.first-bar{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:48px;padding:10px 20px;background:#F0E4C0;color:#1C1A14;font-size:15px;font-weight:500;line-height:1.5;text-decoration:none}}</style>
+<a class="first-bar" href="beginner.html"><span>社交ダンスが初めての方へ</span><span aria-hidden="true">→</span></a>
+
 
 <div class="breadcrumb-bar">
   <div class="breadcrumb">
@@ -1543,5 +1549,6 @@ function switchTab(btn, contentId) {
   document.getElementById(contentId).classList.add('active');
 }
 </script>
+<script src="menu.js"></script>
 </body>
 </html>

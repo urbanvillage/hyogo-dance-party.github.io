@@ -183,6 +183,8 @@ ol.plain li::marker{color:var(--gold-d);font-weight:700}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
+<style>/* 幅が足りないときは、メニューだけを横に送れるようにする */
+@media(max-width:1200px){.header-nav{min-width:0;overflow-x:auto;scrollbar-width:none}.header-nav a{flex-shrink:0;white-space:nowrap}}</style>
 </head>
 <body>
 
@@ -194,17 +196,21 @@ ol.plain li::marker{color:var(--gold-d);font-weight:700}
       <a href="index.html" class="nav-hide">パーティー一覧</a>
       <a href="venues.html" class="nav-hide">会場別一覧</a>
       <a href="studios.html" class="nav-hide">教室・サークル</a>
-      <a href="beginner.html" class="nav-hide current">はじめての方へ</a>
+      <a href="beginner.html" class="nav-hide current">社交ダンスが初めての方へ</a>
       <a href="about.html" class="nav-hide">このサイトについて</a>
       <a href="submit.html" class="btn-post">＋ パーティーを掲載する</a>
     </nav>
   </div>
 </header>
+<!-- スマホ用：初心者ページへの案内（上のメニューが隠れる幅でだけ表示） -->
+<style>.first-bar{display:none}@media(max-width:1000px){.first-bar{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:48px;padding:10px 20px;background:#F0E4C0;color:#1C1A14;font-size:15px;font-weight:500;line-height:1.5;text-decoration:none}}</style>
+<a class="first-bar" href="beginner.html"><span>社交ダンスが初めての方へ</span><span aria-hidden="true">→</span></a>
+
 
 <section class="hero">
   <div class="hero-inner">
     <div class="hero-text">
-      <p class="breadcrumb"><a href="index.html">トップ</a> ／ <a href="beginner.html">はじめての方へ</a> ／ 装いガイド スタンダード編</p>
+      <p class="breadcrumb"><a href="index.html">トップ</a> ／ <a href="beginner.html">社交ダンスが初めての方へ</a> ／ 装いガイド スタンダード編</p>
       <h1 class="hero-title"><em>スタンダード</em>の<span>装いガイド</span><br><span>シューズ・ドレス・</span><span>ヘア・メイク</span></h1>
       <p class="hero-desc">ワルツ、タンゴ、スローフォックストロット、クイックステップ、ウィンナワルツ。スタンダード（モダン）種目を踊るときの足元からメイクまでを、女性・男性それぞれ写真とイラストで紹介します。</p>
     </div>
@@ -399,7 +405,7 @@ ol.plain li::marker{color:var(--gold-d);font-weight:700}
     <div class="cta-btns">
       <a href="index.html#party-list" class="btn-primary">パーティー一覧を見る</a>
       <a href="latin-style.html" class="btn-sub">ラテン編を見る</a>
-      <a href="beginner.html" class="btn-sub">はじめての方へ</a>
+      <a href="beginner.html" class="btn-sub">社交ダンスが初めての方へ</a>
       <a href="studios.html" class="btn-sub">教室・サークルを探す</a>
     </div>
   </section>
@@ -410,7 +416,7 @@ ol.plain li::marker{color:var(--gold-d);font-weight:700}
     <div class="footer-logo">兵庫 Dance Party</div>
     <div class="footer-links">
       <a href="studios.html">教室・サークル</a>
-      <a href="beginner.html">はじめての方へ</a>
+      <a href="beginner.html">社交ダンスが初めての方へ</a>
       <a href="about.html">このサイトについて</a>
       <a href="submit.html">掲載申請</a>
       <a href="request.html">HP作成・リンク依頼</a>
@@ -429,5 +435,6 @@ if (AMAZON_TAG) document.querySelectorAll('a[data-amz]').forEach(function (a) {
   if (a.hostname === 'www.amazon.co.jp') a.href += '&tag=' + encodeURIComponent(AMAZON_TAG);
 });
 </script>
+<script src="menu.js"></script>
 </body>
 </html>

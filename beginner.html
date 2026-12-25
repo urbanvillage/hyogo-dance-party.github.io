@@ -221,6 +221,8 @@ a{color:var(--teal)}
   ]
 }
 </script>
+<style>/* 幅が足りないときは、メニューだけを横に送れるようにする */
+@media(max-width:1200px){.header-nav{min-width:0;overflow-x:auto;scrollbar-width:none}.header-nav a{flex-shrink:0;white-space:nowrap}}</style>
 </head>
 <body>
 
@@ -233,7 +235,7 @@ a{color:var(--teal)}
       <a href="index.html" class="nav-hide">パーティー一覧</a>
       <a href="venues.html" class="nav-hide">会場別一覧</a>
       <a href="studios.html" class="nav-hide">教室・サークル</a>
-      <a href="beginner.html" class="nav-hide current">はじめての方へ</a>
+      <a href="beginner.html" class="nav-hide current">社交ダンスが初めての方へ</a>
       <a href="about.html" class="nav-hide">このサイトについて</a>
       <a href="submit.html" class="btn-post">＋ パーティーを掲載する</a>
     </nav>
@@ -243,7 +245,7 @@ a{color:var(--teal)}
 <!-- ── ヒーロー ── -->
 <section class="hero">
   <div class="hero-inner">
-    <p class="breadcrumb"><a href="index.html">トップ</a> ／ はじめての方へ</p>
+    <p class="breadcrumb"><a href="index.html">トップ</a> ／ 社交ダンスが初めての方へ</p>
     <p class="hero-eyebrow">Beginner's Guide</p>
     <h1 class="hero-title">はじめての<em>社交ダンス</em><br>パーティーデビューガイド</h1>
     <p class="hero-desc">「興味はあるけど、何から始めればいいの？」「パーティーって初心者が行っても大丈夫？」——そんな方のために、始め方から当日の流れ、マナー、参加前に確認しておきたいことまでをまとめました。</p>
@@ -540,7 +542,7 @@ a{color:var(--teal)}
     <div class="footer-logo">兵庫 Dance Party</div>
     <div class="footer-links">
       <a href="studios.html">教室・サークル</a>
-      <a href="beginner.html">はじめての方へ</a>
+      <a href="beginner.html">社交ダンスが初めての方へ</a>
       <a href="about.html">このサイトについて</a>
       <a href="submit.html">掲載申請</a>
       <a href="request.html">HP作成・リンク依頼</a>
@@ -550,5 +552,6 @@ a{color:var(--teal)}
   </div>
 </footer>
 
+<script src="menu.js"></script>
 </body>
 </html>

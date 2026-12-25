@@ -301,6 +301,8 @@ img{max-width:100%}
 }
 @media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}.ph-tap::after{animation:none}}
 </style>
+<style>/* 幅が足りないときは、メニューだけを横に送れるようにする */
+@media(max-width:1200px){.header-nav{min-width:0;overflow-x:auto;scrollbar-width:none}.header-nav a{flex-shrink:0;white-space:nowrap}}</style>
 </head>
 <body>
 
@@ -311,7 +313,7 @@ img{max-width:100%}
     <nav class="header-nav">
       <a href="index.html" class="nav-hide">パーティー一覧</a>
       <a href="studios.html" class="nav-hide">教室・サークル</a>
-      <a href="beginner.html" class="nav-hide">はじめての方へ</a>
+      <a href="beginner.html" class="nav-hide">社交ダンスが初めての方へ</a>
       <a href="request.html" class="btn-post">無料で相談する</a>
     </nav>
   </div>
@@ -461,7 +463,7 @@ img{max-width:100%}
       </div>
       <div class="why-card">
         <div class="why-num">02</div>
-        <h3>「はじめての方へ」ページで初心者に直接届く</h3>
+        <h3>「社交ダンスが初めての方へ」ページで初心者に直接届く</h3>
         <p>これから社交ダンスを始める方向けの案内ページに、広告カードを掲載できます。教室を探している人の目にとまる場所です。</p>
       </div>
       <div class="why-card">
@@ -534,7 +536,7 @@ img{max-width:100%}
           </div>
           <div class="ad-card-foot"><span>📍 三宮センタープラザ西館 5階</span><span>TEL: 078-391-2565</span></div>
         </div>
-        <p class="example-cap">「はじめての方へ」ページに掲載中の広告カード</p>
+        <p class="example-cap">「社交ダンスが初めての方へ」ページに掲載中の広告カード</p>
       </div>
       <div class="example-text">
         <h3>先生の教室なら、どんなカードになるでしょう？</h3>
@@ -743,7 +745,7 @@ img{max-width:100%}
     <div class="footer-logo">兵庫 Dance Party</div>
     <div class="footer-links">
       <a href="studios.html">教室・サークル</a>
-      <a href="beginner.html">はじめての方へ</a>
+      <a href="beginner.html">社交ダンスが初めての方へ</a>
       <a href="about.html">このサイトについて</a>
       <a href="submit.html">掲載申請</a>
       <a href="request.html">HP作成・リンク依頼</a>
@@ -805,5 +807,6 @@ document.addEventListener('click',function(e){
   if(a&&typeof gtag==='function'){gtag('event','lp_cta_click',{cta_position:a.getAttribute('data-cta')});}
 });
 </script>
+<script src="menu.js"></script>
 </body>
 </html>
