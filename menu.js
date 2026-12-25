@@ -7,7 +7,8 @@
       ['calendar.html', 'カレンダー'],
       ['venues.html', '会場別一覧'],
       ['studios.html', '教室・サークル'],
-      ['competitions.html', '競技会']
+      ['competitions.html', '競技会'],
+      ['https://urbanvillage.github.io/oosaka-dance-party/', '大阪のパーティー情報']
     ]],
     ['はじめる・準備する', [
       ['beginner.html', '社交ダンスが初めての方へ'],
