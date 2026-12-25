@@ -5,7 +5,10 @@ from email.mime.text import MIMEText
 u, p = os.getenv("GMAIL_USER") or "", os.getenv("GMAIL_PASS") or ""
 yn = lambda b: "はい" if b else "いいえ"
 print("GMAIL_USER がメールアドレスの形:", yn(re.fullmatch(r"[\x21-\x7e]+@[\x21-\x7e]+\.[a-z]+", u)))
-print("GMAIL_PASS がアプリ パスワードの形（英小文字16桁・空白なし）:", yn(re.fullmatch(r"[a-z]{16}", p)))
+q = re.sub(r"\s", "", p)
+print("GMAIL_PASS の状態:", "空（登録されていない）" if not q else "正しい形" if re.fullmatch(r"[a-z]{16}", p) else "空白か改行が混ざっているが、除けば正しい形" if re.fullmatch(r"[a-z]{16}", q)
+      else "桁数がちがう" if re.fullmatch(r"[a-z]+", q) else "英小文字以外の文字が入っている")
+p = q  # 空白が混ざっていても試せるようにする
 m = MIMEText("兵庫ダンスパーティー情報の自動更新から、お知らせメールのテストです。\nこのメールが届いていれば、設定は正しくできています。", "plain", "utf-8")
 m["Subject"] = "【テスト】兵庫ダンスパーティー情報 お知らせメール"; m["From"] = m["To"] = u
 def ssl():  return smtplib.SMTP_SSL("smtp.gmail.com", 465, timeout=30)
