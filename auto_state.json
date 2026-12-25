@@ -175,6 +175,11 @@
    "fee": "500円",
    "missing": 0
   },
+  "ashiya-luna|2027-02-28|ステップ芦屋": {
+   "time": "13:00〜16:00",
+   "fee": "500円",
+   "missing": 0
+  },
   "hirono-sanda|2026-12-27|三田社交ダンス同好会": {
    "time": "13:00〜16:00",
    "fee": "1,000円",
@@ -260,11 +265,6 @@
    "fee": "500円",
    "missing": 0
   },
-  "kobe-chuo|2026-12-25|サークル六甲": {
-   "time": "13:00〜16:30",
-   "fee": "900円",
-   "missing": 0
-  },
   "kobe-chuo|2026-12-27|迎賓館グループ": {
    "time": "11:00〜16:00",
    "fee": "2,000円",
@@ -340,9 +340,44 @@
    "fee": "900円",
    "missing": 0
   },
+  "kobe-chuo|2027-02-05|エレガント": {
+   "time": "13:00〜16:30",
+   "fee": "900円",
+   "missing": 0
+  },
+  "kobe-chuo|2027-02-09|サークル六甲": {
+   "time": "13:00〜16:30",
+   "fee": "900円",
+   "missing": 0
+  },
+  "kobe-chuo|2027-02-12|サークル六甲": {
+   "time": "13:00〜16:30",
+   "fee": "900円",
+   "missing": 0
+  },
+  "kobe-chuo|2027-02-18|ひとみ": {
+   "time": "13:00〜16:30",
+   "fee": "900円",
+   "missing": 0
+  },
+  "kobe-chuo|2027-02-19|エレガント": {
+   "time": "13:00〜16:30",
+   "fee": "900円",
+   "missing": 0
+  },
   "kobe-chuo|2027-02-22|迎賓館グループ": {
    "time": "13:00〜16:30",
    "fee": "1,000円",
+   "missing": 0
+  },
+  "kobe-chuo|2027-02-24|サークル六甲": {
+   "time": "13:00〜16:30",
+   "fee": "900円",
+   "missing": 0
+  },
+  "kobe-chuo|2027-02-25|ハーモニー": {
+   "time": "13:00〜16:30",
+   "fee": "900円",
    "missing": 0
   },
   "kobe-chuo|2027-02-28|迎賓館グループ": {
@@ -380,6 +415,11 @@
    "fee": "700円",
    "missing": 0
   },
+  "nada-bunka|2027-02-11|エレガント": {
+   "time": "13:00〜16:30",
+   "fee": "700円",
+   "missing": 0
+  },
   "nada-bunka|2027-02-13|ひまわり": {
    "time": "13:00〜16:30",
    "fee": "700円",
@@ -408,7 +448,7 @@
   "okubo-shimin|2027-01-23|あいみひまわり": {
    "time": "13:00〜15:30",
    "fee": "600円",
-   "missing": 1
+   "missing": 2
   },
   "okubo-shimin|2027-01-31|あいみひまわり": {
    "time": "13:00〜15:30",
@@ -423,11 +463,6 @@
   "okubo-shimin|2027-03-07|あいみひまわり": {
    "time": "13:00〜15:30",
    "fee": "600円",
-   "missing": 0
-  },
-  "sannomiya-crea|2026-12-25|レッツハッピー": {
-   "time": "13:00〜16:30",
-   "fee": "女性1,100円／男性1,000円",
    "missing": 0
   },
   "sannomiya-crea|2026-12-26|フレッシュ": {
@@ -600,14 +635,29 @@
    "fee": "1,000円",
    "missing": 0
   },
+  "shiawase-no-mura|2027-02-06|オレンジ": {
+   "time": "13:00〜16:00",
+   "fee": "700円",
+   "missing": 0
+  },
   "shiawase-no-mura|2027-02-07|迎賓館グループ": {
    "time": "12:00〜16:00",
    "fee": "1,000円",
    "missing": 0
   },
+  "shiawase-no-mura|2027-02-20|オレンジ": {
+   "time": "13:00〜16:00",
+   "fee": "700円",
+   "missing": 0
+  },
   "shiawase-no-mura|2027-02-21|神戸ダンシングjoy": {
    "time": "13:00〜16:00",
    "fee": "1,000円",
+   "missing": 0
+  },
+  "shiawase-no-mura|2027-02-28|オレンジ": {
+   "time": "13:00〜16:00",
+   "fee": "700円",
    "missing": 0
   },
   "shinkaichi|2026-12-27|神戸ymca": {
@@ -625,12 +675,27 @@
    "fee": "700円",
    "missing": 0
   },
+  "tarumi-suisan|2027-02-21|ckダンス": {
+   "time": "13:00〜16:00",
+   "fee": "700円",
+   "missing": 0
+  },
   "tarumi-taiiku|2027-01-07|垂水ot": {
    "time": "13:00〜16:00",
    "fee": "700円",
    "missing": 0
   },
   "tarumi-taiiku|2027-01-28|垂水ot": {
+   "time": "13:00〜16:00",
+   "fee": "700円",
+   "missing": 0
+  },
+  "tarumi-taiiku|2027-02-04|垂水ot": {
+   "time": "13:00〜16:00",
+   "fee": "700円",
+   "missing": 0
+  },
+  "tarumi-taiiku|2027-02-25|垂水ot": {
    "time": "13:00〜16:00",
    "fee": "700円",
    "missing": 0
@@ -701,8 +766,8 @@
    "missing": 0
   }
  },
- "last_count": 162,
+ "last_count": 172,
  "reported": [
-  "https://tatsumi-n.private.coocan.jp/PartySch1.htm を取得できません: 403 Client Error: Forbidden for url: https://tatsumi-n.private.coocan.jp/PartySch1.htm"
+  "主催者名がない: ・1月3日(日) 11:00~16:00  \\16,000 (12/24まで)（その他）"
  ]
 }
