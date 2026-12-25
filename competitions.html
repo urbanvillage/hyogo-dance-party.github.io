@@ -114,7 +114,7 @@ a{color:var(--teal)}
 .t-hyogo{background:var(--gold-l);color:#6B4E14}
 .t-org{background:var(--teal-l);color:#155E52}
 .t-tent{background:#fff;color:#92620A;border:1px solid #EDD99A}
-.t-soon{background:var(--red-l);color:var(--red)}
+.t-soon{background:var(--red-l);color:var(--red)}.t-new{background:#1F5C4A;color:#fff}
 .ev-name{font-size:16px;font-weight:700;line-height:1.5;margin-bottom:4px}
 .ev-meta{font-size:13px;color:var(--ink2)}
 .ev-meta b{font-weight:500;color:var(--ink3);font-size:12px;margin-right:6px}
@@ -163,7 +163,7 @@ a{color:var(--teal)}
   <div class="notice">
     <strong>出場・観戦の前にご確認ください</strong>
     <ul>
-      <li>各団体の公式サイトの公開情報をもとに作成しています（<strong>2026年12月23日確認</strong>）。日程・会場は変わることがあります。</li>
+      <li>各団体の公式サイトの公開情報をもとに作成しています（<strong id="checked">2026年12月23日確認</strong>）。毎日1回、自動で確認していますが、反映まで日数がかかることや、変更を読み取れないことがあります。</li>
       <li>締切は主催者の締切日です。所属サークルなどを通す場合は、<strong>これより早い締切</strong>が設けられていることがあります。</li>
       <li>開始時間・入場料・出場資格は、必ず公式ページやシラバス（大会要項）でご確認ください。</li>
     </ul>
@@ -173,11 +173,6 @@ a{color:var(--teal)}
     <div class="f-row" id="pref-filters">
       <span class="f-label">開催地</span>
       <button class="f-btn active" data-v="all">すべて</button>
-      <button class="f-btn" data-v="兵庫">兵庫</button>
-      <button class="f-btn" data-v="大阪">大阪</button>
-      <button class="f-btn" data-v="京都">京都</button>
-      <button class="f-btn" data-v="奈良">奈良</button>
-      <button class="f-btn" data-v="会場未定">会場未定</button>
     </div>
     <div class="f-row" id="org-filters">
       <span class="f-label">団体</span>
@@ -191,7 +186,7 @@ a{color:var(--teal)}
 
   <div id="list"></div>
 
-  <div class="box">
+<!--UND-->  <div class="box">
     <h2>日程が未定の大会</h2>
     <p style="margin-bottom:8px">JBDF西部の2027年日程表に載っていますが、開催日と会場がまだ発表されていません（会場が関西以外になる場合もあります）。</p>
     <ul>
@@ -201,7 +196,7 @@ a{color:var(--teal)}
       <li>2027年西部日本ダンス選手権大会（2日間）</li>
     </ul>
   </div>
-
+<!--/UND-->
   <div class="box">
     <h2>団体の略称と公式ページ</h2>
     <ul>
@@ -244,13 +239,17 @@ a{color:var(--teal)}
 
 <script>
 /* ──────────────────────────────────────────────
-   競技会データ（追加・修正はこの配列を編集してください）
-   d: 開催日  e: 最終日（2日間の場合）  n: 大会名  p: 開催地  o: 団体
-   v: 会場  c: 申込締切（主催者締切）  t: true = 予定・未確定
-   k: 競技会以外の種別（認定会など）  m: 補足  u: 公式ページ（JDSFの大会は不要）  s: シラバス（大会要項）
+   競技会データ（毎日、comp_update.py が団体の公式ページと照らし合わせて書き換えます）
+   手で直すときは、1行＝1大会の形と "" の書き方をくずさないでください。
+   直した内容は、公式ページの側が変わらないかぎり残ります
+   id: 自動更新の目印（手で足す大会には付けない）
+   d: 開催日  e: 最終日（2日間の場合）  h: 祝日  n: 大会名  p: 開催地  o: 団体  v: 会場
+   c: 申込締切（主催者締切）  c2: 2日目の締切  t: true = 予定・未確定  z: 中止・延期
+   k: 競技会以外の種別（認定会など）  m: 補足  u: 公式ページ（JDSFの大会は不要）
+   s, s2: シラバス（1日目・2日目）  sb: 1 = 西部ブロックのサイトにシラバスと申込の案内あり
+   add, up: 自動で追加・変更した日
    開催日を過ぎた大会は自動で表示されなくなります
 ────────────────────────────────────────────── */
-const JB='https://jbdf-west.jp/compe-2027/', PD='http://www.jdsf-pd-west.jp/';
 // JDSFの大会は、開催地（p）の府県連盟のサイトへ自動でリンクします
 const SB='https://jdsf-seibu.com/';
 const KEN={
@@ -262,42 +261,47 @@ const KEN={
  '和歌山':['和歌山県ダンススポーツ連盟','https://sites.google.com/view/jdsf-wakayama']
 };
 const DATA=[
- {d:'2027-01-17',n:'2027全日本シニア10ダンス選手権',p:'京都',o:'JDSF',v:'伏見港公園体育館（京都市伏見区）',c:'2026-12-28',m:'10:00〜19:00（開場9:00）。A〜D級・シニアの各競技も開催。ネットエントリー可'},
- {d:'2027-02-06',e:'2027-02-07',n:'西部日本ボールルームダンス連盟主催 ダンス選手権大会',p:'大阪',o:'JBDF',v:'池田市五月山体育館（池田市）',c:'2027-01-06',m:'締切は1日目が1/6、2日目が1/7。スクリヴナー杯、レアード杯、シニア選手権、池田市長杯などを2日間で開催',u:JB,s:'https://jbdf-west.jp/wp/wp-content/uploads/2026/12/20270206syllabus.pdf',s2:'https://jbdf-west.jp/wp/wp-content/uploads/2026/12/20270207syllabus.pdf'},
- {d:'2027-02-11',n:'第110回 兵庫県ダンススポーツ競技大会',p:'兵庫',o:'JDSF',v:'兵庫県立文化体育館（旧 神戸常盤アリーナ／神戸市長田区）多目的室',c:'2027-01-21',h:1},
- {d:'2027-02-14',n:'第5回 全日本ジュニア10ダンス／第61回 大阪府ダンススポーツ競技大会',p:'大阪',o:'JDSF',v:'不死王閣グリーンホール（池田市）',c:'2027-01-25',sb:1,m:'シラバスとエントリーは、JDSF西部ブロックのサイトに掲載されています'},
- {d:'2027-02-28',n:'2027PD西部ブロック選手権 第21回プレミアダンス大会',p:'大阪',o:'JDSF-PD',v:'不死王閣グリーンホール（池田市）',c:'2027-02-08',u:PD},
- {d:'2027-03-07',n:'2027全日本ユース10ダンス選手権／全日本選手権シニアⅡ／第75回 京都府ダンススポーツ競技会',p:'京都',o:'JDSF',v:'伏見港公園体育館（京都市伏見区）',c:'2027-02-15',m:'申込はシラバス記載のURLからのネットエントリーのみ'},
- {d:'2027-03-13',n:'第70回 兵庫県クラス別ダンス認定会',p:'兵庫',o:'JDSF',k:'認定会',v:'神戸市中央区文化センター（神戸市中央区）',m:'競技会ではなく、ダンスの技能を認定する会です。時間と申込方法は兵庫県ダンススポーツ連盟にご確認ください'},
- {d:'2027-03-14',n:'第22回PD西部ブロック Teacher&Student競技会',p:'京都',o:'JDSF-PD',v:'ひと・まち交流館 京都（京都市下京区）',u:PD},
- {d:'2027-03-28',n:'第22回 兵庫ダイヤモンドスターズダンス競技大会',p:'兵庫',o:'JBDF',v:'神戸サンボーホール（神戸市中央区）',c:'2027-02-28',u:JB},
- {d:'2027-04-10',n:'西部日本ボールルームダンス連盟主催 アマチュア級別ダンス競技大会 1日目',p:'会場未定',o:'JBDF',v:'未定',c:'2027-03-10',u:JB},
- {d:'2027-04-11',n:'鳥居杯争奪 統一全日本10ダンス選手権大会／ジャパントロフィー',p:'兵庫',o:'JBDF',v:'都ホテル尼崎（尼崎市）',c:'2027-02-28',t:true,m:'会場はJCFの日程表によるものです。JBDF西部の日程表では会場未定のため、最新情報をご確認ください',u:JB,s3:'https://jcf-tokyo.com/news_pdf/2611/2027_JCF_schedule.pdf'},
- {d:'2027-04-18',n:'ダンススポーツグランプリ in 京都',p:'京都',o:'JDSF',v:'西宇治体育館（宇治市）',t:true,m:'スタンダード種目のみ。JDSFの全国日程（予定）によるもので、西部ブロックのサイトにはまだ載っていません（12月23日時点）'},
- {d:'2027-04-25',n:'前期全関西級別ダンス競技大会',p:'会場未定',o:'JBDF',v:'未定（主催：大阪府ボールルームダンス連盟）',c:'2027-03-25',u:JB},
- {d:'2027-05-09',n:'2027大阪府ダンススポーツ選手権大会',p:'大阪',o:'JDSF',v:'不死王閣グリーンホール（池田市）',t:true,m:'PD西部ブロックの行事予定によるものです'},
- {d:'2027-05-23',n:'The Asian World in Osaka 2027',p:'大阪',o:'JDSF-PD',v:'Asueアリーナ大阪（大阪市中央体育館／大阪市港区）',t:true,m:'PD西部ブロックの行事予定に掲載',u:PD},
- {d:'2027-06-26',e:'2027-06-27',n:'大阪インターナショナルダンス選手権大会',p:'会場未定',o:'JBDF',v:'未定',c:'2027-04-30',u:JB},
- {d:'2027-06-27',n:'第6回PD兵庫県支部ダンススポーツ競技会',p:'兵庫',o:'JDSF-PD',v:'兵庫県立文化体育館（旧 神戸常盤アリーナ／神戸市長田区）',u:PD},
- {d:'2027-07-11',n:'第23回PD西部ブロック Teacher&Student競技会',p:'大阪',o:'JDSF-PD',v:'長原会館（大阪市平野区）',u:PD},
- {d:'2027-08-08',n:'第28回 奈良県ダンス連盟サマー・ゲームズ',p:'奈良',o:'JDSF-PD',v:'香芝市総合体育館（香芝市）',u:PD},
- {d:'2027-09-05',n:'第6回PD京都府支部ダンススポーツ競技会',p:'会場未定',o:'JDSF-PD',v:'未定',t:true,m:'第2候補日は8月22日',u:PD},
- {d:'2027-09-12',n:'第23回 兵庫ダイヤモンドスターズダンス競技大会',p:'兵庫',o:'JBDF',v:'神戸サンボーホール（神戸市中央区）',c:'2027-08-12',u:JB},
- {d:'2027-09-25',e:'2027-09-26',n:'文部科学大臣杯 2027年JBDF全日本プロフェッショナルダンス選手権大会',p:'兵庫',o:'JBDF',v:'ポートピアホテル（神戸市中央区）',c:'2027-07-30',u:JB},
- {d:'2027-10-03',n:'2027年西部ブロック選手権 第22回プレミアダンス大会',p:'大阪',o:'JDSF-PD',v:'三井ショッピングパーク ららぽーと堺（堺市美原区）',u:PD},
- {d:'2027-11-07',n:'第24回PD西部ブロック Teacher&Student競技会',p:'大阪',o:'JDSF-PD',v:'長原会館（大阪市平野区）',u:PD},
- {d:'2027-11-21',n:'第9回PD奈良県支部ダンススポーツ競技会',p:'奈良',o:'JDSF-PD',v:'香芝市総合体育館（香芝市）',u:PD}
+ {"d": "2027-01-17", "n": "2027全日本シニア10ダンス選手権", "p": "京都", "o": "JDSF", "v": "伏見港公園体育館（京都市伏見区）", "c": "2026-12-28", "m": "10:00〜19:00（開場9:00）。A〜D級・シニアの各競技も開催。ネットエントリー可"},
+ {"d": "2027-02-06", "e": "2027-02-07", "n": "西部日本ボールルームダンス連盟主催 ダンス選手権大会", "p": "大阪", "o": "JBDF", "v": "池田市五月山体育館（池田市）", "c": "2027-01-06", "c2": "2027-01-07", "m": "スクリヴナー杯、レアード杯、シニア選手権、池田市長杯などを2日間で開催", "u": "https://jbdf-west.jp/compe-2027/", "s": "https://jbdf-west.jp/wp/wp-content/uploads/2026/12/20270206syllabus.pdf", "s2": "https://jbdf-west.jp/wp/wp-content/uploads/2026/12/20270207syllabus.pdf"},
+ {"d": "2027-02-11", "h": 1, "n": "第110回 兵庫県ダンススポーツ競技大会", "p": "兵庫", "o": "JDSF", "v": "兵庫県立文化体育館（旧 神戸常盤アリーナ／神戸市長田区）多目的室", "c": "2027-01-21"},
+ {"d": "2027-02-14", "n": "第5回 全日本ジュニア10ダンス／第61回 大阪府ダンススポーツ競技大会", "p": "大阪", "o": "JDSF", "v": "不死王閣グリーンホール（池田市）", "c": "2027-01-25", "sb": 1},
+ {"d": "2027-02-28", "n": "2027PD西部ブロック選手権 第21回プレミアダンス大会", "p": "大阪", "o": "JDSF-PD", "v": "不死王閣グリーンホール（池田市）", "c": "2027-02-08", "u": "http://www.jdsf-pd-west.jp/"},
+ {"d": "2027-03-07", "n": "2027全日本ユース10ダンス選手権／全日本選手権シニアⅡ／第75回 京都府ダンススポーツ競技会", "p": "京都", "o": "JDSF", "v": "伏見港公園体育館（京都市伏見区）", "c": "2027-02-15", "m": "申込はシラバス記載のURLからのネットエントリーのみ"},
+ {"d": "2027-03-13", "n": "第70回 兵庫県クラス別ダンス認定会", "p": "兵庫", "o": "JDSF", "k": "認定会", "v": "神戸市中央区文化センター（神戸市中央区）", "m": "競技会ではなく、ダンスの技能を認定する会です。時間と申込方法は兵庫県ダンススポーツ連盟にご確認ください"},
+ {"d": "2027-03-14", "n": "第22回PD西部ブロック Teacher&Student競技会", "p": "京都", "o": "JDSF-PD", "v": "ひと・まち交流館 京都（京都市下京区）", "u": "http://www.jdsf-pd-west.jp/"},
+ {"d": "2027-03-28", "n": "第22回 兵庫ダイヤモンドスターズダンス競技大会", "p": "兵庫", "o": "JBDF", "v": "神戸サンボーホール（神戸市中央区）", "c": "2027-02-28", "u": "https://jbdf-west.jp/compe-2027/"},
+ {"d": "2027-04-10", "n": "西部日本ボールルームダンス連盟主催 アマチュア級別ダンス競技大会 1日目", "p": "会場未定", "o": "JBDF", "v": "未定", "c": "2027-03-10", "u": "https://jbdf-west.jp/compe-2027/"},
+ {"d": "2027-04-11", "n": "鳥居杯争奪 統一全日本10ダンス選手権大会／ジャパントロフィー", "p": "兵庫", "o": "JBDF", "v": "都ホテル尼崎（尼崎市）", "c": "2027-02-28", "t": true, "m": "会場はJCFの日程表によるものです。JBDF西部の日程表では会場未定のため、最新情報をご確認ください", "u": "https://jbdf-west.jp/compe-2027/", "s3": "https://jcf-tokyo.com/news_pdf/2611/2027_JCF_schedule.pdf"},
+ {"d": "2027-04-18", "n": "ダンススポーツグランプリ in 京都", "p": "京都", "o": "JDSF", "v": "西宇治体育館（宇治市）", "t": true, "m": "スタンダード種目のみ。JDSFの全国日程（予定）によるもので、西部ブロックのサイトにはまだ載っていません（12月23日時点）"},
+ {"d": "2027-04-25", "n": "前期全関西級別ダンス競技大会", "p": "会場未定", "o": "JBDF", "v": "未定（主催：大阪府ボールルームダンス連盟）", "c": "2027-03-25", "u": "https://jbdf-west.jp/compe-2027/"},
+ {"d": "2027-05-09", "n": "2027大阪府ダンススポーツ選手権大会", "p": "大阪", "o": "JDSF", "v": "不死王閣グリーンホール（池田市）", "t": true, "m": "PD西部ブロックの行事予定によるものです"},
+ {"d": "2027-05-23", "n": "The Asian World in Osaka 2027", "p": "大阪", "o": "JDSF-PD", "v": "Asueアリーナ大阪（大阪市中央体育館／大阪市港区）", "t": true, "m": "PD西部ブロックの行事予定に掲載", "u": "http://www.jdsf-pd-west.jp/"},
+ {"d": "2027-06-26", "e": "2027-06-27", "n": "大阪インターナショナルダンス選手権大会", "p": "会場未定", "o": "JBDF", "v": "未定", "c": "2027-04-30", "u": "https://jbdf-west.jp/compe-2027/"},
+ {"d": "2027-06-27", "n": "第6回PD兵庫県支部ダンススポーツ競技会", "p": "兵庫", "o": "JDSF-PD", "v": "兵庫県立文化体育館（旧 神戸常盤アリーナ／神戸市長田区）", "u": "http://www.jdsf-pd-west.jp/"},
+ {"d": "2027-07-11", "n": "第23回PD西部ブロック Teacher&Student競技会", "p": "大阪", "o": "JDSF-PD", "v": "長原会館（大阪市平野区）", "u": "http://www.jdsf-pd-west.jp/"},
+ {"d": "2027-08-08", "n": "第28回 奈良県ダンス連盟サマー・ゲームズ", "p": "奈良", "o": "JDSF-PD", "v": "香芝市総合体育館（香芝市）", "u": "http://www.jdsf-pd-west.jp/"},
+ {"d": "2027-09-05", "n": "第6回PD京都府支部ダンススポーツ競技会", "p": "会場未定", "o": "JDSF-PD", "v": "未定", "t": true, "m": "第2候補日は8月22日", "u": "http://www.jdsf-pd-west.jp/"},
+ {"d": "2027-09-12", "n": "第23回 兵庫ダイヤモンドスターズダンス競技大会", "p": "兵庫", "o": "JBDF", "v": "神戸サンボーホール（神戸市中央区）", "c": "2027-08-12", "u": "https://jbdf-west.jp/compe-2027/"},
+ {"d": "2027-09-25", "e": "2027-09-26", "n": "文部科学大臣杯 2027年JBDF全日本プロフェッショナルダンス選手権大会", "p": "兵庫", "o": "JBDF", "v": "ポートピアホテル（神戸市中央区）", "c": "2027-07-30", "u": "https://jbdf-west.jp/compe-2027/"},
+ {"d": "2027-10-03", "n": "2027年西部ブロック選手権 第22回プレミアダンス大会", "p": "大阪", "o": "JDSF-PD", "v": "三井ショッピングパーク ららぽーと堺（堺市美原区）", "u": "http://www.jdsf-pd-west.jp/"},
+ {"d": "2027-11-07", "n": "第24回PD西部ブロック Teacher&Student競技会", "p": "大阪", "o": "JDSF-PD", "v": "長原会館（大阪市平野区）", "u": "http://www.jdsf-pd-west.jp/"},
+ {"d": "2027-11-21", "n": "第9回PD奈良県支部ダンススポーツ競技会", "p": "奈良", "o": "JDSF-PD", "v": "香芝市総合体育館（香芝市）", "u": "http://www.jdsf-pd-west.jp/"}
 ];
 const W='日月火水木金土';
 const today=new Date(Date.now()+9*3600e3).toISOString().slice(0,10);  // 日本時間の今日
 const P=s=>{const [y,m,d]=s.split('-').map(Number);return {y,m,d,w:W[new Date(Date.UTC(y,m-1,d)).getUTCDay()]};};
 const esc=s=>String(s||'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const live=DATA.filter(x=>(x.e||x.d)>=today);
+// 開催地のボタンは、載っている大会に合わせて作る
+['兵庫','大阪','京都','奈良','滋賀','和歌山','会場未定','開催地確認中'].filter(p=>live.some(x=>x.p===p)).forEach(p=>{
+  document.getElementById('pref-filters').insertAdjacentHTML('beforeend',`<button class="f-btn" data-v="${p}">${p}</button>`);
+});
 const st={pref:'all',org:'all'};
 
 function deadline(x){
   if(!x.c) return '公式ページでご確認ください';
-  const c=P(x.c); return `${c.y}年${c.m}月${c.d}日（${c.w}）`;
+  const f=s=>{const c=P(s); return `${c.y}年${c.m}月${c.d}日（${c.w}）`;};
+  return x.c2?`1日目 ${f(x.c)}、2日目 ${f(x.c2)}`:f(x.c);
 }
 function card(x){
   const a=P(x.d), b=x.e&&P(x.e);
@@ -307,6 +311,9 @@ function card(x){
     if(left<0) soon='<span class="tag t-pref">申込締切を過ぎています</span>';
     else if(left<=14) soon='<span class="tag t-soon">まもなく申込締切</span>';
   }
+  if(x.z) soon=`<span class="tag t-soon">${esc(x.z)}</span>`;
+  const within=s=>s&&(Date.parse(today)-Date.parse(s))/864e5<=14;
+  if(within(x.add)) soon+='<span class="tag t-new">新着</span>'; else if(within(x.up)) soon+='<span class="tag t-new">内容を更新</span>';
   const link=(u,t)=>u?`<a href="${esc(u)}" target="_blank" rel="noopener">${t}</a>`:'';
   return `<article class="ev${x.p==='兵庫'?' hyogo':''}">
     <div class="ev-date"><div class="ev-m">${a.m}月</div><div class="ev-d${b?' two':''}">${a.d}${b?'・'+b.d:''}</div><div class="ev-w">${a.w}${b?'・'+b.w:''}${x.h?'・祝':''}</div></div>
@@ -316,7 +323,7 @@ function card(x){
       <div class="ev-meta"><b>会場</b>${esc(x.v)}</div>
       <div class="ev-meta"><b>申込締切</b>${deadline(x)}</div>
       ${x.m?`<div class="ev-note">${esc(x.m)}</div>`:''}
-      <div class="ev-links">${x.o==='JDSF'?link((KEN[x.p]||[])[1]||SB,(KEN[x.p]||['JDSF西部ブロック'])[0]):link(x.u,'公式ページ')}${x.sb?link(SB,'JDSF西部ブロック'):''}${link(x.s,x.s2?'シラバス（1日目）':'シラバス')}${link(x.s2,'シラバス（2日目）')}${link(x.s3,'JCF日程表')}</div>
+      <div class="ev-links">${x.o==='JDSF'?link((KEN[x.p]||[])[1]||SB,(KEN[x.p]||['JDSF西部ブロック'])[0]):link(x.u,'公式ページ')}${x.sb?link(SB+'competitions.html','シラバス・申込（JDSF西部ブロック）'):''}${link(x.s,x.s2?'シラバス（1日目）':'シラバス')}${link(x.s2,'シラバス（2日目）')}${link(x.s3,'JCF日程表')}</div>
     </div></article>`;
 }
 function render(){
