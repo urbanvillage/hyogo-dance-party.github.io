@@ -22,14 +22,10 @@ for name, f in (("465", ssl), ("587", tls)):
             if not ok: s.send_message(m)
         print(f"ポート{name}: 成功"); ok = True
     except Exception as e: print(f"ポート{name}: {step}で失敗 {type(e).__name__} {getattr(e, 'smtp_code', '')}")
-if not ok:   # Gmailの返事だけを表示（アドレスは伏せる）
-    hide = lambda t: re.sub(r"\S+@\S+", "＊＊＊", str(t)).replace(u, "＊＊＊")[:300]
-    for kind in ("PLAIN", "LOGIN"):
-        try:
-            s = ssl(); c, _ = s.ehlo(); print(f"{kind}: EHLO {c} AUTH={s.esmtp_features.get('auth')}")
-            b = lambda t: base64.b64encode(t.encode()).decode()
-            if kind == "PLAIN": print("  返事:", hide(s.docmd("AUTH", "PLAIN " + b("\0" + u + "\0" + p))))
-            else:
-                print("  返事1:", hide(s.docmd("AUTH", "LOGIN"))); print("  返事2:", hide(s.docmd(b(u)))); print("  返事3:", hide(s.docmd(b(p))))
-        except Exception as e: print("  ", type(e).__name__, hide(e))
+if not ok:
+    try:
+        s = ssl(); s.ehlo()
+        c, _ = s.docmd("AUTH", "PLAIN " + base64.b64encode(f"\0{u}\0{p}".encode()).decode())
+        print("Gmailの返事:", c, "アドレスとパスワードの組み合わせが受け付けられない" if c == 535 else "")
+    except Exception as e: print("Gmailの返事を確認できません:", type(e).__name__)
 sys.exit(0 if ok else 1)

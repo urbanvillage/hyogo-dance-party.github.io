@@ -463,7 +463,7 @@ def update_index(s, rows, entries, gone, today, fresh, log):
 
 # ── メール ────────────────────────────────────────────────────────
 def send_mail(subject, body):
-    u, p = os.getenv("GMAIL_USER"), os.getenv("GMAIL_PASS")
+    u, p = (re.sub(r"\s", "", os.getenv(k) or "") for k in ("GMAIL_USER", "GMAIL_PASS"))   # 貼り付けたときの空白は除く
     if not (u and p): return
     try:
         msg = MIMEText(body, "plain", "utf-8"); msg["From"] = msg["To"] = u; msg["Subject"] = subject
