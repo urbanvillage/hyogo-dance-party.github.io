@@ -355,6 +355,8 @@ const DATA = [
    addr:'瑞穂町2-12 豊川ビル2F',tel:'080-4672-4164',url:'https://dancela.jp/itami/',trial:true,desc:'社交ダンスの入門コースと体験レッスンあり。'},
   {area:'hanshin',type:'studio',name:'宝塚ダンススタジオ',city:'宝塚市',
    addr:'川面5-10-25 ソリオ北 ユニベール2F',access:'宝塚駅 徒歩1分',tel:'0797-81-2380',url:'https://takarazuka-dance.com/',trial:true,desc:'無料体験レッスンあり。電話受付は平日 10:00〜20:00。'},
+  {area:'hanshin',type:'studio',name:'amand社交ダンス（宮島愛）',city:'西宮市・神戸市ほか',
+   addr:'会場：西宮北口・夙川・甲南山手など',tel:'080-3101-5113',url:'https://www.danceamand.com/',trial:true,note:'固定教室なし／30〜50代女性向け 姿勢と所作のマンツーマン',desc:'固定の教室を持たず、30〜50代女性に姿勢と所作をマンツーマンで教える講師。25分の体験レッスンあり（有料）。'},
   {area:'hanshin',type:'studio',name:'ダンススタジオオカノ',city:'尼崎市',
    addr:'東園田町8-110-12 東園田21ビル1F',access:'阪急園田駅 徒歩5分',tel:'06-6492-2811',
    url:'http://www.lets-dance.jp/products/detail.php?product_id=648',
@@ -437,6 +439,7 @@ function row(d){
   const notes=[];
   if(d.member) notes.push('会員制・要問い合わせ');
   if(d.unverified) notes.push('情報未確認');
+  if(d.note) notes.push(esc(d.note));
   const name = `${esc(d.name)}<span class="kind">${TYPES[d.type]}</span>${notes.length?`<div class="note">（${notes.join('／')}）</div>`:''}`;
   const place = esc(d.city) + (d.addr ? ' ' + esc(d.addr) : '') + (d.access ? `<div class="note">${esc(d.access)}</div>` : '');
   // 電話とホームページの両方を表示（紹介サイトへのリンクは「紹介サイト」と表記）
