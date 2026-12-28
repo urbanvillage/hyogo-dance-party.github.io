@@ -118,13 +118,13 @@ img{max-width:100%}
 .loss-note strong{background:linear-gradient(transparent 60%,var(--red-l) 60%)}
 
 /* 実績数字 */
-.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;max-width:760px;margin:0 auto 6px}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;max-width:900px;margin:0 auto 6px}
 .stat{background:var(--ink);color:#fff;border-radius:var(--radius);padding:20px 12px;text-align:center}
 .stat-num{font-family:var(--ff-serif);font-size:clamp(30px,5vw,42px);font-weight:600;line-height:1.1;color:var(--gold)}
 .stat-num small{font-family:var(--ff-sans);font-size:14px;color:#fff;margin-left:2px}
 .stat-lbl{font-size:12.5px;color:rgba(255,255,255,.75);margin-top:6px}
 .stats-note{text-align:center;font-size:11.5px;color:var(--ink3);margin-bottom:28px}
-@media(max-width:600px){.stats{grid-template-columns:1fr}}
+@media(max-width:800px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
 /* なぜこのサイト */
 .why{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
 .why-card{background:#fff;border:1px solid var(--border);border-radius:var(--radius);padding:24px 22px}
@@ -450,11 +450,12 @@ img{max-width:100%}
     <p class="sec-lead">チラシや一般的なネット広告と違い、このサイトを訪れるのは「踊りたい」「習いたい」と考えている方です。</p>
     <!-- ★ 心理効果メモ：社会的証明・権威性（実際の計測データを数字で示す）。数字は定期的に更新してください -->
     <div class="stats">
-      <div class="stat"><p class="stat-num">1,260<small>人</small></p><p class="stat-lbl">サイトを訪れた人</p></div>
-      <div class="stat"><p class="stat-num">3,665<small>回</small></p><p class="stat-lbl">トップページの表示回数</p></div>
-      <div class="stat"><p class="stat-num">1<small>分</small>38<small>秒</small></p><p class="stat-lbl">平均エンゲージメント時間</p></div>
+      <div class="stat"><p class="stat-num">1,363<small>人</small></p><p class="stat-lbl">サイトを訪れた人</p></div>
+      <div class="stat"><p class="stat-num">326<small>人</small></p><p class="stat-lbl">繰り返し見に来た人</p></div>
+      <div class="stat"><p class="stat-num">87<small>%</small></p><p class="stat-lbl">Google検索から来た人の割合</p></div>
+      <div class="stat"><p class="stat-num">4<small>位</small></p><p class="stat-lbl">「兵庫県 社交ダンス パーティ」のGoogle検索順位</p></div>
     </div>
-    <p class="stats-note">2026年5月10日（公開）〜12月15日／Googleアナリティクス調べ</p>
+    <p class="stats-note">2026年5月10日（公開）〜12月28日／Googleアナリティクス調べ。検索順位は2026年12月27日時点</p>
     <div class="why">
       <div class="why-card">
         <div class="why-num">01</div>
