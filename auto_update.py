@@ -186,7 +186,7 @@ def parse_tatsumi(raw, today):
         for w in ("前売のみ", "前売", "満員御礼", "軽食付き", "軽食付", "要予約"):
             if w in body: notes.append(w.replace("付き", "付")); body = re.sub(re.escape(w) + "[!！]*", " ", body)
         org = re.sub(r"\s+", " ", body).strip(" ・!")
-        if not org: review.append(f"主催者名がない: {l}（{title}）"); continue
+        if not org: review.append({"venue": v, "date": d, "text": " ".join([l] + more)}); continue
         t = f"{m[4]}〜{m[5]}"
         rows.append({"venue": v, "date": d, "time": t, "org": org.replace("&", "＆"),
                      "note": "・".join(dict.fromkeys(notes)), "fee": parse_fee(fees[0]), "src": TATSUMI})
@@ -477,6 +477,9 @@ def main():
     today = date.fromisoformat(a.today) if a.today else datetime.now(timezone(timedelta(hours=9))).date()
     log = {k: [] for k in ("added", "changed", "removed", "removed_cards", "added_cards", "cancelled", "review", "errors")}
     st = json.loads(STATE.read_text("utf-8")) if STATE.exists() else {"rows": {}, "last_count": 0}
+    first = os.getenv("RUN_KIND") == "first"     # 今日の1回目（このあと再試行の予定がある）
+    if os.getenv("RUN_KIND") == "retry" and st.get("ok_date") == today.isoformat():
+        print("今日の更新は1回目で成功しているため、再試行は不要です"); return
     F = {n: ROOT / n for n in ("index.html", "venues.html", "calendar.html")}
     src = {n: p.read_text("utf-8") for n, p in F.items()}
     V = Venues(src["venues.html"])
@@ -502,6 +505,7 @@ def main():
     except Exception as e: log["errors"].append(str(e))
 
     # 3) 追加・変更
+    if log["errors"] and first: print("取得に失敗しました。このあとの再試行で取り直します")
     limit, now = add_months_end(today, HORIZON_MONTHS), {}
     for g in got:
         if g["date"] > limit: continue
@@ -530,16 +534,20 @@ def main():
 
     # 4) 情報源から消えた日程
     gone = []
+    count_miss = ok and st.get("miss_date") != today.isoformat()   # 中止の判定は1日1回だけ数える
+    if ok: st["miss_date"] = today.isoformat()
     for key, old in st["rows"].items():
         v, ds, o = key.split("|"); d = date.fromisoformat(ds)
         if key in now or d < today: continue
-        if ok and v in seen and old["time"] != "要確認": old["missing"] += 1
+        if count_miss and v in seen and old["time"] != "要確認": old["missing"] += 1
         if old["missing"] >= MISSING_LIMIT:
             hit = [r for r in V.rows if r["venue"] == v and r["date"] == d and same_org(r["org"], o)]
             for r in hit:
                 V.rows.remove(r); gone.append(r); log["cancelled"].append(f"{jdate(d)} {r['org']}（{VENUES[v][2]}）")
         else: now[key] = old
     st["rows"] = dict(sorted(now.items()))
+
+    if not log["errors"]: st["ok_date"] = today.isoformat()
 
     # 5) 書き出し（3ページ分がすべて組み立てられてから保存）
     out = {"venues.html": V.render()}
@@ -558,7 +566,7 @@ def main():
     print(rep)
     if os.getenv("GITHUB_STEP_SUMMARY"): Path(os.environ["GITHUB_STEP_SUMMARY"]).write_text(rep, "utf-8")
     # 要確認だけが毎日続く場合は、内容が変わった日だけ送る
-    rv = sorted(log["review"] + log["errors"])
+    rv = sorted(log["review"] + ([] if first else log["errors"]))   # 1回目の失敗は再試行の結果を待つ
     if log["added"] or log["changed"] or log["cancelled"] or rv != st.get("reported", []):
         if not a.fixtures: send_mail(f"【自動更新】追加{len(log['added'])}件・要確認{len(rv)}件 兵庫ダンスパーティー情報", rep)
     st["reported"] = rv

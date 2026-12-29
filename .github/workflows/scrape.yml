@@ -4,6 +4,8 @@ on:
   schedule:
     # 毎日 0:17（日本時間）。混雑で数時間遅れることがありますが、朝までには終わります
     - cron: '17 15 * * *'
+    # 再試行。1回目に情報源を読めなかった日だけ取り直す（成功していれば何もしない）
+    - cron: '43 1 * * *'
   workflow_dispatch:
 
 concurrency:
@@ -35,6 +37,7 @@ jobs:
         env:
           GMAIL_USER: ${{ secrets.GMAIL_USER }}
           GMAIL_PASS: ${{ secrets.GMAIL_PASS }}
+          RUN_KIND: ${{ github.event.schedule == '17 15 * * *' && 'first' || github.event.schedule == '43 1 * * *' && 'retry' || 'manual' }}
         run: python3 auto_update.py
 
       - name: Commit site
@@ -48,6 +51,7 @@ jobs:
 
       # 従来の収集（JDSF兵庫・神戸YMCAなど。スプレッドシートとメールへの通知のみ）
       - name: Run scraper
+        if: github.event.schedule != '43 1 * * *'
         continue-on-error: true
         env:
           GMAIL_USER:       ${{ secrets.GMAIL_USER }}
@@ -59,15 +63,16 @@ jobs:
         run: python3 hyogo_dance_scraper.py
 
       - name: Commit scraper results
+        if: github.event.schedule != '43 1 * * *'
         run: |
           git add scraped_result.json known_parties.json || true
           git diff --staged --quiet || git commit -m "Auto scrape $(date '+%Y-%m-%d %H:%M')"
           git pull --rebase
           git push
 
-      # 情報源を読めなかった日は「失敗」にして、GitHubからメールで知らせる
+      # 再試行しても情報源を読めなかった日は「失敗」にして、GitHubからメールで知らせる
       - name: Report source errors
-        if: steps.update.outputs.failed == 'true'
+        if: steps.update.outputs.failed == 'true' && github.event.schedule != '17 15 * * *'
         run: |
           echo "情報源を読み取れませんでした。実行結果の概要（Summary）をご確認ください。"
           exit 1
