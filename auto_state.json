@@ -245,11 +245,6 @@
    "fee": "500円",
    "missing": 0
   },
-  "kobe-chuo|2026-12-28|サークル六甲": {
-   "time": "12:00〜16:30",
-   "fee": "1,500円",
-   "missing": 0
-  },
   "kobe-chuo|2027-01-05|サークル六甲": {
    "time": "13:00〜16:30",
    "fee": "900円",
@@ -650,11 +645,6 @@
    "fee": "700円",
    "missing": 0
   },
-  "three-seven|2026-12-28|パッション": {
-   "time": "13:00〜16:30",
-   "fee": "1,000円",
-   "missing": 0
-  },
   "three-seven|2026-12-31|スリーセブン": {
    "time": "12:00〜18:00",
    "fee": "1,500円",
@@ -718,6 +708,6 @@
  },
  "last_count": 163,
  "reported": [
-  "主催者名がない: ・1月3日(日) 11:00~16:00  \\16,000 (12/24まで)（その他）"
+  "https://tatsumi-n.private.coocan.jp/PartySch1.htm を取得できません: 403 Client Error: Forbidden for url: https://tatsumi-n.private.coocan.jp/PartySch1.htm"
  ]
 }
