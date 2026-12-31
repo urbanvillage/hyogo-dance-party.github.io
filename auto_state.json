@@ -45,6 +45,16 @@
    "fee": "700円",
    "missing": 0
   },
+  "amagasaki-chuo|2027-04-11|グリーンピース": {
+   "time": "13:00〜16:30",
+   "fee": "700円",
+   "missing": 0
+  },
+  "amagasaki-chuo|2027-04-25|グリーンピース": {
+   "time": "13:00〜16:30",
+   "fee": "700円",
+   "missing": 0
+  },
   "amagasaki-sonoda|2027-01-24|夢工房": {
    "time": "13:00〜16:30",
    "fee": "500円",
@@ -75,10 +85,20 @@
    "fee": "500円",
    "missing": 0
   },
+  "amagasaki-sonoda|2027-04-04|夢工房": {
+   "time": "13:00〜16:30",
+   "fee": "500円",
+   "missing": 0
+  },
+  "amagasaki-sonoda|2027-04-18|夢工房": {
+   "time": "13:00〜16:30",
+   "fee": "500円",
+   "missing": 0
+  },
   "amagasaki-suncivic|2027-01-05|スマイル": {
    "time": "13:00〜16:30",
    "fee": "800円",
-   "missing": 0
+   "missing": 1
   },
   "amagasaki-suncivic|2027-01-20|スマイル": {
    "time": "13:00〜16:30",
@@ -106,6 +126,21 @@
    "missing": 0
   },
   "amagasaki-suncivic|2027-03-31|スマイル": {
+   "time": "13:00〜16:30",
+   "fee": "800円",
+   "missing": 0
+  },
+  "amagasaki-suncivic|2027-04-11|スマイル": {
+   "time": "13:00〜16:30",
+   "fee": "800円",
+   "missing": 0
+  },
+  "amagasaki-suncivic|2027-04-18|フレンズ": {
+   "time": "13:00〜16:30",
+   "fee": "900円",
+   "missing": 0
+  },
+  "amagasaki-suncivic|2027-04-25|スマイル": {
    "time": "13:00〜16:30",
    "fee": "800円",
    "missing": 0
@@ -355,11 +390,6 @@
    "fee": "900円",
    "missing": 0
   },
-  "kobe-chuo|2027-02-28|迎賓館グループ": {
-   "time": "13:00〜16:30",
-   "fee": "1,000円",
-   "missing": 2
-  },
   "miki-minami|2027-01-10|パッション": {
    "time": "13:00〜16:00",
    "fee": "1,000円",
@@ -555,6 +585,11 @@
    "fee": "1,000円",
    "missing": 0
   },
+  "sannomiya-crea|2027-04-12|ダンスの森kudo倶楽部": {
+   "time": "12:30〜16:00",
+   "fee": "1,000円",
+   "missing": 0
+  },
   "shiawase-no-mura|2027-01-09|オレンジ": {
    "time": "13:00〜16:00",
    "fee": "700円",
@@ -638,11 +673,6 @@
   "tarumi-taiiku|2027-02-25|垂水ot": {
    "time": "13:00〜16:00",
    "fee": "700円",
-   "missing": 0
-  },
-  "three-seven|2026-12-31|スリーセブン": {
-   "time": "12:00〜18:00",
-   "fee": "1,500円",
    "missing": 0
   },
   "three-seven|2027-01-01|スリーセブン": {
@@ -731,8 +761,8 @@
    "missing": 0
   }
  },
- "last_count": 165,
+ "last_count": 163,
  "reported": [],
- "miss_date": "2026-12-31",
- "ok_date": "2026-12-31"
+ "miss_date": "2027-01-01",
+ "ok_date": "2027-01-01"
 }
