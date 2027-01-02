@@ -95,11 +95,6 @@
    "fee": "500円",
    "missing": 0
   },
-  "amagasaki-suncivic|2027-01-05|スマイル": {
-   "time": "13:00〜16:30",
-   "fee": "800円",
-   "missing": 2
-  },
   "amagasaki-suncivic|2027-01-05|スマイル取り消し": {
    "time": "13:00〜16:30",
    "fee": "800円",
@@ -680,11 +675,6 @@
    "fee": "700円",
    "missing": 0
   },
-  "three-seven|2027-01-02|スリーセブン": {
-   "time": "12:00〜18:00",
-   "fee": "1,500円",
-   "missing": 0
-  },
   "three-seven|2027-01-03|スリーセブン": {
    "time": "12:00〜18:00",
    "fee": "1,500円",
@@ -761,8 +751,8 @@
    "missing": 0
   }
  },
- "last_count": 163,
+ "last_count": 162,
  "reported": [],
- "miss_date": "2027-01-02",
- "ok_date": "2027-01-02"
+ "miss_date": "2027-01-03",
+ "ok_date": "2027-01-03"
 }
