@@ -98,7 +98,12 @@
   "amagasaki-suncivic|2027-01-05|スマイル": {
    "time": "13:00〜16:30",
    "fee": "800円",
-   "missing": 1
+   "missing": 2
+  },
+  "amagasaki-suncivic|2027-01-05|スマイル取り消し": {
+   "time": "13:00〜16:30",
+   "fee": "800円",
+   "missing": 0
   },
   "amagasaki-suncivic|2027-01-20|スマイル": {
    "time": "13:00〜16:30",
@@ -758,6 +763,6 @@
  },
  "last_count": 163,
  "reported": [],
- "miss_date": "2027-01-01",
- "ok_date": "2027-01-01"
+ "miss_date": "2027-01-02",
+ "ok_date": "2027-01-02"
 }
